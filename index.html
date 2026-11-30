@@ -258,7 +258,7 @@
         </button>
       </div>
 
-      <!-- Ekran finałowy z przyciskami "Zapisz bilet jako zdjęcie" oraz "Dodaj do kalendarza" -->
+      <!-- Ekran finałowy z przyciskami "Pobierz Złoty Bilet (PNG)" oraz "Dodaj do kalendarza" -->
       <div id="final-view" class="hidden text-center py-3 fade-in">
         <div class="flex justify-center items-center gap-4 mb-3">
           <div class="w-28 h-24 animate-bounce" data-art="pusheen-love"></div>
@@ -274,10 +274,10 @@
         <div class="bg-amber-50/90 rounded-2xl p-4 text-xs text-amber-950 font-medium border border-amber-300 mb-4" id="final-recap"></div>
 
         <div class="space-y-2.5">
-          <!-- Przycisk zapisu Złotego Biletu VIP jako zdjęcie PNG do galerii -->
+          <!-- Przycisk bezpośredniego pobrania Złotego Biletu VIP jako plik PNG -->
           <button type="button" id="btn-save-ticket-img" onclick="saveTicketAsImage()"
             class="w-full py-3.5 px-4 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-500 hover:to-yellow-500 text-amber-950 font-extrabold rounded-2xl shadow-md shadow-amber-200/80 active:scale-98 transition-all text-sm cursor-pointer flex items-center justify-center gap-2">
-            <span>📸 Zapisz Złoty Bilet jako zdjęcie</span>
+            <span>📸 Pobierz Złoty Bilet (PNG)</span>
           </button>
 
           <!-- Przycisk bezpośredniego dodania wydarzenia do kalendarza iOS / Android -->
@@ -759,7 +759,7 @@
     }
 
     // =========================================================================
-    // KROK 4: Podsumowanie, wysyłka przez Formspree, zdjęcie biletu i kalendarz
+    // KROK 4: Podsumowanie, wysyłka przez Formspree, pobieranie PNG i kalendarz
     // =========================================================================
     function renderSummary() {
       document.getElementById("summary-date").textContent = state.selectedDateLabel;
@@ -767,12 +767,12 @@
       document.getElementById("summary-movie").textContent = state.selectedMovie;
     }
 
-    // Generuje piękny Złoty Bilet VIP jako obrazek PNG wysokiej jakości (Retina 2x)
+    // Bezpośrednie pobieranie Złotego Biletu VIP jako plik PNG
     async function saveTicketAsImage() {
       const btn = document.getElementById("btn-save-ticket-img");
       const originalHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = `<span>Generowanie biletu... ✨</span>`;
+      btn.innerHTML = `<span>Pobieranie biletu PNG... ✨</span>`;
 
       try {
         const scale = 2;
@@ -952,31 +952,17 @@
           bx += bw + (idx % 2 === 0 ? 4 : 3);
         });
 
-        // Eksport do pliku PNG i udostępnienie / pobranie
-        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        // Bezpośrednie pobranie pliku PNG
+        const dataUrl = canvas.toDataURL("image/png");
         const fileName = `Zloty_Bilet_VIP_Karolina_${state.selectedDateISO || "kino"}.png`;
-        const file = new File([blob], fileName, { type: "image/png" });
-
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: "Złoty Bilet VIP • Karolina ❤️",
-            text: `Nasza randka w kinie: ${state.selectedMovie} (${state.selectedDateLabel}) 🎟️🎀`
-          });
-        } else {
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = fileName;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-        }
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
       } catch (err) {
-        if (err && err.name !== "AbortError") {
-          console.error("Błąd zapisu biletu:", err);
-        }
+        console.error("Błąd pobierania biletu PNG:", err);
       } finally {
         btn.disabled = false;
         btn.innerHTML = originalHtml;
