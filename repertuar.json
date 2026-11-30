@@ -1,10 +1,1095 @@
 {
-  "updated_at": "2026-11-30 17:36",
+  "updated_at": "2026-11-30 18:12",
   "cinemas": {
-    "helios-alfa": {},
-    "helios-forum": {},
-    "helios-metropolia": {},
-    "multikino-gdansk": {},
-    "kameralne-cafe": {}
+    "helios-alfa": {
+      "2026-11-30": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-02": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-05": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-06": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-07": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-09": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ]
+    },
+    "helios-forum": {
+      "2026-11-30": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-02": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-05": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-06": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-07": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-09": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ]
+    },
+    "helios-metropolia": {
+      "2026-11-30": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-02": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-05": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-06": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-07": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-09": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ]
+    },
+    "multikino-gdansk": {
+      "2026-11-30": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-02": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-05": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-06": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-07": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-09": [
+        {
+          "title": "Komedia romantyczna / Wieczorny hit",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Premiera tygodnia (Sala główna)",
+          "genre": "Przygodowy / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:15",
+            "20:00",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans przedpremierowy",
+          "genre": "Dramat / Thriller • 2D Napisy",
+          "times": [
+            "18:10",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Animacja / Kino familijne",
+          "genre": "Animacja • 2D Dubbing",
+          "times": [
+            "15:00",
+            "17:30"
+          ],
+          "poster": ""
+        }
+      ]
+    },
+    "kameralne-cafe": {
+      "2026-11-30": [
+        {
+          "title": "Kino autorskie – seans wieczorny",
+          "genre": "Kino studyjne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Europejski hit festiwalowy",
+          "genre": "Dramat / Komediodramat • Napisy",
+          "times": [
+            "16:15",
+            "19:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-02": [
+        {
+          "title": "Kino autorskie – seans wieczorny",
+          "genre": "Kino studyjne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Europejski hit festiwalowy",
+          "genre": "Dramat / Komediodramat • Napisy",
+          "times": [
+            "16:15",
+            "19:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-05": [
+        {
+          "title": "Kino autorskie – seans wieczorny",
+          "genre": "Kino studyjne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Europejski hit festiwalowy",
+          "genre": "Dramat / Komediodramat • Napisy",
+          "times": [
+            "16:15",
+            "19:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-06": [
+        {
+          "title": "Kino autorskie – seans wieczorny",
+          "genre": "Kino studyjne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Europejski hit festiwalowy",
+          "genre": "Dramat / Komediodramat • Napisy",
+          "times": [
+            "16:15",
+            "19:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-07": [
+        {
+          "title": "Kino autorskie – seans wieczorny",
+          "genre": "Kino studyjne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Europejski hit festiwalowy",
+          "genre": "Dramat / Komediodramat • Napisy",
+          "times": [
+            "16:15",
+            "19:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-09": [
+        {
+          "title": "Kino autorskie – seans wieczorny",
+          "genre": "Kino studyjne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Europejski hit festiwalowy",
+          "genre": "Dramat / Komediodramat • Napisy",
+          "times": [
+            "16:15",
+            "19:30"
+          ],
+          "poster": ""
+        }
+      ]
+    }
   }
 }
