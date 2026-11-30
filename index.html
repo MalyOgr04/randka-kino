@@ -27,7 +27,7 @@
       50% { transform: translateY(-10px) rotate(4deg); }
     }
     .animate-float { animation: floatSlow 3.5s ease-in-out infinite; }
-    #map { height: 270px; width: 100%; border-radius: 1rem; z-index: 10; }
+    #map { height: 210px; width: 100%; border-radius: 1rem; z-index: 10; }
     .ticket-cutout { position: relative; }
     .ticket-cutout::before, .ticket-cutout::after {
       content: ''; position: absolute; top: 50%; width: 22px; height: 22px;
@@ -114,17 +114,22 @@
       </div>
     </section>
 
-    <!-- KROK 3: Mapa Gdańska i Repertuar z Crawler-a -->
+    <!-- KROK 3: Lista kin w Gdańsku + Mapa i Repertuar -->
     <section id="step-3" class="hidden bg-white/90 backdrop-blur-md rounded-3xl p-5 shadow-xl shadow-rose-200/50 border border-white fade-in">
       <div class="text-center mb-3">
         <h2 class="font-serif-romantic text-2xl font-bold text-slate-800">Wybierz kino w Gdańsku</h2>
-        <p class="text-xs text-slate-500">Kliknij pinezkę, aby zobaczyć aktualny repertuar na <strong id="map-selected-date" class="text-rose-500"></strong></p>
+        <p class="text-xs text-slate-500">Wybierz z listy lub dotknij pinezki na mapie (<strong id="map-selected-date" class="text-rose-500"></strong>)</p>
       </div>
 
+      <!-- Szybkie przyciski wyboru kina w Gdańsku -->
+      <div id="cinemas-buttons-list" class="grid grid-cols-1 gap-2 mb-3.5"></div>
+
+      <!-- Mapa Gdańska -->
       <div class="rounded-2xl overflow-hidden border-2 border-rose-100 shadow-inner mb-4">
         <div id="map"></div>
       </div>
 
+      <!-- Panel z filmami dla wybranego kina -->
       <div id="cinema-panel" class="hidden bg-rose-50/70 rounded-2xl p-4 border border-rose-100 mb-4 fade-in">
         <div class="flex items-start justify-between gap-2 mb-3">
           <div>
@@ -137,10 +142,6 @@
 
         <p class="text-xs font-bold text-slate-700 mb-2">Wybierz film i godzinę seansu:</p>
         <div id="movies-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
-      </div>
-
-      <div id="map-placeholder" class="text-center py-4 px-3 bg-slate-50 rounded-2xl border border-dashed border-slate-200 mb-4">
-        <p class="text-xs text-slate-500">👆 Dotknij dowolną różową pinezkę na mapie Gdańska, aby wczytać seanse</p>
       </div>
 
       <div class="flex justify-between items-center pt-2 border-t border-slate-100">
@@ -202,30 +203,24 @@
   </main>
 
   <script>
-    // =========================================================================
-    // KONFIGURACJA FORMSPREE - WKLEJ SWÓJ LINK PONIŻEJ
-    // =========================================================================
     const FORMSPREE_ENDPOINT = "https://formspree.io/f/mwlodnrn";
 
-    // Stan aplikacji
     const state = {
-      selectedDateISO: null,    // np. "2026-12-02"
-      selectedDateLabel: null,  // np. "Środa, 2 grudnia 2026"
+      selectedDateISO: null,
+      selectedDateLabel: null,
       selectedCinema: null,
       selectedMovie: null,
-      repertuarData: null       // Dane załadowane z repertuar.json
+      repertuarData: null
     };
 
-    // Lista kin w Gdańsku (ID musi pasować do kluczy w scraper.py)
     const gdanskCinemas = [
-      { id: "helios-forum", name: "Helios Forum Gdańsk", address: "Targ Sienny 7, Gdańsk", lat: 54.3514, lng: 18.6458 },
-      { id: "helios-alfa", name: "Helios Alfa Centrum", address: "Kołobrzeska 41C, Gdańsk Przymorze", lat: 54.4079, lng: 18.5919 },
-      { id: "helios-metropolia", name: "Helios Metropolia", address: "Jana Kilińskiego 4, Gdańsk Wrzeszcz", lat: 54.3812, lng: 18.6079 },
-      { id: "multikino-gdansk", name: "Multikino Gdańsk", address: "Aleja Zwycięstwa 14, Gdańsk", lat: 54.3712, lng: 18.6267 },
-      { id: "kameralne-cafe", name: "Kino Kameralne Cafe", address: "Lektykarska 4, Gdańsk Śródmieście", lat: 54.3518, lng: 18.6512 }
+      { id: "helios-forum", name: "Helios Forum Gdańsk", district: "Śródmieście", address: "Targ Sienny 7, Gdańsk", lat: 54.3514, lng: 18.6458 },
+      { id: "helios-alfa", name: "Helios Alfa Centrum", district: "Przymorze", address: "Kołobrzeska 41C, Gdańsk", lat: 54.4079, lng: 18.5919 },
+      { id: "helios-metropolia", name: "Helios Metropolia", district: "Wrzeszcz", address: "Jana Kilińskiego 4, Gdańsk", lat: 54.3812, lng: 18.6079 },
+      { id: "multikino-gdansk", name: "Multikino Gdańsk", district: "Aniołki / Wrzeszcz", address: "Aleja Zwycięstwa 14, Gdańsk", lat: 54.3712, lng: 18.6267 },
+      { id: "kameralne-cafe", name: "Kino Kameralne Cafe", district: "Śródmieście (klimatyczne)", address: "Lektykarska 4, Gdańsk", lat: 54.3518, lng: 18.6512 }
     ];
 
-    // Wczytanie danych wygenerowanych przez crawlera (repertuar.json)
     async function loadRepertuar() {
       try {
         const res = await fetch(`./repertuar.json?t=${Date.now()}`);
@@ -233,7 +228,7 @@
           state.repertuarData = await res.json();
         }
       } catch (e) {
-        console.warn("Nie udało się wczytać repertuar.json (uruchom lokalnie przez serwer lub GitHub Pages).", e);
+        console.warn("Nie udało się wczytać repertuar.json", e);
       }
     }
     loadRepertuar();
@@ -291,6 +286,7 @@
       if (step === 2) renderCalendar();
       if (step === 3) {
         document.getElementById("map-selected-date").textContent = state.selectedDateLabel;
+        renderCinemaButtons();
         initMap();
       }
       if (step === 4) renderSummary();
@@ -314,7 +310,7 @@
       today.setHours(0, 0, 0, 0);
 
       const startDay = new Date(today);
-      const dayOfWeek = (today.getDay() + 6) % 7; // Pn=0 .. Nd=6
+      const dayOfWeek = (today.getDay() + 6) % 7;
       startDay.setDate(today.getDate() - dayOfWeek);
 
       const monthsPL = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
@@ -326,7 +322,7 @@
         const iso = toLocalISODate(date);
 
         const isPast = date < today;
-        const jsDay = date.getDay(); // 0=Nd, 1=Pn, 2=Wt, 3=Śr, 4=Cz, 5=Pt, 6=Sb
+        const jsDay = date.getDay();
         const isBlockedWeekday = (jsDay === 2 || jsDay === 4 || jsDay === 5);
 
         const cell = document.createElement("button");
@@ -363,14 +359,40 @@
     }
 
     // =========================================================================
-    // KROK 3: Mapa Gdańska i Repertuar z crawlera
+    // KROK 3: Lista kin + Mapa Gdańska + Repertuar
     // =========================================================================
     let mapInstance = null;
+    const cinemaMarkers = {};
+
+    function renderCinemaButtons() {
+      const container = document.getElementById("cinemas-buttons-list");
+      container.innerHTML = "";
+
+      gdanskCinemas.forEach(cinema => {
+        const isSelected = state.selectedCinema && state.selectedCinema.id === cinema.id;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isSelected
+          ? "w-full text-left px-3.5 py-2.5 rounded-xl bg-rose-500 text-white shadow-md shadow-rose-200 transition-all flex items-center justify-between cursor-pointer"
+          : "w-full text-left px-3.5 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-slate-700 border border-rose-100 transition-all flex items-center justify-between cursor-pointer";
+
+        btn.innerHTML = `
+          <div>
+            <div class="font-bold text-xs">${cinema.name}</div>
+            <div class="text-[11px] ${isSelected ? 'text-rose-100' : 'text-slate-400'}">${cinema.district} • ${cinema.address}</div>
+          </div>
+          <span class="text-sm">${isSelected ? '📍' : '🎬'}</span>
+        `;
+
+        btn.onclick = () => selectCinema(cinema, true);
+        container.appendChild(btn);
+      });
+    }
 
     function initMap() {
       if (mapInstance) {
         setTimeout(() => mapInstance.invalidateSize(), 200);
-        if (state.selectedCinema) selectCinema(state.selectedCinema);
+        if (state.selectedCinema) selectCinema(state.selectedCinema, false);
         return;
       }
 
@@ -382,38 +404,45 @@
 
       const heartIcon = L.divIcon({
         className: "custom-pin",
-        html: `<div style="background:#f43f5e;color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 4px 10px rgba(244,63,94,0.45);border:2px solid white;">🎬</div>`,
-        iconSize: [32, 32],
-        iconAnchor: [16, 16]
+        html: `<div style="background:#f43f5e;color:white;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 4px 10px rgba(244,63,94,0.45);border:2px solid white;">🎬</div>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15]
       });
 
       gdanskCinemas.forEach(cinema => {
         const marker = L.marker([cinema.lat, cinema.lng], { icon: heartIcon }).addTo(mapInstance);
         marker.bindTooltip(cinema.name, { direction: "top", offset: [0, -12] });
-        marker.on("click", () => selectCinema(cinema));
+        marker.on("click", () => selectCinema(cinema, false));
+        cinemaMarkers[cinema.id] = marker;
       });
     }
 
-    function selectCinema(cinema) {
+    function selectCinema(cinema, flyToMap = true) {
       state.selectedCinema = cinema;
       state.selectedMovie = null;
       document.getElementById("btn-to-step-4").disabled = true;
 
-      document.getElementById("map-placeholder").classList.add("hidden");
-      document.getElementById("cinema-panel").classList.remove("hidden");
+      renderCinemaButtons();
+
+      if (flyToMap && mapInstance && cinemaMarkers[cinema.id]) {
+        mapInstance.flyTo([cinema.lat, cinema.lng], 14, { duration: 0.7 });
+        cinemaMarkers[cinema.id].openTooltip();
+      }
+
+      const panel = document.getElementById("cinema-panel");
+      panel.classList.remove("hidden");
       document.getElementById("selected-cinema-name").textContent = cinema.name;
       document.getElementById("selected-cinema-address").textContent = cinema.address;
 
       const list = document.getElementById("movies-list");
       list.innerHTML = "";
 
-      // Pobierz seanse dla wybranego kina i wybranej daty z repertuar.json
       const cinemaSchedule = state.repertuarData?.cinemas?.[cinema.id] || {};
       const dayMovies = cinemaSchedule[state.selectedDateISO] || [];
 
       const badge = document.getElementById("crawler-badge");
       if (dayMovies.length > 0) {
-        badge.textContent = `Aktualny repertuar (${dayMovies.length})`;
+        badge.textContent = `Repertuar (${dayMovies.length})`;
         badge.className = "text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-semibold";
       } else {
         badge.textContent = "Repertuar w przygotowaniu";
@@ -452,7 +481,6 @@
           list.appendChild(card);
         });
 
-        // Obsługa kliknięcia konkretnej godziny seansu
         list.querySelectorAll(".time-chip").forEach(chip => {
           chip.addEventListener("click", () => {
             list.querySelectorAll(".time-chip, .custom-option-btn").forEach(el => {
@@ -468,7 +496,6 @@
         });
       }
 
-      // Opcja uniwersalna: Wybierzemy film na miejscu / Inny film
       const customBtn = document.createElement("button");
       customBtn.type = "button";
       customBtn.className = "custom-option-btn w-full text-left p-3 rounded-xl border border-dashed border-rose-300 bg-white hover:bg-rose-50 transition-all cursor-pointer flex items-center gap-2.5";
@@ -489,6 +516,9 @@
         document.getElementById("btn-to-step-4").disabled = false;
       };
       list.appendChild(customBtn);
+
+      // Płynne przewinięcie do listy filmów na telefonie
+      setTimeout(() => panel.scrollIntoView({ behavior: "smooth", block: "nearest" }), 150);
     }
 
     // =========================================================================
