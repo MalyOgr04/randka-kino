@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30 19:39",
+  "updated_at": "2026-11-30 20:16",
   "cinemas": {
     "helios-forum": {
       "2026-11-30": [
@@ -6390,26 +6390,10 @@
     "helios-alfa": {
       "2026-11-30": [
         {
-          "title": "Papierowy tygrys",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:10"
-          ],
-          "poster": ""
-        },
-        {
           "title": "Violetta Villas",
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "21:30"
-          ],
-          "poster": ""
-        },
-        {
-          "title": "Poznaj swojego teścia",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:20"
           ],
           "poster": ""
         },
@@ -6422,6 +6406,17 @@
           "poster": "https://img.helios.pl/obrazy/93x134w/wydarzenie/klara-i-slonce-kino-konesera/klara-i-slonce-kino-konesera-plakat-252.jpg"
         },
         {
+          "title": "Poznaj swojego teścia",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "12:30",
+            "14:20",
+            "17:30",
+            "20:20"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/poznaj-swojego-tescia/poznaj-swojego-tescia-plakat-153.jpg"
+        },
+        {
           "title": "Pikkuli i świąteczny Renifer",
           "genre": "Helios Gdańsk • 2D",
           "times": [
@@ -6429,6 +6424,14 @@
             "15:20"
           ],
           "poster": "https://img.helios.pl/obrazy/93x134w/film/pikkuli-i-swiateczny-renifer/pikkuli-i-swiateczny-renifer-plakat-695.jpg"
+        },
+        {
+          "title": "Papierowy tygrys",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "20:10"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/papierowy-tygrys/papierowy-tygrys-plakat-419.jpg"
         },
         {
           "title": "Hokus: Królestwo magii",
@@ -6794,7 +6797,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -6803,7 +6807,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -6812,33 +6817,18 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         }
       ],
       "2026-12-02": [
         {
-          "title": "Papierowy tygrys",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:10"
-          ],
-          "poster": ""
-        },
-        {
           "title": "Violetta Villas",
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "21:30"
-          ],
-          "poster": ""
-        },
-        {
-          "title": "Poznaj swojego teścia",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:20"
           ],
           "poster": ""
         },
@@ -6851,6 +6841,17 @@
           "poster": "https://img.helios.pl/obrazy/93x134w/wydarzenie/klara-i-slonce-kino-konesera/klara-i-slonce-kino-konesera-plakat-252.jpg"
         },
         {
+          "title": "Poznaj swojego teścia",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "12:30",
+            "14:20",
+            "17:30",
+            "20:20"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/poznaj-swojego-tescia/poznaj-swojego-tescia-plakat-153.jpg"
+        },
+        {
           "title": "Pikkuli i świąteczny Renifer",
           "genre": "Helios Gdańsk • 2D",
           "times": [
@@ -6858,6 +6859,14 @@
             "15:20"
           ],
           "poster": "https://img.helios.pl/obrazy/93x134w/film/pikkuli-i-swiateczny-renifer/pikkuli-i-swiateczny-renifer-plakat-695.jpg"
+        },
+        {
+          "title": "Papierowy tygrys",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "20:10"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/papierowy-tygrys/papierowy-tygrys-plakat-419.jpg"
         },
         {
           "title": "Hokus: Królestwo magii",
@@ -7223,7 +7232,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -7232,7 +7242,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -7241,33 +7252,18 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         }
       ],
       "2026-12-05": [
         {
-          "title": "Papierowy tygrys",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:10"
-          ],
-          "poster": ""
-        },
-        {
           "title": "Violetta Villas",
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "21:30"
-          ],
-          "poster": ""
-        },
-        {
-          "title": "Poznaj swojego teścia",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:20"
           ],
           "poster": ""
         },
@@ -7280,6 +7276,17 @@
           "poster": "https://img.helios.pl/obrazy/93x134w/wydarzenie/klara-i-slonce-kino-konesera/klara-i-slonce-kino-konesera-plakat-252.jpg"
         },
         {
+          "title": "Poznaj swojego teścia",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "12:30",
+            "14:20",
+            "17:30",
+            "20:20"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/poznaj-swojego-tescia/poznaj-swojego-tescia-plakat-153.jpg"
+        },
+        {
           "title": "Pikkuli i świąteczny Renifer",
           "genre": "Helios Gdańsk • 2D",
           "times": [
@@ -7287,6 +7294,14 @@
             "15:20"
           ],
           "poster": "https://img.helios.pl/obrazy/93x134w/film/pikkuli-i-swiateczny-renifer/pikkuli-i-swiateczny-renifer-plakat-695.jpg"
+        },
+        {
+          "title": "Papierowy tygrys",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "20:10"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/papierowy-tygrys/papierowy-tygrys-plakat-419.jpg"
         },
         {
           "title": "Hokus: Królestwo magii",
@@ -7652,7 +7667,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -7661,7 +7677,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -7670,33 +7687,18 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         }
       ],
       "2026-12-06": [
         {
-          "title": "Papierowy tygrys",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:10"
-          ],
-          "poster": ""
-        },
-        {
           "title": "Violetta Villas",
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "21:30"
-          ],
-          "poster": ""
-        },
-        {
-          "title": "Poznaj swojego teścia",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:20"
           ],
           "poster": ""
         },
@@ -7709,6 +7711,17 @@
           "poster": "https://img.helios.pl/obrazy/93x134w/wydarzenie/klara-i-slonce-kino-konesera/klara-i-slonce-kino-konesera-plakat-252.jpg"
         },
         {
+          "title": "Poznaj swojego teścia",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "12:30",
+            "14:20",
+            "17:30",
+            "20:20"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/poznaj-swojego-tescia/poznaj-swojego-tescia-plakat-153.jpg"
+        },
+        {
           "title": "Pikkuli i świąteczny Renifer",
           "genre": "Helios Gdańsk • 2D",
           "times": [
@@ -7716,6 +7729,14 @@
             "15:20"
           ],
           "poster": "https://img.helios.pl/obrazy/93x134w/film/pikkuli-i-swiateczny-renifer/pikkuli-i-swiateczny-renifer-plakat-695.jpg"
+        },
+        {
+          "title": "Papierowy tygrys",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "20:10"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/papierowy-tygrys/papierowy-tygrys-plakat-419.jpg"
         },
         {
           "title": "Hokus: Królestwo magii",
@@ -8081,7 +8102,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -8090,7 +8112,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -8099,33 +8122,18 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         }
       ],
       "2026-12-07": [
         {
-          "title": "Papierowy tygrys",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:10"
-          ],
-          "poster": ""
-        },
-        {
           "title": "Violetta Villas",
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "21:30"
-          ],
-          "poster": ""
-        },
-        {
-          "title": "Poznaj swojego teścia",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:20"
           ],
           "poster": ""
         },
@@ -8138,6 +8146,17 @@
           "poster": "https://img.helios.pl/obrazy/93x134w/wydarzenie/klara-i-slonce-kino-konesera/klara-i-slonce-kino-konesera-plakat-252.jpg"
         },
         {
+          "title": "Poznaj swojego teścia",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "12:30",
+            "14:20",
+            "17:30",
+            "20:20"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/poznaj-swojego-tescia/poznaj-swojego-tescia-plakat-153.jpg"
+        },
+        {
           "title": "Pikkuli i świąteczny Renifer",
           "genre": "Helios Gdańsk • 2D",
           "times": [
@@ -8145,6 +8164,14 @@
             "15:20"
           ],
           "poster": "https://img.helios.pl/obrazy/93x134w/film/pikkuli-i-swiateczny-renifer/pikkuli-i-swiateczny-renifer-plakat-695.jpg"
+        },
+        {
+          "title": "Papierowy tygrys",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "20:10"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/papierowy-tygrys/papierowy-tygrys-plakat-419.jpg"
         },
         {
           "title": "Hokus: Królestwo magii",
@@ -8510,7 +8537,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -8519,7 +8547,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -8528,33 +8557,18 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         }
       ],
       "2026-12-09": [
         {
-          "title": "Papierowy tygrys",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:10"
-          ],
-          "poster": ""
-        },
-        {
           "title": "Violetta Villas",
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "21:30"
-          ],
-          "poster": ""
-        },
-        {
-          "title": "Poznaj swojego teścia",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:20"
           ],
           "poster": ""
         },
@@ -8567,6 +8581,17 @@
           "poster": "https://img.helios.pl/obrazy/93x134w/wydarzenie/klara-i-slonce-kino-konesera/klara-i-slonce-kino-konesera-plakat-252.jpg"
         },
         {
+          "title": "Poznaj swojego teścia",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "12:30",
+            "14:20",
+            "17:30",
+            "20:20"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/poznaj-swojego-tescia/poznaj-swojego-tescia-plakat-153.jpg"
+        },
+        {
           "title": "Pikkuli i świąteczny Renifer",
           "genre": "Helios Gdańsk • 2D",
           "times": [
@@ -8574,6 +8599,14 @@
             "15:20"
           ],
           "poster": "https://img.helios.pl/obrazy/93x134w/film/pikkuli-i-swiateczny-renifer/pikkuli-i-swiateczny-renifer-plakat-695.jpg"
+        },
+        {
+          "title": "Papierowy tygrys",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "20:10"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/papierowy-tygrys/papierowy-tygrys-plakat-419.jpg"
         },
         {
           "title": "Hokus: Królestwo magii",
@@ -8939,7 +8972,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -8948,7 +8982,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -8957,33 +8992,18 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         }
       ],
       "2026-12-12": [
         {
-          "title": "Papierowy tygrys",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:10"
-          ],
-          "poster": ""
-        },
-        {
           "title": "Violetta Villas",
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "21:30"
-          ],
-          "poster": ""
-        },
-        {
-          "title": "Poznaj swojego teścia",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:20"
           ],
           "poster": ""
         },
@@ -8996,6 +9016,17 @@
           "poster": "https://img.helios.pl/obrazy/93x134w/wydarzenie/klara-i-slonce-kino-konesera/klara-i-slonce-kino-konesera-plakat-252.jpg"
         },
         {
+          "title": "Poznaj swojego teścia",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "12:30",
+            "14:20",
+            "17:30",
+            "20:20"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/poznaj-swojego-tescia/poznaj-swojego-tescia-plakat-153.jpg"
+        },
+        {
           "title": "Pikkuli i świąteczny Renifer",
           "genre": "Helios Gdańsk • 2D",
           "times": [
@@ -9003,6 +9034,14 @@
             "15:20"
           ],
           "poster": "https://img.helios.pl/obrazy/93x134w/film/pikkuli-i-swiateczny-renifer/pikkuli-i-swiateczny-renifer-plakat-695.jpg"
+        },
+        {
+          "title": "Papierowy tygrys",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "20:10"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/papierowy-tygrys/papierowy-tygrys-plakat-419.jpg"
         },
         {
           "title": "Hokus: Królestwo magii",
@@ -9368,7 +9407,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -9377,7 +9417,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -9386,33 +9427,18 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         }
       ],
       "2026-12-13": [
         {
-          "title": "Papierowy tygrys",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:10"
-          ],
-          "poster": ""
-        },
-        {
           "title": "Violetta Villas",
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "21:30"
-          ],
-          "poster": ""
-        },
-        {
-          "title": "Poznaj swojego teścia",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:20"
           ],
           "poster": ""
         },
@@ -9425,6 +9451,17 @@
           "poster": "https://img.helios.pl/obrazy/93x134w/wydarzenie/klara-i-slonce-kino-konesera/klara-i-slonce-kino-konesera-plakat-252.jpg"
         },
         {
+          "title": "Poznaj swojego teścia",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "12:30",
+            "14:20",
+            "17:30",
+            "20:20"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/poznaj-swojego-tescia/poznaj-swojego-tescia-plakat-153.jpg"
+        },
+        {
           "title": "Pikkuli i świąteczny Renifer",
           "genre": "Helios Gdańsk • 2D",
           "times": [
@@ -9432,6 +9469,14 @@
             "15:20"
           ],
           "poster": "https://img.helios.pl/obrazy/93x134w/film/pikkuli-i-swiateczny-renifer/pikkuli-i-swiateczny-renifer-plakat-695.jpg"
+        },
+        {
+          "title": "Papierowy tygrys",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "20:10"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/papierowy-tygrys/papierowy-tygrys-plakat-419.jpg"
         },
         {
           "title": "Hokus: Królestwo magii",
@@ -9797,7 +9842,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -9806,7 +9852,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -9815,33 +9862,18 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         }
       ],
       "2026-12-14": [
         {
-          "title": "Papierowy tygrys",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:10"
-          ],
-          "poster": ""
-        },
-        {
           "title": "Violetta Villas",
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "21:30"
-          ],
-          "poster": ""
-        },
-        {
-          "title": "Poznaj swojego teścia",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:20"
           ],
           "poster": ""
         },
@@ -9854,6 +9886,17 @@
           "poster": "https://img.helios.pl/obrazy/93x134w/wydarzenie/klara-i-slonce-kino-konesera/klara-i-slonce-kino-konesera-plakat-252.jpg"
         },
         {
+          "title": "Poznaj swojego teścia",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "12:30",
+            "14:20",
+            "17:30",
+            "20:20"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/poznaj-swojego-tescia/poznaj-swojego-tescia-plakat-153.jpg"
+        },
+        {
           "title": "Pikkuli i świąteczny Renifer",
           "genre": "Helios Gdańsk • 2D",
           "times": [
@@ -9861,6 +9904,14 @@
             "15:20"
           ],
           "poster": "https://img.helios.pl/obrazy/93x134w/film/pikkuli-i-swiateczny-renifer/pikkuli-i-swiateczny-renifer-plakat-695.jpg"
+        },
+        {
+          "title": "Papierowy tygrys",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "20:10"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/papierowy-tygrys/papierowy-tygrys-plakat-419.jpg"
         },
         {
           "title": "Hokus: Królestwo magii",
@@ -10226,7 +10277,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -10235,7 +10287,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -10244,33 +10297,18 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         }
       ],
       "2026-12-16": [
         {
-          "title": "Papierowy tygrys",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:10"
-          ],
-          "poster": ""
-        },
-        {
           "title": "Violetta Villas",
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "21:30"
-          ],
-          "poster": ""
-        },
-        {
-          "title": "Poznaj swojego teścia",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:20"
           ],
           "poster": ""
         },
@@ -10283,6 +10321,17 @@
           "poster": "https://img.helios.pl/obrazy/93x134w/wydarzenie/klara-i-slonce-kino-konesera/klara-i-slonce-kino-konesera-plakat-252.jpg"
         },
         {
+          "title": "Poznaj swojego teścia",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "12:30",
+            "14:20",
+            "17:30",
+            "20:20"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/poznaj-swojego-tescia/poznaj-swojego-tescia-plakat-153.jpg"
+        },
+        {
           "title": "Pikkuli i świąteczny Renifer",
           "genre": "Helios Gdańsk • 2D",
           "times": [
@@ -10290,6 +10339,14 @@
             "15:20"
           ],
           "poster": "https://img.helios.pl/obrazy/93x134w/film/pikkuli-i-swiateczny-renifer/pikkuli-i-swiateczny-renifer-plakat-695.jpg"
+        },
+        {
+          "title": "Papierowy tygrys",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "20:10"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/papierowy-tygrys/papierowy-tygrys-plakat-419.jpg"
         },
         {
           "title": "Hokus: Królestwo magii",
@@ -10655,7 +10712,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -10664,7 +10722,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -10673,33 +10732,18 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         }
       ],
       "2026-12-19": [
         {
-          "title": "Papierowy tygrys",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:10"
-          ],
-          "poster": ""
-        },
-        {
           "title": "Violetta Villas",
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "21:30"
-          ],
-          "poster": ""
-        },
-        {
-          "title": "Poznaj swojego teścia",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:20"
           ],
           "poster": ""
         },
@@ -10712,6 +10756,17 @@
           "poster": "https://img.helios.pl/obrazy/93x134w/wydarzenie/klara-i-slonce-kino-konesera/klara-i-slonce-kino-konesera-plakat-252.jpg"
         },
         {
+          "title": "Poznaj swojego teścia",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "12:30",
+            "14:20",
+            "17:30",
+            "20:20"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/poznaj-swojego-tescia/poznaj-swojego-tescia-plakat-153.jpg"
+        },
+        {
           "title": "Pikkuli i świąteczny Renifer",
           "genre": "Helios Gdańsk • 2D",
           "times": [
@@ -10719,6 +10774,14 @@
             "15:20"
           ],
           "poster": "https://img.helios.pl/obrazy/93x134w/film/pikkuli-i-swiateczny-renifer/pikkuli-i-swiateczny-renifer-plakat-695.jpg"
+        },
+        {
+          "title": "Papierowy tygrys",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "20:10"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/papierowy-tygrys/papierowy-tygrys-plakat-419.jpg"
         },
         {
           "title": "Hokus: Królestwo magii",
@@ -11084,7 +11147,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -11093,7 +11157,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -11102,33 +11167,18 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         }
       ],
       "2026-12-20": [
         {
-          "title": "Papierowy tygrys",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:10"
-          ],
-          "poster": ""
-        },
-        {
           "title": "Violetta Villas",
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "21:30"
-          ],
-          "poster": ""
-        },
-        {
-          "title": "Poznaj swojego teścia",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:20"
           ],
           "poster": ""
         },
@@ -11141,6 +11191,17 @@
           "poster": "https://img.helios.pl/obrazy/93x134w/wydarzenie/klara-i-slonce-kino-konesera/klara-i-slonce-kino-konesera-plakat-252.jpg"
         },
         {
+          "title": "Poznaj swojego teścia",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "12:30",
+            "14:20",
+            "17:30",
+            "20:20"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/poznaj-swojego-tescia/poznaj-swojego-tescia-plakat-153.jpg"
+        },
+        {
           "title": "Pikkuli i świąteczny Renifer",
           "genre": "Helios Gdańsk • 2D",
           "times": [
@@ -11148,6 +11209,14 @@
             "15:20"
           ],
           "poster": "https://img.helios.pl/obrazy/93x134w/film/pikkuli-i-swiateczny-renifer/pikkuli-i-swiateczny-renifer-plakat-695.jpg"
+        },
+        {
+          "title": "Papierowy tygrys",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "20:10"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/papierowy-tygrys/papierowy-tygrys-plakat-419.jpg"
         },
         {
           "title": "Hokus: Królestwo magii",
@@ -11513,7 +11582,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -11522,7 +11592,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -11531,33 +11602,18 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         }
       ],
       "2026-12-21": [
         {
-          "title": "Papierowy tygrys",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:10"
-          ],
-          "poster": ""
-        },
-        {
           "title": "Violetta Villas",
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "21:30"
-          ],
-          "poster": ""
-        },
-        {
-          "title": "Poznaj swojego teścia",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:20"
           ],
           "poster": ""
         },
@@ -11570,6 +11626,17 @@
           "poster": "https://img.helios.pl/obrazy/93x134w/wydarzenie/klara-i-slonce-kino-konesera/klara-i-slonce-kino-konesera-plakat-252.jpg"
         },
         {
+          "title": "Poznaj swojego teścia",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "12:30",
+            "14:20",
+            "17:30",
+            "20:20"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/poznaj-swojego-tescia/poznaj-swojego-tescia-plakat-153.jpg"
+        },
+        {
           "title": "Pikkuli i świąteczny Renifer",
           "genre": "Helios Gdańsk • 2D",
           "times": [
@@ -11577,6 +11644,14 @@
             "15:20"
           ],
           "poster": "https://img.helios.pl/obrazy/93x134w/film/pikkuli-i-swiateczny-renifer/pikkuli-i-swiateczny-renifer-plakat-695.jpg"
+        },
+        {
+          "title": "Papierowy tygrys",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "20:10"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/papierowy-tygrys/papierowy-tygrys-plakat-419.jpg"
         },
         {
           "title": "Hokus: Królestwo magii",
@@ -11942,7 +12017,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -11951,7 +12027,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -11960,33 +12037,18 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         }
       ],
       "2026-12-23": [
         {
-          "title": "Papierowy tygrys",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:10"
-          ],
-          "poster": ""
-        },
-        {
           "title": "Violetta Villas",
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "21:30"
-          ],
-          "poster": ""
-        },
-        {
-          "title": "Poznaj swojego teścia",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:20"
           ],
           "poster": ""
         },
@@ -11999,6 +12061,17 @@
           "poster": "https://img.helios.pl/obrazy/93x134w/wydarzenie/klara-i-slonce-kino-konesera/klara-i-slonce-kino-konesera-plakat-252.jpg"
         },
         {
+          "title": "Poznaj swojego teścia",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "12:30",
+            "14:20",
+            "17:30",
+            "20:20"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/poznaj-swojego-tescia/poznaj-swojego-tescia-plakat-153.jpg"
+        },
+        {
           "title": "Pikkuli i świąteczny Renifer",
           "genre": "Helios Gdańsk • 2D",
           "times": [
@@ -12006,6 +12079,14 @@
             "15:20"
           ],
           "poster": "https://img.helios.pl/obrazy/93x134w/film/pikkuli-i-swiateczny-renifer/pikkuli-i-swiateczny-renifer-plakat-695.jpg"
+        },
+        {
+          "title": "Papierowy tygrys",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "20:10"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/papierowy-tygrys/papierowy-tygrys-plakat-419.jpg"
         },
         {
           "title": "Hokus: Królestwo magii",
@@ -12371,7 +12452,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -12380,7 +12462,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -12389,33 +12472,18 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         }
       ],
       "2026-12-26": [
         {
-          "title": "Papierowy tygrys",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:10"
-          ],
-          "poster": ""
-        },
-        {
           "title": "Violetta Villas",
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "21:30"
-          ],
-          "poster": ""
-        },
-        {
-          "title": "Poznaj swojego teścia",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:20"
           ],
           "poster": ""
         },
@@ -12428,6 +12496,17 @@
           "poster": "https://img.helios.pl/obrazy/93x134w/wydarzenie/klara-i-slonce-kino-konesera/klara-i-slonce-kino-konesera-plakat-252.jpg"
         },
         {
+          "title": "Poznaj swojego teścia",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "12:30",
+            "14:20",
+            "17:30",
+            "20:20"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/poznaj-swojego-tescia/poznaj-swojego-tescia-plakat-153.jpg"
+        },
+        {
           "title": "Pikkuli i świąteczny Renifer",
           "genre": "Helios Gdańsk • 2D",
           "times": [
@@ -12435,6 +12514,14 @@
             "15:20"
           ],
           "poster": "https://img.helios.pl/obrazy/93x134w/film/pikkuli-i-swiateczny-renifer/pikkuli-i-swiateczny-renifer-plakat-695.jpg"
+        },
+        {
+          "title": "Papierowy tygrys",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "20:10"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/papierowy-tygrys/papierowy-tygrys-plakat-419.jpg"
         },
         {
           "title": "Hokus: Królestwo magii",
@@ -12800,7 +12887,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -12809,7 +12897,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -12818,33 +12907,18 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         }
       ],
       "2026-12-27": [
         {
-          "title": "Papierowy tygrys",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:10"
-          ],
-          "poster": ""
-        },
-        {
           "title": "Violetta Villas",
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "21:30"
-          ],
-          "poster": ""
-        },
-        {
-          "title": "Poznaj swojego teścia",
-          "genre": "Helios Gdańsk • 2D",
-          "times": [
-            "20:20"
           ],
           "poster": ""
         },
@@ -12857,6 +12931,17 @@
           "poster": "https://img.helios.pl/obrazy/93x134w/wydarzenie/klara-i-slonce-kino-konesera/klara-i-slonce-kino-konesera-plakat-252.jpg"
         },
         {
+          "title": "Poznaj swojego teścia",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "12:30",
+            "14:20",
+            "17:30",
+            "20:20"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/poznaj-swojego-tescia/poznaj-swojego-tescia-plakat-153.jpg"
+        },
+        {
           "title": "Pikkuli i świąteczny Renifer",
           "genre": "Helios Gdańsk • 2D",
           "times": [
@@ -12864,6 +12949,14 @@
             "15:20"
           ],
           "poster": "https://img.helios.pl/obrazy/93x134w/film/pikkuli-i-swiateczny-renifer/pikkuli-i-swiateczny-renifer-plakat-695.jpg"
+        },
+        {
+          "title": "Papierowy tygrys",
+          "genre": "Helios Gdańsk • 2D",
+          "times": [
+            "20:10"
+          ],
+          "poster": "https://img.helios.pl/obrazy/93x134w/film/papierowy-tygrys/papierowy-tygrys-plakat-419.jpg"
         },
         {
           "title": "Hokus: Królestwo magii",
@@ -13229,7 +13322,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -13238,7 +13332,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         },
@@ -13247,7 +13342,8 @@
           "genre": "Helios Gdańsk • 2D",
           "times": [
             "17:00",
-            "18:00"
+            "18:00",
+            "20:15"
           ],
           "poster": "https://img.helios.pl/obrazy/190x274w/wydarzenie/violetta-villas-kino-kobiet/violetta-villas-kino-kobiet-plakat-863.jpg"
         }
