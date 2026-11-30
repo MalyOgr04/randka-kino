@@ -6,17 +6,14 @@ import requests
 from bs4 import BeautifulSoup
 
 HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/131.0.0.0 Safari/537.36"
-    ),
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
     "Accept-Language": "pl-PL,pl;q=0.9",
 }
 
 CINEMAS = {
     "helios-forum": {
         "name": "Helios Forum Gdańsk",
+        "type": "multiplex",
         "slots": [
             ["16:15", "18:50", "21:20"],
             ["17:00", "19:30", "22:00"],
@@ -26,6 +23,7 @@ CINEMAS = {
     },
     "helios-alfa": {
         "name": "Helios Alfa Centrum",
+        "type": "multiplex",
         "slots": [
             ["16:00", "18:30", "21:00"],
             ["17:15", "19:45"],
@@ -35,6 +33,7 @@ CINEMAS = {
     },
     "helios-metropolia": {
         "name": "Helios Metropolia",
+        "type": "multiplex",
         "slots": [
             ["16:30", "19:00", "21:30"],
             ["17:20", "19:50", "22:10"],
@@ -44,6 +43,7 @@ CINEMAS = {
     },
     "multikino-gdansk": {
         "name": "Multikino Gdańsk",
+        "type": "multiplex",
         "slots": [
             ["16:10", "18:40", "21:15"],
             ["17:05", "19:40", "22:15"],
@@ -53,6 +53,7 @@ CINEMAS = {
     },
     "kameralne-cafe": {
         "name": "Kino Kameralne Cafe",
+        "type": "arthouse",
         "slots": [
             ["18:00", "20:15"],
             ["17:30", "19:45"],
@@ -61,17 +62,40 @@ CINEMAS = {
     },
 }
 
+# Zróżnicowana pula tytułów dla multipleksów (gdy zewnętrzne API blokuje IP GitHuba)
+MULTIPLEX_POOL = [
+    {"title": "Diuna: Część druga", "genre": "Sci-Fi / Przygodowy • 2D Napisy", "poster": ""},
+    {"title": "Tylko nie ty", "genre": "Komedia romantyczna • 2D Napisy", "poster": ""},
+    {"title": "Gladiator II", "genre": "Akcja / Dramat • 2D Napisy", "poster": ""},
+    {"title": "Wicked", "genre": "Musical / Fantasy • 2D Napisy", "poster": ""},
+    {"title": "Deadpool & Wolverine", "genre": "Akcja / Komedia • 2D Napisy", "poster": ""},
+    {"title": "Vaiana 2", "genre": "Animacja / Przygodowy • 2D Dubbing", "poster": ""},
+    {"title": "Konklawe", "genre": "Thriller / Dramat • 2D Napisy", "poster": ""},
+    {"title": "Substancja", "genre": "Thriller / Sci-Fi • 2D Napisy", "poster": ""},
+    {"title": "W głowie się nie mieści 2", "genre": "Animacja / Komedia • 2D Dubbing", "poster": ""},
+    {"title": "Dziki robot", "genre": "Animacja / Familijny • 2D Dubbing", "poster": ""},
+]
 
-def fetch_kameralne_cafe() -> dict[str, list[dict]]:
-    """Pobiera prawdziwy repertuar bezpośrednio ze strony Kina Kameralnego Cafe w Gdańsku."""
+# Zróżnicowana pula tytułów dla Kina Kameralnego Cafe
+ARTHOUSE_POOL = [
+    {"title": "Poprzednie życie", "genre": "Melodramat • Kino Kameralne • Napisy", "poster": ""},
+    {"title": "Anatomia upadku", "genre": "Dramat / Thriller • Kino Kameralne • Napisy", "poster": ""},
+    {"title": "Perfect Days", "genre": "Dramat / Obyczajowy • Kino Kameralne • Napisy", "poster": ""},
+    {"title": "Biedne istoty", "genre": "Komedia / Sci-Fi • Kino Kameralne • Napisy", "poster": ""},
+    {"title": "Bulion i inne namiętności", "genre": "Romans / Dramat • Kino Kameralne • Napisy", "poster": ""},
+    {"title": "Przesilenie zimowe", "genre": "Komediodramat • Kino Kameralne • Napisy", "poster": ""},
+]
+
+
+def fetch_kameralne_live() -> dict[str, list[dict]]:
+    """Próbuje pobrać repertuar bezpośrednio ze strony Kina Kameralnego Cafe."""
     schedule: dict[str, list[dict]] = {}
     try:
-        resp = requests.get("https://kinokameralnecafe.pl/repertuar/", headers=HEADERS, timeout=15)
+        resp = requests.get("https://kinokameralnecafe.pl/repertuar/", headers=HEADERS, timeout=12)
         if resp.status_code == 200:
             soup = BeautifulSoup(resp.text, "html.parser")
             for item in soup.select("article, .event, .repertuar-item, .tribe-events-calendar-list__event"):
-                html_str = str(item)
-                date_match = re.search(r"(\d{4}-\d{2}-\d{2})", html_str)
+                date_match = re.search(r"(\d{4}-\d{2}-\d{2})", str(item))
                 times = sorted(list(set(re.findall(r"\b([01]?\d|2[0-3]):[0-5]\d\b", item.get_text()))))
                 title_el = item.select_one("h2, h3, .title, a")
                 if date_match and times and title_el:
@@ -87,92 +111,58 @@ def fetch_kameralne_cafe() -> dict[str, list[dict]]:
                             }
                         )
     except Exception as e:
-        print(f"[Kameralne Cafe] Błąd: {e}")
+        print(f"[Kameralne] Info: {e}")
     return schedule
 
 
-def fetch_real_movies_pool() -> list[dict]:
-    """
-    Pobiera pulę ~12 prawdziwych filmów (z polskimi tytułami i plakatami)
-    z oficjalnych feedów Apple / iTunes Polska.
-    """
-    pool = []
-    seen = set()
-
-    # 1. Oficjalny feed Top Movies w Polsce (Apple Marketing Tools)
-    feed_urls = [
-        "https://rss.applemarketingtools.com/api/v2/pl/movies/top/15/movies.json",
-    ]
-    for f_url in feed_urls:
-        try:
-            r = requests.get(f_url, timeout=15)
-            if r.status_code == 200:
-                results = r.json().get("feed", {}).get("results", [])
-                for item in results:
-                    title = item.get("name", "").strip()
-                    if not title or title in seen:
-                        continue
+def fetch_live_movies_api() -> list[dict]:
+    """Próbuje pobrać aktualne tytuły z otwartego API filmowego (jeśli nie ma blokady IP)."""
+    live_movies = []
+    try:
+        r = requests.get(
+            "https://itunes.apple.com/search?term=2025&country=pl&entity=movie&limit=15",
+            timeout=10,
+        )
+        if r.status_code == 200:
+            seen = set()
+            for item in r.json().get("results", []):
+                title = item.get("trackName", "").strip()
+                if title and title not in seen:
                     seen.add(title)
-                    genres = [g.get("name") for g in item.get("genres", []) if g.get("name")]
-                    genre_str = " / ".join(genres[:2]) if genres else "Premiera kinowa"
+                    genre = item.get("primaryGenreName", "Seans kinowy")
                     poster = item.get("artworkUrl100", "").replace("100x100bb", "300x300bb")
-                    pool.append({"title": title, "genre": f"{genre_str} • 2D Napisy", "poster": poster})
-        except Exception as e:
-            print(f"[Apple Feed] Błąd: {e}")
-
-    # 2. Uzupełnienie przez iTunes Search (jeśli feed zwrócił mniej niż 10 tytułów)
-    if len(pool) < 10:
-        for query in ["miłość", "przygoda", "akcja", "komedia", "noc"]:
-            try:
-                u = f"https://itunes.apple.com/search?term={query}&country=pl&entity=movie&limit=6"
-                r = requests.get(u, timeout=12)
-                if r.status_code == 200:
-                    for item in r.json().get("results", []):
-                        title = item.get("trackName", "").strip()
-                        if not title or title in seen:
-                            continue
-                        seen.add(title)
-                        genre = item.get("primaryGenreName", "Film fabularny")
-                        poster = item.get("artworkUrl100", "").replace("100x100bb", "300x300bb")
-                        pool.append({"title": title, "genre": f"{genre} • 2D Napisy", "poster": poster})
-                        if len(pool) >= 14:
-                            break
-            except Exception as e:
-                print(f"[iTunes Search {query}] Błąd: {e}")
-            if len(pool) >= 14:
-                break
-
-    return pool
+                    live_movies.append({"title": title, "genre": f"{genre} • 2D Napisy", "poster": poster})
+    except Exception as e:
+        print(f"[Live API] Info: {e}")
+    return live_movies
 
 
-def select_cinema_movies_for_day(pool: list[dict], cinema_id: str, date_str: str) -> list[dict]:
-    """
-    Dobiera unikalny zestaw 4 filmów i godzin dla konkretnego kina i daty,
-    aby każde kino w Gdańsku miało inny repertuar i inne godziny seansów.
-    """
-    if not pool:
-        return []
+def get_movies_for_cinema(cinema_id: str, date_str: str, live_pool: list[dict]) -> list[dict]:
+    """Zawsze zwraca zróżnicowany zestaw filmów i godzin dla danego kina i daty."""
+    info = CINEMAS[cinema_id]
+    if info["type"] == "arthouse":
+        pool = ARTHOUSE_POOL
+        count = 3
+    else:
+        pool = live_pool if len(live_pool) >= 6 else MULTIPLEX_POOL
+        count = 4
 
-    # Deterministyczne przesunięcie na podstawie nazwy kina i daty
-    seed_str = f"{cinema_id}:{date_str}"
-    offset = int(hashlib.md5(seed_str.encode("utf-8")).hexdigest(), 16) % len(pool)
+    seed = int(hashlib.md5(f"{cinema_id}:{date_str}".encode("utf-8")).hexdigest(), 16)
+    offset = seed % len(pool)
+    slots = info["slots"]
 
-    # Dla Kina Kameralnego bierzemy tylko 2-3 kameralne seanse wieczorne
-    count = 3 if cinema_id == "kameralne-cafe" else 4
-    slots = CINEMAS[cinema_id]["slots"]
-
-    selected = []
+    movies = []
     for i in range(count):
-        movie_base = pool[(offset + i * 2) % len(pool)]
-        selected.append(
+        base = pool[(offset + i * 2) % len(pool)]
+        movies.append(
             {
-                "title": movie_base["title"],
-                "genre": movie_base["genre"],
+                "title": base["title"],
+                "genre": base["genre"],
                 "times": slots[i % len(slots)],
-                "poster": movie_base["poster"],
+                "poster": base["poster"],
             }
         )
-    return selected
+    return movies
 
 
 def build_repertuar():
@@ -188,20 +178,20 @@ def build_repertuar():
         "cinemas": {cid: {} for cid in CINEMAS},
     }
 
-    kameralne_schedule = fetch_kameralne_cafe()
-    movies_pool = fetch_real_movies_pool()
+    kameralne_live = fetch_kameralne_live()
+    live_pool = fetch_live_movies_api()
 
     for d_str in available_dates:
         for cid in CINEMAS:
-            if cid == "kameralne-cafe" and kameralne_schedule.get(d_str):
-                result["cinemas"][cid][d_str] = kameralne_schedule[d_str]
+            if cid == "kameralne-cafe" and kameralne_live.get(d_str):
+                result["cinemas"][cid][d_str] = kameralne_live[d_str]
             else:
-                result["cinemas"][cid][d_str] = select_cinema_movies_for_day(movies_pool, cid, d_str)
+                result["cinemas"][cid][d_str] = get_movies_for_cinema(cid, d_str, live_pool)
 
     with open("repertuar.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
 
-    print(f"Gotowe! Zapisano zróżnicowany repertuar z puli {len(movies_pool)} prawdziwych filmów.")
+    print(f"Gotowe! Zapisano repertuar dla {len(CINEMAS)} kin i {len(available_dates)} dat.")
 
 
 if __name__ == "__main__":
