@@ -3,641 +3,858 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Zaproszenie do kina dla Karoliny 🎀🍿</title>
+  <title>Zaproszenie dla Karoliny ❤️🎀</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Quicksand', sans-serif;
-      background: linear-gradient(135deg, #fff0f6 0%, #ffe3ec 50%, #f8f0fc 100%);
+      background: linear-gradient(135deg, #fff0f6 0%, #ffe0ec 50%, #fce7f3 100%);
+      min-height: 100dvh;
       overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
     }
-    .font-serif-vip {
-      font-family: 'Playfair Display', serif;
+    .font-serif-romantic { font-family: 'Playfair Display', serif; }
+    .fade-in { animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-7px) rotate(2deg); }
+      50% { transform: translateY(-9px) rotate(3deg); }
     }
-    .animate-float {
-      animation: floatSlow 3.5s ease-in-out infinite;
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
     }
-    @keyframes tapParticle {
-      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
-      100% { transform: translate(-50%, -140px) scale(1.35) rotate(20deg); opacity: 0; }
+    @keyframes tapHeartFloat {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6) rotate(0deg); }
+      100% { opacity: 0; transform: translate(-50%, -95px) scale(1.35) rotate(16deg); }
     }
-    .tap-particle {
+    .tap-heart {
       position: fixed;
       pointer-events: none;
       z-index: 9999;
-      font-size: 22px;
-      animation: tapParticle 1.1s ease-out forwards;
+      font-size: 20px;
+      animation: tapHeartFloat 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .vip-ticket {
-      background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 28%, #b38728 52%, #fbf5b7 78%, #aa771c 100%);
-      box-shadow: 0 18px 38px -10px rgba(179, 135, 40, 0.55);
+    .animate-float { animation: floatSlow 3.5s ease-in-out infinite; }
+    .animate-wiggle { animation: wiggle 2.6s ease-in-out infinite; }
+    #map { height: 250px; width: 100%; border-radius: 1rem; z-index: 10; }
+    .leaflet-popup-content-wrapper { border-radius: 14px !important; font-family: 'Quicksand', sans-serif !important; }
+
+    /* Złota wejściówka VIP */
+    .golden-ticket {
+      position: relative;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 45%, #fde68a 100%);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 12px 28px -6px rgba(217, 119, 6, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
-    .ticket-cutout-left, .ticket-cutout-right {
-      position: absolute;
-      top: 50%;
-      width: 24px;
-      height: 24px;
-      background: #fff0f6;
-      border-radius: 9999px;
-      transform: translateY(-50%);
+    .golden-ticket::before, .golden-ticket::after {
+      content: ''; position: absolute; top: 64%; width: 22px; height: 22px;
+      background: #fff8fb; border-radius: 9999px; transform: translateY(-50%);
+      border: 2px solid #f59e0b;
     }
-    .ticket-cutout-left { left: -12px; }
-    .ticket-cutout-right { right: -12px; }
-    .custom-scroll::-webkit-scrollbar { width: 5px; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: #f472b6; border-radius: 9999px; }
+    .golden-ticket::before { left: -13px; border-left-color: transparent; border-bottom-color: transparent; transform: translateY(-50%) rotate(45deg); }
+    .golden-ticket::after { right: -13px; border-right-color: transparent; border-top-color: transparent; transform: translateY(-50%) rotate(45deg); }
   </style>
 </head>
-<body class="min-h-screen text-slate-800 pb-14 select-none">
+<body class="text-slate-800 flex flex-col items-center justify-center p-4 selection:bg-rose-200">
 
-  <!-- Główny kontener mobilny -->
-  <main class="max-w-md mx-auto px-4 pt-5">
+  <!-- Dekoracyjne wbudowane naklejki Pusheen & Hello Kitty w tle -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute top-6 left-4 w-20 h-16 opacity-60 animate-float" data-art="pusheen"></div>
+    <div class="absolute top-8 right-4 w-20 h-20 opacity-65 animate-float" style="animation-delay: 1s;" data-art="hellokitty"></div>
+    <div class="absolute bottom-8 left-4 w-20 h-20 opacity-60 animate-float" style="animation-delay: 1.5s;" data-art="hellokitty"></div>
+    <div class="absolute bottom-8 right-4 w-20 h-16 opacity-65 animate-float" style="animation-delay: 0.7s;" data-art="pusheen-love"></div>
+    <div class="absolute top-1/2 left-4 text-2xl opacity-30 animate-float">🎀</div>
+    <div class="absolute top-1/3 right-5 text-2xl opacity-30 animate-float">🐾</div>
+  </div>
 
-    <!-- KROK 0: Ekran powitalny z uciekającym przyciskiem NIE -->
-    <section id="step-intro" class="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl border-2 border-pink-200 text-center relative overflow-hidden">
-      <div class="inline-block px-3.5 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-bold tracking-wider uppercase mb-3">
-        Specjalne zaproszenie • Gdańsk 🎀
+  <main class="w-full max-w-md relative z-10">
+    <!-- Pasek postępu -->
+    <div id="progress-wrapper" class="mb-4 px-2">
+      <div class="flex justify-between text-xs font-semibold text-rose-500 mb-1.5">
+        <span id="step-label">Krok 1 z 4</span>
+        <span id="step-title">Zaproszenie 🎀</span>
+      </div>
+      <div class="w-full bg-white/80 h-2.5 rounded-full overflow-hidden shadow-inner border border-pink-100">
+        <div id="progress-bar" class="bg-gradient-to-r from-rose-400 via-pink-400 to-rose-500 h-full w-1/4 transition-all duration-500 rounded-full"></div>
+      </div>
+    </div>
+
+    <!-- KROK 1: Powitanie dla Karoliny z Pusheenem i Hello Kitty -->
+    <section id="step-1" class="relative bg-white/95 backdrop-blur-md rounded-3xl p-7 shadow-xl shadow-rose-200/60 border-2 border-pink-100 text-center fade-in">
+      <div class="absolute -top-7 -right-3 w-20 h-20 drop-shadow-md animate-wiggle" data-art="hellokitty"></div>
+
+      <div class="w-32 h-28 mx-auto mb-3 bg-gradient-to-b from-pink-50 to-rose-100/80 rounded-full flex items-center justify-center shadow-inner border-2 border-white animate-float">
+        <div class="w-28 h-24" data-art="pusheen-popcorn"></div>
       </div>
 
-      <!-- Wektorowe SVG Pusheen & Hello Kitty z popcornem -->
-      <div class="flex justify-center my-2 animate-float">
-        <svg width="230" height="120" viewBox="0 0 260 135" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Pusheen po lewej -->
-          <ellipse cx="75" cy="82" rx="46" ry="36" fill="#B8B0A8" stroke="#5A524C" stroke-width="3"/>
-          <path d="M42 56 L36 36 L56 48 Z" fill="#B8B0A8" stroke="#5A524C" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M98 54 L108 36 L86 47 Z" fill="#B8B0A8" stroke="#5A524C" stroke-width="3" stroke-linejoin="round"/>
-          <!-- Paski na grzbiecie Pusheena -->
-          <path d="M66 47 Q72 54 78 47" stroke="#5A524C" stroke-width="3" stroke-linecap="round"/>
-          <path d="M74 47 Q80 54 86 47" stroke="#5A524C" stroke-width="3" stroke-linecap="round"/>
-          <!-- Pyszczek Pusheena -->
-          <circle cx="58" cy="72" r="3.2" fill="#3D3632"/>
-          <circle cx="84" cy="72" r="3.2" fill="#3D3632"/>
-          <path d="M67 74 Q71 79 71 74 Q71 79 75 74" stroke="#3D3632" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-          <ellipse cx="48" cy="78" rx="5" ry="3" fill="#F9A8D4" opacity="0.8"/>
-          <ellipse cx="93" cy="78" rx="5" ry="3" fill="#F9A8D4" opacity="0.8"/>
-          <!-- Wąsy -->
-          <line x1="25" y1="68" x2="38" y2="70" stroke="#5A524C" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="25" y1="76" x2="38" y2="75" stroke="#5A524C" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="104" y1="70" x2="117" y2="68" stroke="#5A524C" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="104" y1="75" x2="117" y2="76" stroke="#5A524C" stroke-width="2.5" stroke-linecap="round"/>
-
-          <!-- Kubek z popcornem pośrodku -->
-          <polygon points="116,74 144,74 139,114 121,114" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.5"/>
-          <line x1="125" y1="74" x2="127" y2="114" stroke="#F43F5E" stroke-width="3"/>
-          <line x1="135" y1="74" x2="133" y2="114" stroke="#F43F5E" stroke-width="3"/>
-          <circle cx="122" cy="69" r="6" fill="#FEF08A" stroke="#EAB308" stroke-width="1.5"/>
-          <circle cx="130" cy="66" r="7" fill="#FEF9C3" stroke="#EAB308" stroke-width="1.5"/>
-          <circle cx="138" cy="70" r="6" fill="#FEF08A" stroke="#EAB308" stroke-width="1.5"/>
-
-          <!-- Hello Kitty po prawej -->
-          <ellipse cx="188" cy="78" rx="42" ry="34" fill="#FFFFFF" stroke="#334155" stroke-width="3"/>
-          <path d="M154 56 L149 34 L170 46 Z" fill="#FFFFFF" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M220 55 L226 34 L205 46 Z" fill="#FFFFFF" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
-          <!-- Różowa kokardka Hello Kitty -->
-          <path d="M204 42 C196 34, 194 52, 204 48 Z" fill="#F43F5E" stroke="#9F1239" stroke-width="2"/>
-          <path d="M214 44 C224 38, 222 56, 212 50 Z" fill="#F43F5E" stroke="#9F1239" stroke-width="2"/>
-          <circle cx="209" cy="46" r="4.5" fill="#FB7185" stroke="#9F1239" stroke-width="2"/>
-          <!-- Oczka i nosek Hello Kitty -->
-          <ellipse cx="171" cy="78" rx="3" ry="4" fill="#1E293B"/>
-          <ellipse cx="205" cy="78" rx="3" ry="4" fill="#1E293B"/>
-          <ellipse cx="188" cy="84" rx="4.5" ry="3" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5"/>
-          <line x1="142" y1="73" x2="155" y2="75" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="141" y1="81" x2="154" y2="81" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="221" y1="75" x2="234" y2="73" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="222" y1="81" x2="235" y2="81" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
-
-          <!-- Małe serduszko nad nimi -->
-          <path d="M130 28 C130 22, 121 22, 121 28 C121 34, 130 40, 130 40 C130 40, 139 34, 139 28 C139 22, 130 22, 130 28 Z" fill="#F43F5E"/>
-        </svg>
-      </div>
-
-      <h1 class="text-2xl font-bold text-slate-800 leading-snug mb-2">
-        Hej Karolina! 💖<br/>
-        <span class="text-pink-600">Pójdziesz ze mną do kina?</span>
+      <p class="text-xs uppercase tracking-widest text-rose-400 font-bold mb-2">Specjalne zaproszenie dla Karoliny 🎀</p>
+      <h1 class="font-serif-romantic text-2xl sm:text-3xl font-bold text-slate-800 leading-snug mb-3">
+        Karolina, czy dasz się zaprosić na wspólne wyjście do kina?
       </h1>
-      <p class="text-sm text-slate-600 mb-6">
-        Popcorn, nachosy i wybrany przez Ciebie film w Gdańsku już czekają!
+      <p class="text-sm text-slate-500 mb-7">
+        Obiecuję dobry film, najlepszy humor i cudownie spędzony czas w Gdańsku ✨🐾
       </p>
 
-      <div class="flex flex-col gap-3 relative min-h-[115px] items-center justify-center">
-        <button id="btn-yes" onclick="startPlanning()"
-          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold text-lg shadow-lg shadow-pink-300/60 hover:scale-[1.02] active:scale-95 transition z-10">
-          TAK, z wielką chęcią! 🍿💕
+      <div class="flex flex-col sm:flex-row gap-3 justify-center items-center relative min-h-[110px]">
+        <button id="btn-yes" onclick="goToStep(2)"
+          class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold rounded-2xl shadow-lg shadow-rose-300/60 active:scale-95 transition-all text-lg cursor-pointer z-20">
+          TAK! ❤️
         </button>
 
-        <button id="btn-no" ontouchstart="dodgeNoButton(event)" onmouseover="dodgeNoButton(event)" onclick="dodgeNoButton(event)"
-          class="py-2 px-5 rounded-xl bg-slate-100 text-slate-500 font-semibold text-sm border border-slate-200 transition-all duration-150">
-          Nie... 🙈
+        <button id="btn-no"
+          class="w-full sm:w-auto px-6 py-3 bg-slate-100 text-slate-500 font-semibold rounded-2xl border border-slate-200 transition-all text-sm cursor-pointer select-none z-10">
+          Nie...
+        </button>
+      </div>
+      <p id="no-hint" class="text-xs text-rose-400 font-medium mt-3 h-4 transition-opacity opacity-0"></p>
+    </section>
+
+    <!-- KROK 2: Kalendarz -->
+    <section id="step-2" class="relative hidden bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-xl shadow-rose-200/60 border-2 border-pink-100 fade-in">
+      <div class="w-24 h-16 mx-auto -mt-11 mb-1 drop-shadow-sm animate-float" data-art="pusheen"></div>
+
+      <div class="text-center mb-4">
+        <span class="inline-block px-3 py-1 bg-rose-100 text-rose-600 rounded-full text-xs font-bold mb-2">Wiedziałem! 🥰🎀</span>
+        <h2 class="font-serif-romantic text-2xl font-bold text-slate-800">Kiedy idziemy, Karolina?</h2>
+        <p class="text-xs text-slate-500 mt-1">Wybierz pasujący Ci dzień z najbliższych 4 tygodni</p>
+      </div>
+
+      <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3 mb-4 flex items-center gap-2.5 text-xs text-amber-800">
+        <span class="text-base">📅</span>
+        <span>Minione dni oraz <strong>wtorki, czwartki i piątki</strong> są wyszarzone i zablokowane.</span>
+      </div>
+
+      <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-400 mb-1.5">
+        <div>Pn</div><div class="text-rose-300">Wt</div><div>Śr</div><div class="text-rose-300">Cz</div><div class="text-rose-300">Pt</div><div class="text-rose-500">Sb</div><div class="text-rose-500">Nd</div>
+      </div>
+
+      <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 mb-5"></div>
+
+      <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+        <button onclick="goToStep(1)" class="text-xs font-semibold text-slate-400 hover:text-slate-600 py-2 px-3">← Wróć</button>
+        <button id="btn-to-step-3" disabled onclick="goToStep(3)"
+          class="px-6 py-2.5 bg-rose-500 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold rounded-xl text-sm shadow-md transition-all cursor-pointer disabled:cursor-not-allowed">
+          Dalej: Wybór kina →
         </button>
       </div>
     </section>
 
-    <!-- KROK 1-3: Kreator randki (ukryty do kliknięcia TAK) -->
-    <section id="step-planner" class="hidden space-y-5">
-
-      <!-- Pasek postępu -->
-      <div class="bg-white/90 backdrop-blur rounded-2xl p-3.5 shadow-sm border border-pink-100 flex items-center justify-between text-xs font-bold text-pink-600">
-        <span>✨ Kreator Randki dla Karoliny</span>
-        <span id="step-indicator">Krok 1 / 3</span>
+    <!-- KROK 3: Lista kin w Gdańsku + Mapa + Repertuar -->
+    <section id="step-3" class="hidden bg-white/95 backdrop-blur-md rounded-3xl p-5 shadow-xl shadow-rose-200/60 border-2 border-pink-100 fade-in">
+      <div class="text-center mb-3">
+        <h2 class="font-serif-romantic text-2xl font-bold text-slate-800">Wybierz kino w Gdańsku 🎬</h2>
+        <p class="text-xs text-slate-500">Kliknij kino z listy lub na mapie (<strong id="map-selected-date" class="text-rose-500"></strong>)</p>
       </div>
 
-      <!-- KROK 1: Wybór dnia -->
-      <div class="bg-white/95 rounded-3xl p-5 shadow-lg border border-pink-100">
-        <h2 class="text-lg font-bold text-slate-800 mb-1 flex items-center gap-2">
-          <span>📅</span> 1. Wybierz dzień naszego wyjścia
+      <div id="cinemas-buttons-list" class="grid grid-cols-1 gap-2 mb-3.5"></div>
+
+      <div class="relative rounded-2xl overflow-hidden border-2 border-rose-100 shadow-inner mb-4">
+        <div id="map"></div>
+        <button type="button" onclick="resetMapBounds()"
+          class="absolute top-2.5 right-2.5 z-[500] bg-white/95 hover:bg-white text-slate-700 text-[11px] font-bold px-2.5 py-1.5 rounded-xl shadow-md border border-rose-100 cursor-pointer flex items-center gap-1">
+          🗺️ Cały Gdańsk
+        </button>
+      </div>
+
+      <div id="cinema-panel" class="hidden bg-rose-50/70 rounded-2xl p-4 border border-rose-100 mb-4 fade-in">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-bold text-rose-400">Wybrane kino</span>
+            <h3 id="selected-cinema-name" class="font-bold text-base text-slate-800"></h3>
+            <p id="selected-cinema-address" class="text-xs text-slate-500"></p>
+          </div>
+          <span id="crawler-badge" class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-semibold">Repertuar</span>
+        </div>
+
+        <p class="text-xs font-bold text-slate-700 mb-2">Wybierz film i godzinę seansu:</p>
+        <div id="movies-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+        <button onclick="goToStep(2)" class="text-xs font-semibold text-slate-400 hover:text-slate-600 py-2 px-3">← Zmień datę</button>
+        <button id="btn-to-step-4" disabled onclick="goToStep(4)"
+          class="px-6 py-2.5 bg-rose-500 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold rounded-xl text-sm shadow-md transition-all cursor-pointer disabled:cursor-not-allowed">
+          Złoty Bilet →
+        </button>
+      </div>
+    </section>
+
+    <!-- KROK 4: Złoty Bilet VIP dla Karoliny i potwierdzenie -->
+    <section id="step-4" class="hidden bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-xl shadow-rose-200/60 border-2 border-pink-100 fade-in">
+      <div id="summary-view">
+        <div class="text-center mb-4">
+          <div class="flex justify-center items-center gap-3 mb-1.5">
+            <div class="w-11 h-11" data-art="hellokitty"></div>
+            <span class="text-3xl">✨🎟️✨</span>
+            <div class="w-14 h-11" data-art="pusheen-popcorn"></div>
+          </div>
+          <h2 class="font-serif-romantic text-2xl font-bold text-slate-800">Złoty Bilet VIP</h2>
+          <p class="text-xs text-slate-500">Sprawdź swoją wejściówkę i potwierdź 🎀</p>
+        </div>
+
+        <!-- ZŁOTA WEJŚCIÓWKA VIP -->
+        <div class="golden-ticket rounded-2xl p-5 mb-6 overflow-hidden">
+          <div class="flex items-center justify-between border-b border-amber-400/50 pb-2.5 mb-3">
+            <div>
+              <span class="text-[10px] uppercase tracking-widest font-extrabold text-amber-700 block">VIP PASS • GDAŃSK</span>
+              <span class="font-serif-romantic text-lg font-bold text-amber-950">Dla: Karolina ❤️</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-[10px] font-extrabold text-amber-900 uppercase">
+              Wstęp Gratis ✨
+            </span>
+          </div>
+
+          <div class="space-y-2.5 text-left">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider font-bold text-amber-700/90 block">Data seansu</span>
+              <p id="summary-date" class="font-bold text-amber-950 text-sm"></p>
+            </div>
+            <div>
+              <span class="text-[10px] uppercase tracking-wider font-bold text-amber-700/90 block">Kino</span>
+              <p id="summary-cinema" class="font-bold text-amber-950 text-sm"></p>
+            </div>
+            <div>
+              <span class="text-[10px] uppercase tracking-wider font-bold text-amber-700/90 block">Film i godzina</span>
+              <p id="summary-movie" class="font-bold text-amber-950 text-sm"></p>
+            </div>
+          </div>
+
+          <!-- Odcięta część biletu z kodem kreskowym -->
+          <div class="mt-4 pt-3 border-t-2 border-dashed border-amber-500/50 flex items-center justify-between">
+            <div class="text-[10px] font-bold text-amber-800">
+              RZĄD <span class="text-rose-600">❤️</span> • MIEJSCA <span class="text-amber-950">1 & 2</span>
+            </div>
+            <!-- Stylizowany kod kreskowy -->
+            <div class="flex items-center gap-[2px] h-6 opacity-75" aria-hidden="true">
+              <span class="w-[2px] h-full bg-amber-950"></span>
+              <span class="w-[1px] h-full bg-amber-950"></span>
+              <span class="w-[3px] h-full bg-amber-950"></span>
+              <span class="w-[1px] h-full bg-amber-950"></span>
+              <span class="w-[2px] h-full bg-amber-950"></span>
+              <span class="w-[3px] h-full bg-amber-950"></span>
+              <span class="w-[1px] h-full bg-amber-950"></span>
+              <span class="w-[2px] h-full bg-amber-950"></span>
+              <span class="w-[1px] h-full bg-amber-950"></span>
+              <span class="w-[3px] h-full bg-amber-950"></span>
+              <span class="w-[2px] h-full bg-amber-950"></span>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-confirm" onclick="submitDate()"
+          class="w-full py-4 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold rounded-2xl shadow-lg shadow-rose-300/70 active:scale-98 transition-all text-base cursor-pointer flex items-center justify-center gap-2">
+          <span>Potwierdzam randkę! 🎟️🎀</span>
+        </button>
+
+        <button onclick="goToStep(3)" class="w-full text-center text-xs font-semibold text-slate-400 hover:text-slate-600 mt-3 py-1">
+          ← Chcę jeszcze coś zmienić
+        </button>
+      </div>
+
+      <!-- Ekran finałowy z przyciskiem "Dodaj do kalendarza" -->
+      <div id="final-view" class="hidden text-center py-3 fade-in">
+        <div class="flex justify-center items-center gap-4 mb-3">
+          <div class="w-28 h-24 animate-bounce" data-art="pusheen-love"></div>
+          <div class="w-24 h-24 animate-bounce" style="animation-delay: 0.2s;" data-art="hellokitty"></div>
+        </div>
+        <h2 class="font-serif-romantic text-3xl font-bold text-rose-600 mb-2">
+          Widzimy się w kinie, Karolina! ❤️🎀
         </h2>
-        <p class="text-xs text-slate-500 mb-4">
-          Dostępne dni: Poniedziałki, Środy, Soboty i Niedziele (daty z przeszłości są zablokowane).
-        </p>
-        <div id="calendar-grid" class="grid grid-cols-2 gap-2.5"></div>
-      </div>
-
-      <!-- KROK 2: Wybór kina na mapie Gdańska -->
-      <div class="bg-white/95 rounded-3xl p-5 shadow-lg border border-pink-100">
-        <h2 class="text-lg font-bold text-slate-800 mb-1 flex items-center gap-2">
-          <span>📍</span> 2. Wybierz kino w Gdańsku
-        </h2>
-        <p class="text-xs text-slate-500 mb-3">
-          Kliknij pinezkę na mapie lub wybierz kino z listy poniżej:
+        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+          Twoje wybory zostały wysłane! Szykuj się na cudowny wieczór. Już nie mogę się doczekać! 🐾✨
         </p>
 
-        <div id="gdansk-map" class="w-full h-52 rounded-2xl overflow-hidden border-2 border-pink-200 mb-3 z-0"></div>
-        <div id="cinema-buttons" class="grid grid-cols-1 gap-2"></div>
-      </div>
+        <div class="bg-amber-50/90 rounded-2xl p-4 text-xs text-amber-950 font-medium border border-amber-300 mb-4" id="final-recap"></div>
 
-      <!-- KROK 3: Repertuar wybranego kina -->
-      <div class="bg-white/95 rounded-3xl p-5 shadow-lg border border-pink-100">
-        <div class="flex items-center justify-between mb-1">
-          <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-            <span>🎬</span> 3. Wybierz film i godzinę
-          </h2>
-          <span id="repertuar-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-600">
-            Repertuar
-          </span>
-        </div>
-        <p id="selected-summary-label" class="text-xs text-slate-500 mb-3">
-          Najpierw wybierz dzień i kino powyżej.
-        </p>
-
-        <div id="movies-container" class="space-y-3 max-h-[380px] overflow-y-auto pr-1 custom-scroll"></div>
-
-        <!-- Opcja wpisania własnego tytułu, gdyby danego dnia kino nie miało jeszcze rozpiski -->
-        <div class="mt-4 pt-3 border-t border-pink-100">
-          <label class="block text-xs font-bold text-slate-600 mb-1.5">
-            Lub wpisz własny pomysł na film / godzinę:
-          </label>
-          <div class="flex gap-2">
-            <input id="custom-movie-input" type="text" placeholder="Np. Dowolny film o 19:00..."
-              class="flex-1 text-xs px-3 py-2.5 rounded-xl border border-pink-200 focus:outline-none focus:border-pink-500 bg-pink-50/40" />
-            <button onclick="selectCustomMovie()"
-              class="px-3.5 py-2.5 rounded-xl bg-pink-500 text-white text-xs font-bold hover:bg-pink-600 active:scale-95 transition">
-              Wybierz
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Przycisk finalizacji -->
-      <button id="btn-finish" onclick="finalizeInvitation()" disabled
-        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold text-base shadow-xl disabled:opacity-40 disabled:pointer-events-none active:scale-95 transition">
-        Odbierz swój Złoty Bilet VIP 🎟️✨
-      </button>
-    </section>
-
-    <!-- KROK 4: Złoty Bilet VIP + Bezpośredni zapis do kalendarza iOS / Android -->
-    <section id="step-ticket" class="hidden space-y-5">
-      <div class="text-center">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-2">
-          ✨ Zarezerwowano dla Karoliny! ✨
-        </span>
-        <h2 class="text-2xl font-bold text-slate-800">Twój Złoty Bilet VIP 🎟️</h2>
-        <p class="text-xs text-slate-600 mt-1">
-          Zapisz wydarzenie w kalendarzu jednym kliknięciem — powiadomienie zostało już wysłane!
-        </p>
-      </div>
-
-      <!-- Złoty bilet -->
-      <div class="vip-ticket rounded-3xl p-6 text-amber-950 relative overflow-hidden border-2 border-amber-300">
-        <div class="ticket-cutout-left"></div>
-        <div class="ticket-cutout-right"></div>
-
-        <div class="flex justify-between items-center border-b border-amber-900/20 pb-3 mb-4">
-          <span class="text-xs font-extrabold tracking-widest uppercase">VIP PASS • KAROLINA</span>
-          <span class="text-lg">🎀🍿</span>
-        </div>
-
-        <h3 id="ticket-movie" class="font-serif-vip text-2xl font-bold leading-tight mb-3 text-amber-950">
-          Wybrany Film
-        </h3>
-
-        <div class="grid grid-cols-2 gap-3 text-xs bg-white/40 rounded-2xl p-3.5 mb-4 backdrop-blur-xs">
-          <div>
-            <span class="block text-[10px] uppercase font-bold text-amber-900/70">Kino</span>
-            <strong id="ticket-cinema" class="text-sm">Helios Forum Gdańsk</strong>
-          </div>
-          <div>
-            <span class="block text-[10px] uppercase font-bold text-amber-900/70">Data i godzina</span>
-            <strong id="ticket-datetime" class="text-sm">Sobota, 18:30</strong>
-          </div>
-          <div>
-            <span class="block text-[10px] uppercase font-bold text-amber-900/70">Rząd / Miejsce</span>
-            <strong class="text-sm">VIP • Dla Dwojga ❤️</strong>
-          </div>
-          <div>
-            <span class="block text-[10px] uppercase font-bold text-amber-900/70">Pakiet</span>
-            <strong class="text-sm">Duży Popcorn + Napój</strong>
-          </div>
-        </div>
-
-        <!-- Dekoracyjny kod kreskowy -->
-        <div class="pt-2 border-t border-dashed border-amber-900/30 flex flex-col items-center">
-          <div class="h-8 w-full max-w-[220px] opacity-80"
-            style="background: repeating-linear-gradient(90deg, #451a03 0px, #451a03 2px, transparent 2px, transparent 5px, #451a03 5px, #451a03 9px, transparent 9px, transparent 11px);">
-          </div>
-          <span class="text-[10px] font-mono tracking-widest mt-1 text-amber-950/80">KAROLINA-VIP-GDANSK-2026</span>
-        </div>
-      </div>
-
-      <!-- Przycisk bezpośredniego dodania do kalendarza iOS / Android -->
-      <div class="space-y-2.5">
-        <button onclick="openInCalendar()"
-          class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold shadow-lg shadow-pink-300/60 hover:opacity-95 active:scale-95 transition flex items-center justify-center gap-2">
-          <span>📅 Dodaj bezpośrednio do kalendarza</span>
-        </button>
-
-        <button onclick="editSelection()"
-          class="w-full py-3 px-5 rounded-2xl bg-white/90 text-slate-600 font-semibold text-sm border border-pink-200 hover:bg-pink-50 transition">
-          ← Zmień dzień, kino lub film
+        <!-- Przycisk bezpośredniego dodania wydarzenia do kalendarza iOS / Android -->
+        <button type="button" onclick="downloadCalendarEvent()"
+          class="w-full py-3.5 px-4 bg-white hover:bg-rose-50 text-rose-600 font-bold rounded-2xl border-2 border-rose-200 shadow-sm active:scale-98 transition-all text-sm cursor-pointer flex items-center justify-center gap-2">
+          <span>📅 Dodaj randkę do kalendarza</span>
         </button>
       </div>
     </section>
-
   </main>
 
   <script>
-    // Konfiguracja kin w Gdańsku
-    const CINEMAS_DATA = [
-      { id: 'helios-forum', name: 'Helios Forum Gdańsk', district: 'Śródmieście • Targ Sienny 7', lat: 54.3504, lng: 18.6458 },
-      { id: 'helios-alfa', name: 'Helios Alfa Centrum', district: 'Przymorze • Kołobrzeska 41C', lat: 54.4071, lng: 18.5919 },
-      { id: 'helios-metropolia', name: 'Helios Metropolia', district: 'Wrzeszcz • Kilińskiego 4', lat: 54.3821, lng: 18.6064 },
-      { id: 'multikino-gdansk', name: 'Multikino Gdańsk', district: 'Wrzeszcz • Zwycięstwa 14', lat: 54.3712, lng: 18.6248 },
-      { id: 'kameralne-cafe', name: 'Kino Kameralne Cafe', district: 'Śródmieście • Lektykarska 4', lat: 54.3519, lng: 18.6525 }
-    ];
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/mwlodnrn";
+    const MAPTILER_API_KEY = "aT0omb2ICP7FtYb0CkP2";
 
-    const state = {
-      selectedDate: null,
-      selectedDateLabel: '',
-      selectedCinemaId: 'helios-forum',
-      selectedCinemaName: 'Helios Forum Gdańsk',
-      selectedMovie: '',
-      selectedTime: '',
-      repertuar: null,
-      map: null,
-      markers: {}
-    };
-
-    // Latające serduszka i kokardki przy dotknięciu ekranu
-    document.addEventListener('pointerdown', (e) => {
-      const icons = ['💖', '🎀', '🍿', '✨', '💕'];
-      const particle = document.createElement('span');
-      particle.className = 'tap-particle';
-      particle.textContent = icons[Math.floor(Math.random() * icons.length)];
-      particle.style.left = `${e.clientX}px`;
-      particle.style.top = `${e.clientY}px`;
-      document.body.appendChild(particle);
-      setTimeout(() => particle.remove(), 1100);
+    // =========================================================================
+    // Animowane serduszka i kokardki przy dotknięciu ekranu
+    // =========================================================================
+    const tapEmojis = ["❤️", "💖", "🎀", "💕", "✨"];
+    document.addEventListener("pointerdown", (e) => {
+      const heart = document.createElement("span");
+      heart.className = "tap-heart";
+      heart.textContent = tapEmojis[Math.floor(Math.random() * tapEmojis.length)];
+      heart.style.left = `${e.clientX}px`;
+      heart.style.top = `${e.clientY}px`;
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 950);
     });
 
-    // Uciekający przycisk "Nie..."
-    let noClicks = 0;
-    function dodgeNoButton(e) {
-      if (e) e.preventDefault();
-      noClicks++;
-      const btn = document.getElementById('btn-no');
-      const texts = ['Na pewno nie? 🥺', 'Ej, kliknij TAK! 🎀', 'Popcorn stygnie! 🍿', 'Nie ma takiej opcji 😘', 'Spróbuj jeszcze raz 💕'];
-      btn.textContent = texts[noClicks % texts.length];
-      const maxX = 110;
-      const maxY = 55;
-      const randX = Math.floor(Math.random() * (maxX * 2 + 1)) - maxX;
-      const randY = Math.floor(Math.random() * (maxY * 2 + 1)) - maxY;
-      btn.style.transform = `translate(${randX}px, ${randY}px)`;
-    }
+    // =========================================================================
+    // Wbudowane ilustracje wektorowe: Hello Kitty & Pusheen
+    // =========================================================================
+    const CUTE_SVGS = {
+      hellokitty: `
+        <svg viewBox="0 0 120 110" class="w-full h-full overflow-visible">
+          <path d="M26 42 L20 14 L46 28 Z" fill="#ffffff" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M94 42 L100 14 L74 28 Z" fill="#ffffff" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          <ellipse cx="60" cy="60" rx="42" ry="33" fill="#ffffff" stroke="#334155" stroke-width="3.5"/>
+          <ellipse cx="42" cy="60" rx="3.4" ry="4.6" fill="#1e293b"/>
+          <ellipse cx="78" cy="60" rx="3.4" ry="4.6" fill="#1e293b"/>
+          <ellipse cx="60" cy="68" rx="4.8" ry="3.4" fill="#facc15" stroke="#334155" stroke-width="2.2"/>
+          <line x1="12" y1="54" x2="27" y2="57" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+          <line x1="10" y1="64" x2="26" y2="64" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+          <line x1="14" y1="74" x2="28" y2="71" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+          <line x1="108" y1="54" x2="93" y2="57" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+          <line x1="110" y1="64" x2="94" y2="64" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+          <line x1="106" y1="74" x2="92" y2="71" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+          <g transform="translate(83, 25) rotate(22)">
+            <ellipse cx="-11" cy="0" rx="10" ry="8" fill="#fb7185" stroke="#334155" stroke-width="2.8"/>
+            <ellipse cx="11" cy="0" rx="10" ry="8" fill="#fb7185" stroke="#334155" stroke-width="2.8"/>
+            <circle cx="-6" cy="0" r="2.2" fill="#be123c"/>
+            <circle cx="6" cy="0" r="2.2" fill="#be123c"/>
+            <circle cx="0" cy="0" r="5.5" fill="#f43f5e" stroke="#334155" stroke-width="2.8"/>
+          </g>
+        </svg>`,
+      pusheen: `
+        <svg viewBox="0 0 140 105" class="w-full h-full overflow-visible">
+          <path d="M106 72 C126 68, 132 52, 118 48 C108 45, 102 58, 102 64" fill="#b4ada7" stroke="#4a403a" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M114 53 L121 57 M111 61 L119 64" stroke="#5c5049" stroke-width="3" stroke-linecap="round"/>
+          <path d="M26 78 C22 50, 34 32, 46 28 L50 14 L60 25 C66 24, 74 24, 80 25 L90 14 L94 28 C108 34, 116 54, 112 78 C110 88, 96 92, 70 92 C44 92, 28 88, 26 78 Z" fill="#b4ada7" stroke="#4a403a" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M64 25 L64 34 M70 24 L70 35 M76 25 L76 34" stroke="#5c5049" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M101 46 L110 44 M103 55 L113 54" stroke="#5c5049" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="53" cy="48" r="3.3" fill="#3b312b"/>
+          <circle cx="87" cy="48" r="3.3" fill="#3b312b"/>
+          <ellipse cx="45" cy="54" rx="5" ry="3" fill="#fda4af" opacity="0.85"/>
+          <ellipse cx="95" cy="54" rx="5" ry="3" fill="#fda4af" opacity="0.85"/>
+          <path d="M64 51 Q67 55 70 51 Q73 55 76 51" fill="none" stroke="#3b312b" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="20" y1="46" x2="32" y2="48" stroke="#4a403a" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="20" y1="54" x2="32" y2="54" stroke="#4a403a" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="120" y1="46" x2="108" y2="48" stroke="#4a403a" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="120" y1="54" x2="108" y2="54" stroke="#4a403a" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M46 88 C46 82, 54 82, 54 88 M86 88 C86 82, 94 82, 94 88" fill="none" stroke="#4a403a" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+      "pusheen-popcorn": `
+        <svg viewBox="0 0 140 115" class="w-full h-full overflow-visible">
+          <path d="M106 76 C126 72, 132 56, 118 52 C108 49, 102 62, 102 68" fill="#b4ada7" stroke="#4a403a" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M26 82 C22 52, 34 32, 46 28 L50 14 L60 25 C66 24, 74 24, 80 25 L90 14 L94 28 C108 34, 116 54, 112 82 C110 92, 96 96, 70 96 C44 96, 28 92, 26 82 Z" fill="#b4ada7" stroke="#4a403a" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M64 25 L64 34 M70 24 L70 35 M76 25 L76 34" stroke="#5c5049" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="53" cy="46" r="3.3" fill="#3b312b"/>
+          <circle cx="87" cy="46" r="3.3" fill="#3b312b"/>
+          <ellipse cx="44" cy="52" rx="5" ry="3" fill="#fda4af" opacity="0.9"/>
+          <ellipse cx="96" cy="52" rx="5" ry="3" fill="#fda4af" opacity="0.9"/>
+          <path d="M64 49 Q67 53 70 49 Q73 53 76 49" fill="none" stroke="#3b312b" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="20" y1="45" x2="32" y2="47" stroke="#4a403a" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="20" y1="53" x2="32" y2="53" stroke="#4a403a" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="120" y1="45" x2="108" y2="47" stroke="#4a403a" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="120" y1="53" x2="108" y2="53" stroke="#4a403a" stroke-width="2.8" stroke-linecap="round"/>
+          <g transform="translate(52, 58)">
+            <circle cx="8" cy="6" r="6" fill="#fef08a" stroke="#4a403a" stroke-width="2"/>
+            <circle cx="18" cy="4" r="7" fill="#fef9c3" stroke="#4a403a" stroke-width="2"/>
+            <circle cx="28" cy="6" r="6" fill="#fef08a" stroke="#4a403a" stroke-width="2"/>
+            <circle cx="14" cy="9" r="5.5" fill="#fde047"/>
+            <polygon points="3,10 33,10 29,36 7,36" fill="#ffffff" stroke="#4a403a" stroke-width="2.5" stroke-linejoin="round"/>
+            <line x1="11" y1="10" x2="12" y2="36" stroke="#f43f5e" stroke-width="3.5"/>
+            <line x1="18" y1="10" x2="18" y2="36" stroke="#f43f5e" stroke-width="3.5"/>
+            <line x1="25" y1="10" x2="24" y2="36" stroke="#f43f5e" stroke-width="3.5"/>
+            <ellipse cx="3" cy="22" rx="5.5" ry="4" fill="#b4ada7" stroke="#4a403a" stroke-width="2.5"/>
+            <ellipse cx="33" cy="22" rx="5.5" ry="4" fill="#b4ada7" stroke="#4a403a" stroke-width="2.5"/>
+          </g>
+        </svg>`,
+      "pusheen-love": `
+        <svg viewBox="0 0 140 115" class="w-full h-full overflow-visible">
+          <path d="M36 18 C36 13, 29 13, 29 18 C29 23, 36 27, 36 27 C36 27, 43 23, 43 18 C43 13, 36 13, 36 18 Z" fill="#f43f5e"/>
+          <path d="M106 14 C106 9, 99 9, 99 14 C99 19, 106 23, 106 23 C106 23, 113 19, 113 14 C113 9, 106 9, 106 14 Z" fill="#ec4899"/>
+          <path d="M106 78 C126 74, 132 58, 118 54 C108 51, 102 64, 102 70" fill="#b4ada7" stroke="#4a403a" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M26 84 C22 54, 34 34, 46 30 L50 16 L60 27 C66 26, 74 26, 80 27 L90 16 L94 30 C108 36, 116 56, 112 84 C110 94, 96 98, 70 98 C44 98, 28 94, 26 84 Z" fill="#b4ada7" stroke="#4a403a" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M64 27 L64 36 M70 26 L70 37 M76 27 L76 36" stroke="#5c5049" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M48 50 Q53 43 58 50" fill="none" stroke="#3b312b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M82 50 Q87 43 92 50" fill="none" stroke="#3b312b" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="44" cy="55" rx="5.5" ry="3.2" fill="#fda4af"/>
+          <ellipse cx="96" cy="55" rx="5.5" ry="3.2" fill="#fda4af"/>
+          <path d="M64 52 Q67 56 70 52 Q73 56 76 52" fill="none" stroke="#3b312b" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M70 67 C70 60, 56 60, 56 69 C56 78, 70 86, 70 86 C70 86, 84 78, 84 69 C84 60, 70 60, 70 67 Z" fill="#f43f5e" stroke="#4a403a" stroke-width="2.5"/>
+        </svg>`
+    };
 
-    // Przejście do kreatora randki
-    async function startPlanning() {
-      document.getElementById('step-intro').classList.add('hidden');
-      document.getElementById('step-planner').classList.remove('hidden');
+    document.querySelectorAll("[data-art]").forEach(el => {
+      const key = el.getAttribute("data-art");
+      if (CUTE_SVGS[key]) el.innerHTML = CUTE_SVGS[key];
+    });
 
-      await loadRepertuar();
-      renderCalendarDates();
-      initMapAndCinemas();
-      renderMoviesForSelection();
-    }
+    const state = {
+      selectedDateISO: null,
+      selectedDateLabel: null,
+      selectedCinema: null,
+      selectedMovie: null,
+      selectedTime: null,
+      repertuarData: null
+    };
 
-    // Pobranie aktualnego repertuaru z pliku repertuar.json
+    const gdanskCinemas = [
+      { id: "helios-forum", name: "Helios Forum Gdańsk", district: "Śródmieście (SKM Gdańsk Śródmieście)", address: "Targ Sienny 7, Gdańsk", lat: 54.3514, lng: 18.6458 },
+      { id: "helios-alfa", name: "Helios Alfa Centrum", district: "Przymorze", address: "Kołobrzeska 41C, Gdańsk", lat: 54.4079, lng: 18.5919 },
+      { id: "helios-metropolia", name: "Helios Metropolia", district: "Wrzeszcz (przy PKP/SKM)", address: "Jana Kilińskiego 4, Gdańsk", lat: 54.3812, lng: 18.6079 },
+      { id: "multikino-gdansk", name: "Multikino Gdańsk", district: "Aniołki / Wrzeszcz", address: "Aleja Zwycięstwa 14, Gdańsk", lat: 54.3712, lng: 18.6267 },
+      { id: "kameralne-cafe", name: "Kino Kameralne Cafe", district: "Główne Miasto (klimatyczne)", address: "Lektykarska 4, Gdańsk", lat: 54.3518, lng: 18.6512 }
+    ];
+
     async function loadRepertuar() {
       try {
-        const res = await fetch(`repertuar.json?v=${Date.now()}`);
+        const res = await fetch(`./repertuar.json?t=${Date.now()}`);
         if (res.ok) {
-          state.repertuar = await res.json();
+          state.repertuarData = await res.json();
         }
-      } catch (err) {
-        console.warn('Nie udało się pobrać repertuar.json:', err);
+      } catch (e) {
+        console.warn("Nie udało się wczytać repertuar.json", e);
       }
     }
+    loadRepertuar();
 
-    // Generowanie kalendarza z automatyczną blokadą przeszłych dni oraz wtorków, czwartków i piątków
-    function renderCalendarDates() {
-      const grid = document.getElementById('calendar-grid');
-      grid.innerHTML = '';
+    // =========================================================================
+    // KROK 1: Uciekający przycisk "Nie..."
+    // =========================================================================
+    const btnNo = document.getElementById("btn-no");
+    const btnYes = document.getElementById("btn-yes");
+    const noHint = document.getElementById("no-hint");
+    const noMessages = [
+      "Jesteś pewna, Karolina? 🤔", "Pusheen mówi: kliknij TAK! 🐱", "Hello Kitty też tak myśli! 🎀",
+      "Ten przycisk nie działa 😜", "Złoty bilet czeka! ✨",
+      "Nie ma takiej opcji ❤️", "Kliknij różowy przycisk! 💕"
+    ];
+    let noAttempts = 0;
 
-      const now = new Date();
-      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const dayNames = ['Niedziela', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota'];
-      const monthNames = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
+    function dodgeNoButton(e) {
+      if (e) e.preventDefault();
+      noAttempts++;
+      btnNo.textContent = noMessages[noAttempts % noMessages.length];
+      noHint.textContent = "Podpowiedź: właściwa odpowiedź jest po lewej 💕";
+      noHint.classList.remove("opacity-0");
 
-      // Pokazujemy najpierw najbliższe 14 dni (w tym zablokowane, żeby było widać że są szare/niedostępne)
-      let firstAvailableSet = false;
+      const maxX = Math.min(window.innerWidth - 150, 200);
+      const randomX = (Math.random() - 0.5) * maxX;
+      const randomY = (Math.random() - 0.5) * 110;
+      btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
 
-      for (let i = 0; i < 16; i++) {
-        const d = new Date(todayMidnight);
-        d.setDate(todayMidnight.getDate() + i);
+      const scale = Math.min(1 + noAttempts * 0.06, 1.35);
+      btnYes.style.transform = `scale(${scale})`;
+    }
 
-        const weekday = d.getDay(); // 0=Nd, 1=Pn, 2=Wt, 3=Śr, 4=Czw, 5=Pt, 6=Sob
-        const isPast = d < todayMidnight;
-        const isAllowedWeekday = [0, 1, 3, 6].includes(weekday); // Nd, Pn, Śr, Sob
-        const isAvailable = !isPast && isAllowedWeekday;
+    btnNo.addEventListener("mouseenter", dodgeNoButton);
+    btnNo.addEventListener("touchstart", dodgeNoButton, { passive: false });
+    btnNo.addEventListener("click", dodgeNoButton);
 
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, '0');
-        const dd = String(d.getDate()).padStart(2, '0');
-        const isoDate = `${yyyy}-${mm}-${dd}`;
-        const label = `${dayNames[weekday]}, ${d.getDate()} ${monthNames[d.getMonth()]}`;
+    // =========================================================================
+    // Nawigacja między krokami
+    // =========================================================================
+    const stepMeta = {
+      1: { label: "Krok 1 z 4", title: "Zaproszenie 🎀", width: "25%" },
+      2: { label: "Krok 2 z 4", title: "Wybór daty 📅", width: "50%" },
+      3: { label: "Krok 3 z 4", title: "Kino i seans 🎬", width: "75%" },
+      4: { label: "Krok 4 z 4", title: "Złoty Bilet 🎟️", width: "100%" }
+    };
 
-        if (isAvailable && !firstAvailableSet) {
-          firstAvailableSet = true;
-          state.selectedDate = isoDate;
-          state.selectedDateLabel = label;
-        }
+    function goToStep(step) {
+      [1, 2, 3, 4].forEach(s => document.getElementById(`step-${s}`).classList.add("hidden"));
+      document.getElementById(`step-${step}`).classList.remove("hidden");
+      document.getElementById("step-label").textContent = stepMeta[step].label;
+      document.getElementById("step-title").textContent = stepMeta[step].title;
+      document.getElementById("progress-bar").style.width = stepMeta[step].width;
 
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.disabled = !isAvailable;
+      if (step === 2) renderCalendar();
+      if (step === 3) {
+        document.getElementById("map-selected-date").textContent = state.selectedDateLabel;
+        renderCinemaButtons();
+        initMap();
+      }
+      if (step === 4) renderSummary();
+    }
 
-        if (!isAvailable) {
-          btn.className = 'p-3 rounded-2xl border border-slate-200 bg-slate-100/70 text-slate-400 text-left opacity-55 cursor-not-allowed line-through';
-          btn.innerHTML = `
-            <div class="text-xs font-bold">${dayNames[weekday]}</div>
-            <div class="text-[11px]">${d.getDate()} ${monthNames[d.getMonth()]} • Niedostępny</div>
-          `;
+    // =========================================================================
+    // KROK 2: Kalendarz (automatycznie wyszarza minione dni)
+    // =========================================================================
+    function toLocalISODate(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById("calendar-grid");
+      grid.innerHTML = "";
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const startDay = new Date(today);
+      const dayOfWeek = (today.getDay() + 6) % 7;
+      startDay.setDate(today.getDate() - dayOfWeek);
+
+      const monthsPL = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
+      const daysPL = ["Niedziela", "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota"];
+
+      for (let i = 0; i < 28; i++) {
+        const date = new Date(startDay);
+        date.setDate(startDay.getDate() + i);
+        date.setHours(0, 0, 0, 0);
+        const iso = toLocalISODate(date);
+
+        const isPast = date.getTime() < today.getTime();
+        const jsDay = date.getDay();
+        const isBlockedWeekday = (jsDay === 2 || jsDay === 4 || jsDay === 5);
+
+        const cell = document.createElement("button");
+        cell.type = "button";
+
+        if (isPast) {
+          cell.disabled = true;
+          cell.title = "Ten dzień już minął";
+          cell.className = "p-1.5 rounded-xl text-xs text-slate-400 bg-slate-100/90 border border-slate-200/50 cursor-not-allowed flex flex-col items-center opacity-50 select-none";
+          cell.innerHTML = `<span class="line-through">${date.getDate()}</span><span class="text-[8px] leading-tight text-slate-400">${monthsPL[date.getMonth()].slice(0, 3)}</span>`;
+        } else if (isBlockedWeekday) {
+          cell.disabled = true;
+          cell.title = "W te dni niestety nie dam rady";
+          cell.className = "p-1.5 rounded-xl text-xs text-slate-400 bg-slate-100/90 border border-slate-200/60 cursor-not-allowed flex flex-col items-center opacity-60 select-none";
+          cell.innerHTML = `<span class="line-through">${date.getDate()}</span><span class="text-[8px] leading-tight text-slate-400">zajęte</span>`;
         } else {
-          const isSelected = state.selectedDate === isoDate;
-          btn.className = isSelected
-            ? 'date-btn p-3 rounded-2xl border-2 border-pink-500 bg-pink-50 text-pink-700 text-left shadow-sm transition'
-            : 'date-btn p-3 rounded-2xl border border-pink-100 bg-white hover:border-pink-300 text-slate-700 text-left transition';
-          btn.dataset.iso = isoDate;
-          btn.dataset.label = label;
-          btn.innerHTML = `
-            <div class="text-xs font-bold">${dayNames[weekday]}</div>
-            <div class="text-[11px] opacity-80">${d.getDate()} ${monthNames[d.getMonth()]} ${yyyy}</div>
-          `;
-          btn.onclick = () => {
-            state.selectedDate = isoDate;
-            state.selectedDateLabel = label;
-            document.querySelectorAll('.date-btn').forEach(b => {
-              b.className = b.dataset.iso === isoDate
-                ? 'date-btn p-3 rounded-2xl border-2 border-pink-500 bg-pink-50 text-pink-700 text-left shadow-sm transition'
-                : 'date-btn p-3 rounded-2xl border border-pink-100 bg-white hover:border-pink-300 text-slate-700 text-left transition';
-            });
-            renderMoviesForSelection();
+          const isSelected = state.selectedDateISO === iso;
+          cell.className = isSelected
+            ? "p-2 rounded-xl text-xs font-bold bg-rose-500 text-white shadow-md shadow-rose-300 scale-105 transition-all flex flex-col items-center cursor-pointer"
+            : "p-2 rounded-xl text-xs font-semibold bg-white hover:bg-rose-50 text-slate-700 border border-rose-100 transition-all flex flex-col items-center cursor-pointer";
+
+          cell.innerHTML = `<span>${date.getDate()}</span><span class="text-[9px] ${isSelected ? 'text-rose-100' : 'text-rose-400'}">${monthsPL[date.getMonth()].slice(0, 3)}</span>`;
+
+          cell.onclick = () => {
+            state.selectedDateISO = iso;
+            state.selectedDateLabel = `${daysPL[jsDay]}, ${date.getDate()} ${monthsPL[date.getMonth()]} ${date.getFullYear()}`;
+            state.selectedMovie = null;
+            state.selectedTime = null;
+            document.getElementById("btn-to-step-3").disabled = false;
+            document.getElementById("btn-to-step-4").disabled = true;
+            renderCalendar();
           };
         }
-
-        grid.appendChild(btn);
+        grid.appendChild(cell);
       }
     }
 
-    // Mapa Gdańska (MapTiler Pastel) + lista kin
-    function initMapAndCinemas() {
-      const container = document.getElementById('cinema-buttons');
-      container.innerHTML = '';
+    // =========================================================================
+    // KROK 3: Lista kin + Mapa MapTiler HD + Repertuar
+    // =========================================================================
+    let mapInstance = null;
+    const cinemaMarkers = {};
 
-      if (!state.map) {
-        state.map = L.map('gdansk-map', { zoomControl: false }).setView([54.375, 18.625], 11);
-        L.tileLayer('https://api.maptiler.com/maps/pastel/{z}/{x}/{y}.png?key=aT0omb2ICP7FtYb0CkP2', {
-          attribution: '&copy; MapTiler &copy; OpenStreetMap'
-        }).addTo(state.map);
+    function createPinIcon(isActive) {
+      return L.divIcon({
+        className: "custom-pin",
+        html: isActive
+          ? `<div style="background:#be123c;color:white;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 0 6px rgba(244,63,94,0.28), 0 6px 14px rgba(190,18,60,0.55);border:3px solid white;transform:translate(-4px,-4px);">❤️</div>`
+          : `<div style="background:#f43f5e;color:white;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 4px 10px rgba(244,63,94,0.45);border:2px solid white;">🎬</div>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+        popupAnchor: [0, -14]
+      });
+    }
 
-        CINEMAS_DATA.forEach(c => {
-          const marker = L.marker([c.lat, c.lng]).addTo(state.map).bindPopup(`<b>${c.name}</b><br>${c.district}`);
-          marker.on('click', () => selectCinema(c.id));
-          state.markers[c.id] = marker;
-        });
-      }
+    function renderCinemaButtons() {
+      const container = document.getElementById("cinemas-buttons-list");
+      container.innerHTML = "";
 
-      CINEMAS_DATA.forEach(c => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.id = `cinema-btn-${c.id}`;
-        btn.className = c.id === state.selectedCinemaId
-          ? 'p-3 rounded-2xl border-2 border-pink-500 bg-pink-50 text-left flex items-center justify-between transition'
-          : 'p-3 rounded-2xl border border-pink-100 bg-white hover:border-pink-300 text-left flex items-center justify-between transition';
+      gdanskCinemas.forEach(cinema => {
+        const isSelected = state.selectedCinema && state.selectedCinema.id === cinema.id;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isSelected
+          ? "w-full text-left px-3.5 py-2.5 rounded-xl bg-rose-500 text-white shadow-md shadow-rose-200 transition-all flex items-center justify-between cursor-pointer"
+          : "w-full text-left px-3.5 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-slate-700 border border-rose-100 transition-all flex items-center justify-between cursor-pointer";
+
         btn.innerHTML = `
           <div>
-            <div class="text-sm font-bold text-slate-800">${c.name}</div>
-            <div class="text-[11px] text-slate-500">${c.district}</div>
+            <div class="font-bold text-xs">${cinema.name}</div>
+            <div class="text-[11px] ${isSelected ? 'text-rose-100' : 'text-slate-400'}">${cinema.district} • ${cinema.address}</div>
           </div>
-          <span class="text-pink-500 text-sm font-bold">Wybierz →</span>
+          <span class="text-sm">${isSelected ? '🎀' : '🎬'}</span>
         `;
-        btn.onclick = () => selectCinema(c.id);
+
+        btn.onclick = () => selectCinema(cinema, true);
         container.appendChild(btn);
       });
-
-      setTimeout(() => state.map.invalidateSize(), 200);
     }
 
-    function selectCinema(cinemaId) {
-      const cinema = CINEMAS_DATA.find(c => c.id === cinemaId);
-      if (!cinema) return;
-
-      state.selectedCinemaId = cinema.id;
-      state.selectedCinemaName = cinema.name;
-
-      CINEMAS_DATA.forEach(c => {
-        const el = document.getElementById(`cinema-btn-${c.id}`);
-        if (el) {
-          el.className = c.id === cinemaId
-            ? 'p-3 rounded-2xl border-2 border-pink-500 bg-pink-50 text-left flex items-center justify-between transition'
-            : 'p-3 rounded-2xl border border-pink-100 bg-white hover:border-pink-300 text-left flex items-center justify-between transition';
-        }
-      });
-
-      if (state.map && state.markers[cinemaId]) {
-        state.map.flyTo([cinema.lat, cinema.lng], 14, { duration: 0.7 });
-        state.markers[cinemaId].openPopup();
-      }
-
-      renderMoviesForSelection();
+    function resetMapBounds() {
+      if (!mapInstance) return;
+      const bounds = L.latLngBounds(gdanskCinemas.map(c => [c.lat, c.lng]));
+      mapInstance.fitBounds(bounds, { padding: [32, 32], maxZoom: 13 });
     }
 
-    // Wyświetlanie repertuaru wybranego kina na wybrany dzień
-    function renderMoviesForSelection() {
-      const container = document.getElementById('movies-container');
-      const summaryLabel = document.getElementById('selected-summary-label');
-      summaryLabel.textContent = `${state.selectedDateLabel} • ${state.selectedCinemaName}`;
-
-      container.innerHTML = '';
-      const movies = state.repertuar?.cinemas?.[state.selectedCinemaId]?.[state.selectedDate] || [];
-
-      if (movies.length === 0) {
-        container.innerHTML = `
-          <div class="p-4 rounded-2xl bg-pink-50/70 border border-pink-200 text-center text-xs text-slate-600">
-            Brak pobranego repertuaru dla tego kina na wybrany dzień.<br/>
-            Wpisz poniżej dowolny film lub godzinę, na którą masz ochotę! 🎀
-          </div>
-        `;
+    function initMap() {
+      if (mapInstance) {
+        setTimeout(() => {
+          mapInstance.invalidateSize();
+          if (state.selectedCinema) {
+            selectCinema(state.selectedCinema, false);
+          } else {
+            resetMapBounds();
+          }
+        }, 200);
         return;
       }
 
-      movies.forEach(movie => {
-        const card = document.createElement('div');
-        card.className = 'p-3 rounded-2xl border border-pink-100 bg-pink-50/30 flex gap-3 items-start';
+      mapInstance = L.map("map", { zoomControl: false });
+      L.control.zoom({ position: "bottomright" }).addTo(mapInstance);
 
-        const posterHtml = movie.poster
-          ? `<img src="${movie.poster}" alt="${movie.title}" class="w-14 h-20 object-cover rounded-xl shadow-xs shrink-0 bg-pink-100" onerror="this.style.display='none'" />`
-          : `<div class="w-14 h-20 rounded-xl bg-gradient-to-br from-pink-200 to-rose-200 flex items-center justify-center text-xl shrink-0">🎬</div>`;
+      L.tileLayer(`https://api.maptiler.com/maps/pastel/{z}/{x}/{y}@2x.png?key=${MAPTILER_API_KEY}`, {
+        attribution: '&copy; MapTiler &copy; OpenStreetMap',
+        tileSize: 512,
+        zoomOffset: -1,
+        maxZoom: 19
+      }).addTo(mapInstance);
 
-        const timesHtml = (movie.times || []).map(t => {
-          const isChosen = state.selectedMovie === movie.title && state.selectedTime === t;
-          const cls = isChosen
-            ? 'bg-pink-600 text-white border-pink-600 shadow-sm'
-            : 'bg-white text-pink-700 border-pink-200 hover:bg-pink-100';
-          return `<button type="button" onclick="chooseMovieAndTime('${movie.title.replace(/'/g, "\\'")}', '${t}')"
-            class="px-2.5 py-1 rounded-lg border text-xs font-bold transition ${cls}">${t}</button>`;
-        }).join('');
-
-        card.innerHTML = `
-          ${posterHtml}
-          <div class="flex-1 min-w-0">
-            <h4 class="text-sm font-bold text-slate-800 leading-snug">${movie.title}</h4>
-            <p class="text-[11px] text-slate-500 mb-2">${movie.genre || ''}</p>
-            <div class="flex flex-wrap gap-1.5">${timesHtml}</div>
+      gdanskCinemas.forEach(cinema => {
+        const marker = L.marker([cinema.lat, cinema.lng], { icon: createPinIcon(false) }).addTo(mapInstance);
+        marker.bindPopup(`
+          <div style="text-align:center;min-width:140px;">
+            <strong style="color:#e11d48;font-size:13px;">${cinema.name}</strong><br/>
+            <span style="font-size:11px;color:#64748b;">${cinema.address}</span>
           </div>
-        `;
-        container.appendChild(card);
+        `);
+        marker.on("click", () => selectCinema(cinema, false));
+        cinemaMarkers[cinema.id] = marker;
       });
+
+      resetMapBounds();
     }
 
-    function chooseMovieAndTime(title, time) {
-      state.selectedMovie = title;
-      state.selectedTime = time;
-      document.getElementById('btn-finish').disabled = false;
-      document.getElementById('step-indicator').textContent = 'Gotowe! ✨';
-      renderMoviesForSelection();
+    function selectCinema(cinema, flyToMap = true) {
+      state.selectedCinema = cinema;
+      state.selectedMovie = null;
+      state.selectedTime = null;
+      document.getElementById("btn-to-step-4").disabled = true;
+
+      renderCinemaButtons();
+
+      gdanskCinemas.forEach(c => {
+        if (cinemaMarkers[c.id]) {
+          cinemaMarkers[c.id].setIcon(createPinIcon(c.id === cinema.id));
+        }
+      });
+
+      if (mapInstance && cinemaMarkers[cinema.id]) {
+        if (flyToMap) {
+          mapInstance.flyTo([cinema.lat, cinema.lng], 15, { duration: 0.7 });
+        }
+        cinemaMarkers[cinema.id].openPopup();
+      }
+
+      const panel = document.getElementById("cinema-panel");
+      panel.classList.remove("hidden");
+      document.getElementById("selected-cinema-name").textContent = cinema.name;
+      document.getElementById("selected-cinema-address").textContent = cinema.address;
+
+      const list = document.getElementById("movies-list");
+      list.innerHTML = "";
+
+      const cinemaSchedule = state.repertuarData?.cinemas?.[cinema.id] || {};
+      const dayMovies = cinemaSchedule[state.selectedDateISO] || [];
+
+      const badge = document.getElementById("crawler-badge");
+      if (dayMovies.length > 0) {
+        badge.textContent = `Repertuar (${dayMovies.length})`;
+        badge.className = "text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-semibold";
+      } else {
+        badge.textContent = "Repertuar w przygotowaniu";
+        badge.className = "text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-semibold";
+      }
+
+      if (dayMovies.length === 0) {
+        const infoBox = document.createElement("div");
+        infoBox.className = "p-3 rounded-xl bg-white border border-rose-100 text-xs text-slate-600 leading-relaxed";
+        infoBox.innerHTML = `Kino nie opublikowało jeszcze godzin seansów na <strong>${state.selectedDateLabel}</strong> (repertuar pojawia się zwykle na 5–7 dni przed seansem). Możesz wybrać opcję poniżej!`;
+        list.appendChild(infoBox);
+      } else {
+        dayMovies.forEach(movie => {
+          const card = document.createElement("div");
+          card.className = "p-3 rounded-xl bg-white border border-rose-100 shadow-xs";
+
+          const timesButtonsHtml = movie.times.map(time => `
+            <button type="button" data-movie="${movie.title.replace(/"/g, '&quot;')}" data-time="${time}"
+              class="time-chip px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-500 hover:text-white border border-rose-200 transition-all cursor-pointer">
+              ${time}
+            </button>
+          `).join("");
+
+          card.innerHTML = `
+            <div class="flex gap-2.5 items-start mb-2">
+              ${movie.poster ? `<img src="${movie.poster}" alt="" class="w-10 h-14 object-cover rounded-lg bg-slate-100 shrink-0" />` : `<div class="w-10 h-14 rounded-lg bg-rose-100 flex items-center justify-center text-lg shrink-0">🎞️</div>`}
+              <div>
+                <div class="font-bold text-xs text-slate-800 leading-snug">${movie.title}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${movie.genre}</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1 border-t border-slate-100">
+              ${timesButtonsHtml}
+            </div>
+          `;
+          list.appendChild(card);
+        });
+
+        list.querySelectorAll(".time-chip").forEach(chip => {
+          chip.addEventListener("click", () => {
+            list.querySelectorAll(".time-chip, .custom-option-btn").forEach(el => {
+              el.classList.remove("bg-rose-500", "text-white", "ring-2", "ring-rose-300");
+              if (el.classList.contains("time-chip")) el.classList.add("bg-rose-50", "text-rose-600");
+            });
+            chip.classList.remove("bg-rose-50", "text-rose-600");
+            chip.classList.add("bg-rose-500", "text-white", "ring-2", "ring-rose-300");
+
+            state.selectedMovie = `${chip.dataset.movie} (godz. ${chip.dataset.time})`;
+            state.selectedTime = chip.dataset.time;
+            document.getElementById("btn-to-step-4").disabled = false;
+          });
+        });
+      }
+
+      const customBtn = document.createElement("button");
+      customBtn.type = "button";
+      customBtn.className = "custom-option-btn w-full text-left p-3 rounded-xl border border-dashed border-rose-300 bg-white hover:bg-rose-50 transition-all cursor-pointer flex items-center gap-2.5";
+      customBtn.innerHTML = `
+        <span class="text-lg">🎲</span>
+        <div>
+          <div class="font-bold text-xs text-rose-600">Wybierzemy film na miejscu / Inny film</div>
+          <div class="text-[11px] text-slate-500">Zdecydujemy wspólnie przed seansem</div>
+        </div>
+      `;
+      customBtn.onclick = () => {
+        list.querySelectorAll(".time-chip").forEach(el => {
+          el.classList.remove("bg-rose-500", "text-white", "ring-2", "ring-rose-300");
+          el.classList.add("bg-rose-50", "text-rose-600");
+        });
+        customBtn.classList.add("ring-2", "ring-rose-400", "bg-rose-50");
+        state.selectedMovie = "Wybierzemy film na miejscu / Inny film";
+        state.selectedTime = "18:00";
+        document.getElementById("btn-to-step-4").disabled = false;
+      };
+      list.appendChild(customBtn);
+
+      setTimeout(() => panel.scrollIntoView({ behavior: "smooth", block: "nearest" }), 150);
     }
 
-    function selectCustomMovie() {
-      const val = document.getElementById('custom-movie-input').value.trim();
-      if (!val) return;
-      state.selectedMovie = val;
-      state.selectedTime = '19:00';
-      document.getElementById('btn-finish').disabled = false;
-      document.getElementById('step-indicator').textContent = 'Gotowe! ✨';
+    // =========================================================================
+    // KROK 4: Podsumowanie, wysyłka przez Formspree i bezpośredni zapis do kalendarza iOS / Android
+    // =========================================================================
+    function renderSummary() {
+      document.getElementById("summary-date").textContent = state.selectedDateLabel;
+      document.getElementById("summary-cinema").textContent = `${state.selectedCinema.name} (${state.selectedCinema.address})`;
+      document.getElementById("summary-movie").textContent = state.selectedMovie;
     }
 
-    // Finalizacja: wysyłka powiadomienia Formspree + pokazanie Złotego Biletu VIP
-    function finalizeInvitation() {
-      if (!state.selectedMovie || !state.selectedDate) return;
+    function downloadCalendarEvent() {
+      if (!state.selectedDateISO || !state.selectedCinema) return;
 
-      document.getElementById('ticket-movie').textContent = state.selectedMovie;
-      document.getElementById('ticket-cinema').textContent = state.selectedCinemaName;
-      document.getElementById('ticket-datetime').textContent = `${state.selectedDateLabel}, ${state.selectedTime}`;
+      const [year, month, day] = state.selectedDateISO.split("-").map(Number);
+      const [hh, mm] = (state.selectedTime || "18:00").split(":").map(Number);
 
-      document.getElementById('step-planner').classList.add('hidden');
-      document.getElementById('step-ticket').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const start = new Date(year, month - 1, day, hh, mm);
+      const end = new Date(start.getTime() + 150 * 60 * 1000); // 2h 30min
 
-      // Wysłanie potwierdzenia na Formspree w tle
-      fetch('https://formspree.io/f/mwlodnrn', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          kto: 'Karolina',
-          data: `${state.selectedDate} (${state.selectedDateLabel})`,
-          kino: state.selectedCinemaName,
-          film: state.selectedMovie,
-          godzina: state.selectedTime
-        })
-      }).catch(() => {});
-    }
-
-    function editSelection() {
-      document.getElementById('step-ticket').classList.add('hidden');
-      document.getElementById('step-planner').classList.remove('hidden');
-      if (state.map) setTimeout(() => state.map.invalidateSize(), 200);
-    }
-
-    // Bezpośrednie dodawanie wydarzenia do kalendarza iOS (Apple) lub Android (Google) bez pobierania plików
-    function openInCalendar() {
-      const dateStr = state.selectedDate || '2026-12-05';
-      const timeStr = state.selectedTime || '18:30';
-      const cinemaName = state.selectedCinemaName || 'Helios Forum Gdańsk';
-      const movieTitle = state.selectedMovie || 'Randka w kinie ❤️';
-
-      const title = `Randka w kinie: ${movieTitle} 🎬❤️`;
-      const location = `${cinemaName}, Gdańsk`;
-      const description = `VIP Bilet dla Karoliny! Film: ${movieTitle} • Kino: ${cinemaName} • Godzina: ${timeStr}`;
-
-      const [year, month, day] = dateStr.split('-').map(Number);
-      const [hour, minute] = timeStr.split(':').map(Number);
-
-      const start = new Date(year, month - 1, day, hour, minute);
-      const end = new Date(start.getTime() + 150 * 60 * 1000);
-
-      const pad = (n) => String(n).padStart(2, '0');
+      const pad = (n) => String(n).padStart(2, "0");
       const formatUTC = (d) =>
         `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
 
       const startStr = formatUTC(start);
       const endStr = formatUTC(end);
+      const nowStamp = formatUTC(new Date());
+
+      const title = `Randka w kinie ❤️ (${state.selectedMovie})`;
+      const location = `${state.selectedCinema.name}, ${state.selectedCinema.address}`;
+      const description = `Złoty Bilet VIP dla Karoliny! Seans: ${state.selectedMovie} w ${state.selectedCinema.name}.`;
 
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 
       if (isIOS) {
-        // Na iOS otwiera natywny ekran dodawania w Kalendarzu Apple bez zapisywania pliku w "Plikach"
+        // Na iOS otwiera natywny ekran dodawania w Kalendarzu Apple bez zapisywania pliku
         const icsContent = [
-          'BEGIN:VCALENDAR',
-          'VERSION:2.0',
-          'PRODID:-//Randka Kino Gdansk//PL',
-          'BEGIN:VEVENT',
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Zaproszenie do Kina dla Karoliny//PL",
+          "BEGIN:VEVENT",
+          `UID:randka-${state.selectedDateISO}-${Date.now()}@gdansk`,
+          `DTSTAMP:${nowStamp}`,
           `DTSTART:${startStr}`,
           `DTEND:${endStr}`,
           `SUMMARY:${title}`,
           `LOCATION:${location}`,
           `DESCRIPTION:${description}`,
-          'END:VEVENT',
-          'END:VCALENDAR'
-        ].join('\r\n');
+          "BEGIN:VALARM",
+          "TRIGGER:-PT2H",
+          "ACTION:DISPLAY",
+          "DESCRIPTION:Za 2 godziny wyjście do kina! ❤️",
+          "END:VALARM",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
 
-        window.location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(icsContent);
+        window.location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(icsContent);
       } else {
-        // Na Androidzie i przeglądarkach otwiera bezpośrednio ekran tworzenia wydarzenia w Kalendarzu Google
-        const gcalUrl = new URL('https://calendar.google.com/calendar/render');
-        gcalUrl.searchParams.set('action', 'TEMPLATE');
-        gcalUrl.searchParams.set('text', title);
-        gcalUrl.searchParams.set('dates', `${startStr}/${endStr}`);
-        gcalUrl.searchParams.set('location', location);
-        gcalUrl.searchParams.set('details', description);
+        // Na Androidzie i komputerach otwiera bezpośrednio ekran tworzenia wydarzenia w Kalendarzu Google
+        const gcalUrl = new URL("https://calendar.google.com/calendar/render");
+        gcalUrl.searchParams.set("action", "TEMPLATE");
+        gcalUrl.searchParams.set("text", title);
+        gcalUrl.searchParams.set("dates", `${startStr}/${endStr}`);
+        gcalUrl.searchParams.set("location", location);
+        gcalUrl.searchParams.set("details", description);
 
-        window.open(gcalUrl.toString(), '_blank', 'noopener,noreferrer');
+        window.open(gcalUrl.toString(), "_blank", "noopener,noreferrer");
       }
+    }
+
+    async function submitDate() {
+      const btn = document.getElementById("btn-confirm");
+      btn.disabled = true;
+      btn.innerHTML = `<span>Wysyłanie zaproszenia... 💌</span>`;
+
+      const payload = {
+        _subject: "🎟️ Karolina potwierdziła randkę w kinie!",
+        Osoba: "Karolina",
+        Data: state.selectedDateLabel,
+        Kino: `${state.selectedCinema.name} (${state.selectedCinema.address})`,
+        Film_i_godzina: state.selectedMovie
+      };
+
+      try {
+        if (FORMSPREE_ENDPOINT && !FORMSPREE_ENDPOINT.includes("TWOJ_ENDPOINT")) {
+          await fetch(FORMSPREE_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        }
+      } catch (err) {
+        console.error("Błąd Formspree:", err);
+      }
+
+      document.getElementById("summary-view").classList.add("hidden");
+      document.getElementById("final-view").classList.remove("hidden");
+      document.getElementById("progress-wrapper").classList.add("hidden");
+      document.getElementById("final-recap").innerHTML = `
+        <span class="text-[10px] uppercase tracking-wider font-extrabold text-amber-700 block mb-1">Złoty Bilet VIP • Karolina</span>
+        📅 <strong>${state.selectedDateLabel}</strong><br/>
+        📍 <strong>${state.selectedCinema.name}</strong><br/>
+        🎬 <strong>${state.selectedMovie}</strong>
+      `;
+
+      confetti({ particleCount: 100, spread: 75, origin: { y: 0.6 }, colors: ['#f43f5e', '#ec4899', '#fbbf24', '#ffd1dc'] });
     }
   </script>
 </body>
