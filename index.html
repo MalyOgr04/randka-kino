@@ -258,7 +258,7 @@
         </button>
       </div>
 
-      <!-- Ekran finałowy z przyciskiem "Dodaj do kalendarza" -->
+      <!-- Ekran finałowy z przyciskami "Zapisz bilet jako zdjęcie" oraz "Dodaj do kalendarza" -->
       <div id="final-view" class="hidden text-center py-3 fade-in">
         <div class="flex justify-center items-center gap-4 mb-3">
           <div class="w-28 h-24 animate-bounce" data-art="pusheen-love"></div>
@@ -273,11 +273,19 @@
 
         <div class="bg-amber-50/90 rounded-2xl p-4 text-xs text-amber-950 font-medium border border-amber-300 mb-4" id="final-recap"></div>
 
-        <!-- Przycisk bezpośredniego dodania wydarzenia do kalendarza iOS / Android -->
-        <button type="button" onclick="downloadCalendarEvent()"
-          class="w-full py-3.5 px-4 bg-white hover:bg-rose-50 text-rose-600 font-bold rounded-2xl border-2 border-rose-200 shadow-sm active:scale-98 transition-all text-sm cursor-pointer flex items-center justify-center gap-2">
-          <span>📅 Dodaj randkę do kalendarza</span>
-        </button>
+        <div class="space-y-2.5">
+          <!-- Przycisk zapisu Złotego Biletu VIP jako zdjęcie PNG do galerii -->
+          <button type="button" id="btn-save-ticket-img" onclick="saveTicketAsImage()"
+            class="w-full py-3.5 px-4 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-500 hover:to-yellow-500 text-amber-950 font-extrabold rounded-2xl shadow-md shadow-amber-200/80 active:scale-98 transition-all text-sm cursor-pointer flex items-center justify-center gap-2">
+            <span>📸 Zapisz Złoty Bilet jako zdjęcie</span>
+          </button>
+
+          <!-- Przycisk bezpośredniego dodania wydarzenia do kalendarza iOS / Android -->
+          <button type="button" onclick="downloadCalendarEvent()"
+            class="w-full py-3.5 px-4 bg-white hover:bg-rose-50 text-rose-600 font-bold rounded-2xl border-2 border-rose-200 shadow-sm active:scale-98 transition-all text-sm cursor-pointer flex items-center justify-center gap-2">
+            <span>📅 Dodaj randkę do kalendarza</span>
+          </button>
+        </div>
       </div>
     </section>
   </main>
@@ -751,12 +759,228 @@
     }
 
     // =========================================================================
-    // KROK 4: Podsumowanie, wysyłka przez Formspree i bezpośredni zapis do kalendarza iOS / Android
+    // KROK 4: Podsumowanie, wysyłka przez Formspree, zdjęcie biletu i kalendarz
     // =========================================================================
     function renderSummary() {
       document.getElementById("summary-date").textContent = state.selectedDateLabel;
       document.getElementById("summary-cinema").textContent = `${state.selectedCinema.name} (${state.selectedCinema.address})`;
       document.getElementById("summary-movie").textContent = state.selectedMovie;
+    }
+
+    // Generuje piękny Złoty Bilet VIP jako obrazek PNG wysokiej jakości (Retina 2x)
+    async function saveTicketAsImage() {
+      const btn = document.getElementById("btn-save-ticket-img");
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span>Generowanie biletu... ✨</span>`;
+
+      try {
+        const scale = 2;
+        const W = 760;
+        const H = 1040;
+        const canvas = document.createElement("canvas");
+        canvas.width = W * scale;
+        canvas.height = H * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(scale, scale);
+
+        // Różowe romantyczne tło karty
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, "#fff0f6");
+        bgGrad.addColorStop(0.5, "#ffe0ec");
+        bgGrad.addColorStop(1, "#fce7f3");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Pomocnicza funkcja zaokrąglonego prostokąta
+        const roundRect = (x, y, w, h, r) => {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+        };
+
+        // Złota karta biletu
+        const tx = 48, ty = 56, tw = W - 96, th = H - 112;
+        ctx.save();
+        ctx.shadowColor = "rgba(217, 119, 6, 0.28)";
+        ctx.shadowBlur = 32;
+        ctx.shadowOffsetY = 14;
+        const ticketGrad = ctx.createLinearGradient(tx, ty, tx + tw, ty + th);
+        ticketGrad.addColorStop(0, "#fffbeb");
+        ticketGrad.addColorStop(0.45, "#fef3c7");
+        ticketGrad.addColorStop(1, "#fde68a");
+        ctx.fillStyle = ticketGrad;
+        roundRect(tx, ty, tw, th, 36);
+        ctx.fill();
+        ctx.restore();
+
+        // Złote obramowanie
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 4;
+        roundRect(tx, ty, tw, th, 36);
+        ctx.stroke();
+
+        // Wewnętrzna cienka ramka ozdobna
+        ctx.strokeStyle = "rgba(245, 158, 11, 0.35)";
+        ctx.lineWidth = 1.5;
+        roundRect(tx + 14, ty + 14, tw - 28, th - 28, 26);
+        ctx.stroke();
+
+        // Nagłówek biletu
+        ctx.fillStyle = "#b45309";
+        ctx.font = "bold 20px Quicksand, sans-serif";
+        ctx.fillText("VIP PASS • GDAŃSK 🎀", tx + 44, ty + 72);
+
+        // Plakietka "WSTĘP GRATIS"
+        ctx.fillStyle = "rgba(245, 158, 11, 0.22)";
+        roundRect(tx + tw - 220, ty + 44, 176, 38, 19);
+        ctx.fill();
+        ctx.fillStyle = "#78350f";
+        ctx.font = "bold 17px Quicksand, sans-serif";
+        ctx.fillText("WSTĘP GRATIS ✨", tx + tw - 202, ty + 69);
+
+        // Imię właścicielki biletu
+        ctx.fillStyle = "#451a03";
+        ctx.font = "bold 46px 'Playfair Display', Georgia, serif";
+        ctx.fillText("Dla: Karolina ❤️", tx + 44, ty + 132);
+
+        // Linia oddzielająca nagłówek
+        ctx.strokeStyle = "rgba(245, 158, 11, 0.5)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(tx + 44, ty + 162);
+        ctx.lineTo(tx + tw - 44, ty + 162);
+        ctx.stroke();
+
+        // Funkcja łamania długich wierszy tekstu
+        const drawWrappedText = (text, x, y, maxWidth, lineHeight) => {
+          const words = String(text || "").split(" ");
+          let line = "";
+          let curY = y;
+          for (let n = 0; n < words.length; n++) {
+            const testLine = line + words[n] + " ";
+            if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+              ctx.fillText(line.trim(), x, curY);
+              line = words[n] + " ";
+              curY += lineHeight;
+            } else {
+              line = testLine;
+            }
+          }
+          ctx.fillText(line.trim(), x, curY);
+          return curY + lineHeight;
+        };
+
+        let cursorY = ty + 215;
+
+        // Pole 1: DATA SEANSU
+        ctx.fillStyle = "#b45309";
+        ctx.font = "bold 19px Quicksand, sans-serif";
+        ctx.fillText("DATA SEANSU", tx + 44, cursorY);
+        ctx.fillStyle = "#451a03";
+        ctx.font = "bold 30px Quicksand, sans-serif";
+        cursorY = drawWrappedText(state.selectedDateLabel, tx + 44, cursorY + 38, tw - 88, 38) + 28;
+
+        // Pole 2: KINO
+        ctx.fillStyle = "#b45309";
+        ctx.font = "bold 19px Quicksand, sans-serif";
+        ctx.fillText("KINO", tx + 44, cursorY);
+        ctx.fillStyle = "#451a03";
+        ctx.font = "bold 30px Quicksand, sans-serif";
+        cursorY = drawWrappedText(state.selectedCinema?.name, tx + 44, cursorY + 38, tw - 88, 38);
+        ctx.fillStyle = "#78350f";
+        ctx.font = "600 22px Quicksand, sans-serif";
+        cursorY = drawWrappedText(state.selectedCinema?.address, tx + 44, cursorY + 4, tw - 88, 30) + 28;
+
+        // Pole 3: FILM I GODZINA
+        ctx.fillStyle = "#b45309";
+        ctx.font = "bold 19px Quicksand, sans-serif";
+        ctx.fillText("FILM I GODZINA", tx + 44, cursorY);
+        ctx.fillStyle = "#451a03";
+        ctx.font = "bold 30px Quicksand, sans-serif";
+        drawWrappedText(state.selectedMovie, tx + 44, cursorY + 38, tw - 88, 38);
+
+        // Linia perforacji na dole biletu + półokrągłe wycięcia po bokach
+        const perfY = ty + th - 155;
+        ctx.save();
+        ctx.setLineDash([12, 10]);
+        ctx.strokeStyle = "rgba(217, 119, 6, 0.65)";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(tx + 36, perfY);
+        ctx.lineTo(tx + tw - 36, perfY);
+        ctx.stroke();
+        ctx.restore();
+
+        // Wycięcia boczne biletu
+        ctx.fillStyle = "#ffe4ef";
+        ctx.beginPath();
+        ctx.arc(tx, perfY, 24, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(tx + tw, perfY, 24, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(tx, perfY, 24, -Math.PI / 2, Math.PI / 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(tx + tw, perfY, 24, Math.PI / 2, (3 * Math.PI) / 2);
+        ctx.stroke();
+
+        // Dolna sekcja: Rząd, Miejsca + Kod kreskowy
+        ctx.fillStyle = "#78350f";
+        ctx.font = "bold 22px Quicksand, sans-serif";
+        ctx.fillText("RZĄD ❤️ • MIEJSCA 1 & 2", tx + 44, perfY + 68);
+
+        ctx.fillStyle = "#92400e";
+        ctx.font = "600 18px Quicksand, sans-serif";
+        ctx.fillText("Popcorn & dobry humor w pakiecie 🍿", tx + 44, perfY + 104);
+
+        // Kod kreskowy po prawej na dole
+        const bars = [4, 2, 6, 2, 4, 6, 2, 4, 2, 6, 4, 2, 6, 2, 4];
+        let bx = tx + tw - 175;
+        ctx.fillStyle = "#451a03";
+        bars.forEach((bw, idx) => {
+          ctx.fillRect(bx, perfY + 42, bw, 58);
+          bx += bw + (idx % 2 === 0 ? 4 : 3);
+        });
+
+        // Eksport do pliku PNG i udostępnienie / pobranie
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        const fileName = `Zloty_Bilet_VIP_Karolina_${state.selectedDateISO || "kino"}.png`;
+        const file = new File([blob], fileName, { type: "image/png" });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: "Złoty Bilet VIP • Karolina ❤️",
+            text: `Nasza randka w kinie: ${state.selectedMovie} (${state.selectedDateLabel}) 🎟️🎀`
+          });
+        } else {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }
+      } catch (err) {
+        if (err && err.name !== "AbortError") {
+          console.error("Błąd zapisu biletu:", err);
+        }
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
     }
 
     function downloadCalendarEvent() {
@@ -766,7 +990,7 @@
       const [hh, mm] = (state.selectedTime || "18:00").split(":").map(Number);
 
       const start = new Date(year, month - 1, day, hh, mm);
-      const end = new Date(start.getTime() + 150 * 60 * 1000); // 2h 30min
+      const end = new Date(start.getTime() + 150 * 60 * 1000);
 
       const pad = (n) => String(n).padStart(2, "0");
       const formatUTC = (d) =>
@@ -783,7 +1007,6 @@
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 
       if (isIOS) {
-        // Na iOS otwiera natywny ekran dodawania w Kalendarzu Apple bez zapisywania pliku
         const icsContent = [
           "BEGIN:VCALENDAR",
           "VERSION:2.0",
@@ -807,7 +1030,6 @@
 
         window.location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(icsContent);
       } else {
-        // Na Androidzie i komputerach otwiera bezpośrednio ekran tworzenia wydarzenia w Kalendarzu Google
         const gcalUrl = new URL("https://calendar.google.com/calendar/render");
         gcalUrl.searchParams.set("action", "TEMPLATE");
         gcalUrl.searchParams.set("text", title);
