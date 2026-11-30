@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Zaproszenie do kina ❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe4ec 50%, #f8e8ff 100%);
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+    .font-serif-romantic { font-family: 'Playfair Display', serif; }
+    .fade-in { animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+    .animate-float { animation: floatSlow 3.5s ease-in-out infinite; }
+    #map { height: 270px; width: 100%; border-radius: 1rem; z-index: 10; }
+    .ticket-cutout { position: relative; }
+    .ticket-cutout::before, .ticket-cutout::after {
+      content: ''; position: absolute; top: 50%; width: 22px; height: 22px;
+      background: #ffe9f2; border-radius: 9999px; transform: translateY(-50%);
+    }
+    .ticket-cutout::before { left: -11px; }
+    .ticket-cutout::after { right: -11px; }
+  </style>
+</head>
+<body class="text-slate-800 flex flex-col items-center justify-center p-4 selection:bg-rose-200">
+
+  <!-- Dekoracyjne ikony w tle -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden opacity-25 z-0">
+    <div class="absolute top-8 left-6 text-4xl animate-float">🍿</div>
+    <div class="absolute top-24 right-8 text-3xl animate-float" style="animation-delay: 1s;">🎟️</div>
+    <div class="absolute bottom-16 left-8 text-3xl animate-float" style="animation-delay: 1.5s;">💖</div>
+    <div class="absolute bottom-24 right-6 text-4xl animate-float" style="animation-delay: 0.7s;">🎬</div>
+  </div>
+
+  <main class="w-full max-w-md relative z-10">
+    <!-- Pasek postępu -->
+    <div id="progress-wrapper" class="mb-4 px-2">
+      <div class="flex justify-between text-xs font-semibold text-rose-500 mb-1.5">
+        <span id="step-label">Krok 1 z 4</span>
+        <span id="step-title">Zaproszenie</span>
+      </div>
+      <div class="w-full bg-white/70 h-2 rounded-full overflow-hidden shadow-inner">
+        <div id="progress-bar" class="bg-gradient-to-r from-rose-400 to-pink-500 h-full w-1/4 transition-all duration-500 rounded-full"></div>
+      </div>
+    </div>
+
+    <!-- KROK 1: Powitanie -->
+    <section id="step-1" class="bg-white/90 backdrop-blur-md rounded-3xl p-7 shadow-xl shadow-rose-200/50 border border-white text-center fade-in">
+      <div class="w-20 h-20 mx-auto mb-5 bg-rose-100 rounded-full flex items-center justify-center text-4xl shadow-inner animate-float">
+        🎟️
+      </div>
+      <p class="text-xs uppercase tracking-widest text-rose-400 font-bold mb-2">Specjalne zaproszenie dla Ciebie</p>
+      <h1 class="font-serif-romantic text-2xl sm:text-3xl font-bold text-slate-800 leading-snug mb-3">
+        Czy dasz się zaprosić na wspólne wyjście do kina?
+      </h1>
+      <p class="text-sm text-slate-500 mb-8">
+        Obiecuję dobry film, ulubiony popcorn i najlepsze towarzystwo w całym Gdańsku ✨
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center items-center relative min-h-[110px]">
+        <button id="btn-yes" onclick="goToStep(2)"
+          class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold rounded-2xl shadow-lg shadow-rose-300/60 active:scale-95 transition-all text-lg cursor-pointer z-20">
+          TAK! ❤️
+        </button>
+
+        <button id="btn-no"
+          class="w-full sm:w-auto px-6 py-3 bg-slate-100 text-slate-500 font-semibold rounded-2xl border border-slate-200 transition-all text-sm cursor-pointer select-none z-10">
+          Nie...
+        </button>
+      </div>
+      <p id="no-hint" class="text-xs text-rose-400 font-medium mt-3 h-4 transition-opacity opacity-0"></p>
+    </section>
+
+    <!-- KROK 2: Kalendarz -->
+    <section id="step-2" class="hidden bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl shadow-rose-200/50 border border-white fade-in">
+      <div class="text-center mb-4">
+        <span class="inline-block px-3 py-1 bg-rose-100 text-rose-600 rounded-full text-xs font-bold mb-2">Wiedziałem! 🥰</span>
+        <h2 class="font-serif-romantic text-2xl font-bold text-slate-800">Kiedy idziemy?</h2>
+        <p class="text-xs text-slate-500 mt-1">Wybierz pasujący Ci dzień z najbliższych 4 tygodni</p>
+      </div>
+
+      <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3 mb-4 flex items-center gap-2.5 text-xs text-amber-800">
+        <span class="text-base">📅</span>
+        <span><strong>Wtorki, czwartki i piątki</strong> są wyszarzone – w te dni niestety nie dam rady.</span>
+      </div>
+
+      <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-400 mb-1.5">
+        <div>Pn</div><div class="text-rose-300">Wt</div><div>Śr</div><div class="text-rose-300">Cz</div><div class="text-rose-300">Pt</div><div class="text-rose-500">Sb</div><div class="text-rose-500">Nd</div>
+      </div>
+
+      <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 mb-5"></div>
+
+      <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+        <button onclick="goToStep(1)" class="text-xs font-semibold text-slate-400 hover:text-slate-600 py-2 px-3">← Wróć</button>
+        <button id="btn-to-step-3" disabled onclick="goToStep(3)"
+          class="px-6 py-2.5 bg-rose-500 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold rounded-xl text-sm shadow-md transition-all cursor-pointer disabled:cursor-not-allowed">
+          Dalej: Wybór kina →
+        </button>
+      </div>
+    </section>
+
+    <!-- KROK 3: Mapa Gdańska i Repertuar z Crawler-a -->
+    <section id="step-3" class="hidden bg-white/90 backdrop-blur-md rounded-3xl p-5 shadow-xl shadow-rose-200/50 border border-white fade-in">
+      <div class="text-center mb-3">
+        <h2 class="font-serif-romantic text-2xl font-bold text-slate-800">Wybierz kino w Gdańsku</h2>
+        <p class="text-xs text-slate-500">Kliknij pinezkę, aby zobaczyć aktualny repertuar na <strong id="map-selected-date" class="text-rose-500"></strong></p>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border-2 border-rose-100 shadow-inner mb-4">
+        <div id="map"></div>
+      </div>
+
+      <div id="cinema-panel" class="hidden bg-rose-50/70 rounded-2xl p-4 border border-rose-100 mb-4 fade-in">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-bold text-rose-400">Wybrane kino</span>
+            <h3 id="selected-cinema-name" class="font-bold text-base text-slate-800"></h3>
+            <p id="selected-cinema-address" class="text-xs text-slate-500"></p>
+          </div>
+          <span id="crawler-badge" class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-semibold">Repertuar live</span>
+        </div>
+
+        <p class="text-xs font-bold text-slate-700 mb-2">Wybierz film i godzinę seansu:</p>
+        <div id="movies-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
+      </div>
+
+      <div id="map-placeholder" class="text-center py-4 px-3 bg-slate-50 rounded-2xl border border-dashed border-slate-200 mb-4">
+        <p class="text-xs text-slate-500">👆 Dotknij dowolną różową pinezkę na mapie Gdańska, aby wczytać seanse</p>
+      </div>
+
+      <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+        <button onclick="goToStep(2)" class="text-xs font-semibold text-slate-400 hover:text-slate-600 py-2 px-3">← Zmień datę</button>
+        <button id="btn-to-step-4" disabled onclick="goToStep(4)"
+          class="px-6 py-2.5 bg-rose-500 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold rounded-xl text-sm shadow-md transition-all cursor-pointer disabled:cursor-not-allowed">
+          Podsumowanie →
+        </button>
+      </div>
+    </section>
+
+    <!-- KROK 4: Bilet i potwierdzenie -->
+    <section id="step-4" class="hidden bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-xl shadow-rose-200/50 border border-white fade-in">
+      <div id="summary-view">
+        <div class="text-center mb-5">
+          <span class="text-3xl">🎟️</span>
+          <h2 class="font-serif-romantic text-2xl font-bold text-slate-800 mt-1">Twój Bilet na Randkę</h2>
+          <p class="text-xs text-slate-500">Sprawdź szczegóły i potwierdź rezerwację</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-rose-50 to-pink-50 border-2 border-dashed border-rose-200 rounded-2xl p-5 mb-6 ticket-cutout space-y-3.5">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-bold text-rose-400 block">Kiedy</span>
+            <p id="summary-date" class="font-bold text-slate-800 text-sm"></p>
+          </div>
+          <div class="border-t border-rose-200/60 pt-2.5">
+            <span class="text-[10px] uppercase tracking-wider font-bold text-rose-400 block">Gdzie</span>
+            <p id="summary-cinema" class="font-bold text-slate-800 text-sm"></p>
+          </div>
+          <div class="border-t border-rose-200/60 pt-2.5">
+            <span class="text-[10px] uppercase tracking-wider font-bold text-rose-400 block">Seans</span>
+            <p id="summary-movie" class="font-bold text-slate-800 text-sm"></p>
+          </div>
+        </div>
+
+        <button id="btn-confirm" onclick="submitDate()"
+          class="w-full py-4 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold rounded-2xl shadow-lg shadow-rose-300/70 active:scale-98 transition-all text-base cursor-pointer flex items-center justify-center gap-2">
+          <span>Potwierdzam randkę! 🎟️</span>
+        </button>
+
+        <button onclick="goToStep(3)" class="w-full text-center text-xs font-semibold text-slate-400 hover:text-slate-600 mt-3 py-1">
+          ← Chcę jeszcze coś zmienić
+        </button>
+      </div>
+
+      <div id="final-view" class="hidden text-center py-6 fade-in">
+        <div class="w-20 h-20 mx-auto mb-4 bg-rose-100 rounded-full flex items-center justify-center text-4xl animate-bounce">
+          ❤️
+        </div>
+        <h2 class="font-serif-romantic text-3xl font-bold text-rose-600 mb-2">
+          Widzimy się w kinie! ❤️
+        </h2>
+        <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+          Twoje wybory zostały wysłane! Szykuj się na cudowny wieczór. Już nie mogę się doczekać!
+        </p>
+        <div class="bg-rose-50 rounded-2xl p-4 text-xs text-rose-700 font-medium border border-rose-100" id="final-recap"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // KONFIGURACJA FORMSPREE - WKLEJ SWÓJ LINK PONIŻEJ
+    // =========================================================================
+    const FORMSPREE_ENDPOINT = "TWOJ_ENDPOINT_FORMSPREE";
+
+    // Stan aplikacji
+    const state = {
+      selectedDateISO: null,    // np. "2026-12-02"
+      selectedDateLabel: null,  // np. "Środa, 2 grudnia 2026"
+      selectedCinema: null,
+      selectedMovie: null,
+      repertuarData: null       // Dane załadowane z repertuar.json
+    };
+
+    // Lista kin w Gdańsku (ID musi pasować do kluczy w scraper.py)
+    const gdanskCinemas = [
+      { id: "helios-forum", name: "Helios Forum Gdańsk", address: "Targ Sienny 7, Gdańsk", lat: 54.3514, lng: 18.6458 },
+      { id: "helios-alfa", name: "Helios Alfa Centrum", address: "Kołobrzeska 41C, Gdańsk Przymorze", lat: 54.4079, lng: 18.5919 },
+      { id: "helios-metropolia", name: "Helios Metropolia", address: "Jana Kilińskiego 4, Gdańsk Wrzeszcz", lat: 54.3812, lng: 18.6079 },
+      { id: "multikino-gdansk", name: "Multikino Gdańsk", address: "Aleja Zwycięstwa 14, Gdańsk", lat: 54.3712, lng: 18.6267 },
+      { id: "kameralne-cafe", name: "Kino Kameralne Cafe", address: "Lektykarska 4, Gdańsk Śródmieście", lat: 54.3518, lng: 18.6512 }
+    ];
+
+    // Wczytanie danych wygenerowanych przez crawlera (repertuar.json)
+    async function loadRepertuar() {
+      try {
+        const res = await fetch(`./repertuar.json?t=${Date.now()}`);
+        if (res.ok) {
+          state.repertuarData = await res.json();
+        }
+      } catch (e) {
+        console.warn("Nie udało się wczytać repertuar.json (uruchom lokalnie przez serwer lub GitHub Pages).", e);
+      }
+    }
+    loadRepertuar();
+
+    // =========================================================================
+    // KROK 1: Uciekający przycisk "Nie..."
+    // =========================================================================
+    const btnNo = document.getElementById("btn-no");
+    const btnYes = document.getElementById("btn-yes");
+    const noHint = document.getElementById("no-hint");
+    const noMessages = [
+      "Jesteś pewna? 🤔", "Spróbuj ponownie 😉", "Chyba kliknęłaś obok!",
+      "Ten przycisk nie działa 😜", "Popcorn już się robi! 🍿",
+      "Nie ma takiej opcji ❤️", "Kliknij różowy przycisk! ✨"
+    ];
+    let noAttempts = 0;
+
+    function dodgeNoButton(e) {
+      if (e) e.preventDefault();
+      noAttempts++;
+      btnNo.textContent = noMessages[noAttempts % noMessages.length];
+      noHint.textContent = "Podpowiedź: właściwa odpowiedź jest po lewej 💕";
+      noHint.classList.remove("opacity-0");
+
+      const maxX = Math.min(window.innerWidth - 150, 200);
+      const randomX = (Math.random() - 0.5) * maxX;
+      const randomY = (Math.random() - 0.5) * 110;
+      btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
+
+      const scale = Math.min(1 + noAttempts * 0.06, 1.35);
+      btnYes.style.transform = `scale(${scale})`;
+    }
+
+    btnNo.addEventListener("mouseenter", dodgeNoButton);
+    btnNo.addEventListener("touchstart", dodgeNoButton, { passive: false });
+    btnNo.addEventListener("click", dodgeNoButton);
+
+    // =========================================================================
+    // Nawigacja między krokami
+    // =========================================================================
+    const stepMeta = {
+      1: { label: "Krok 1 z 4", title: "Zaproszenie", width: "25%" },
+      2: { label: "Krok 2 z 4", title: "Wybór daty", width: "50%" },
+      3: { label: "Krok 3 z 4", title: "Kino i seans", width: "75%" },
+      4: { label: "Krok 4 z 4", title: "Potwierdzenie", width: "100%" }
+    };
+
+    function goToStep(step) {
+      [1, 2, 3, 4].forEach(s => document.getElementById(`step-${s}`).classList.add("hidden"));
+      document.getElementById(`step-${step}`).classList.remove("hidden");
+      document.getElementById("step-label").textContent = stepMeta[step].label;
+      document.getElementById("step-title").textContent = stepMeta[step].title;
+      document.getElementById("progress-bar").style.width = stepMeta[step].width;
+
+      if (step === 2) renderCalendar();
+      if (step === 3) {
+        document.getElementById("map-selected-date").textContent = state.selectedDateLabel;
+        initMap();
+      }
+      if (step === 4) renderSummary();
+    }
+
+    // =========================================================================
+    // KROK 2: Kalendarz
+    // =========================================================================
+    function toLocalISODate(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById("calendar-grid");
+      grid.innerHTML = "";
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const startDay = new Date(today);
+      const dayOfWeek = (today.getDay() + 6) % 7; // Pn=0 .. Nd=6
+      startDay.setDate(today.getDate() - dayOfWeek);
+
+      const monthsPL = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
+      const daysPL = ["Niedziela", "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota"];
+
+      for (let i = 0; i < 28; i++) {
+        const date = new Date(startDay);
+        date.setDate(startDay.getDate() + i);
+        const iso = toLocalISODate(date);
+
+        const isPast = date < today;
+        const jsDay = date.getDay(); // 0=Nd, 1=Pn, 2=Wt, 3=Śr, 4=Cz, 5=Pt, 6=Sb
+        const isBlockedWeekday = (jsDay === 2 || jsDay === 4 || jsDay === 5);
+
+        const cell = document.createElement("button");
+        cell.type = "button";
+
+        if (isPast) {
+          cell.disabled = true;
+          cell.className = "p-2 rounded-xl text-xs text-slate-300 bg-slate-50/50 cursor-not-allowed flex flex-col items-center";
+          cell.innerHTML = `<span>${date.getDate()}</span>`;
+        } else if (isBlockedWeekday) {
+          cell.disabled = true;
+          cell.title = "W te dni niestety nie dam rady";
+          cell.className = "p-1.5 rounded-xl text-xs text-slate-400 bg-slate-100/90 border border-slate-200/60 cursor-not-allowed flex flex-col items-center opacity-60";
+          cell.innerHTML = `<span class="line-through">${date.getDate()}</span><span class="text-[8px] leading-tight text-slate-400">zajęte</span>`;
+        } else {
+          const isSelected = state.selectedDateISO === iso;
+          cell.className = isSelected
+            ? "p-2 rounded-xl text-xs font-bold bg-rose-500 text-white shadow-md shadow-rose-300 scale-105 transition-all flex flex-col items-center cursor-pointer"
+            : "p-2 rounded-xl text-xs font-semibold bg-white hover:bg-rose-50 text-slate-700 border border-rose-100 transition-all flex flex-col items-center cursor-pointer";
+
+          cell.innerHTML = `<span>${date.getDate()}</span><span class="text-[9px] ${isSelected ? 'text-rose-100' : 'text-rose-400'}">${monthsPL[date.getMonth()].slice(0, 3)}</span>`;
+
+          cell.onclick = () => {
+            state.selectedDateISO = iso;
+            state.selectedDateLabel = `${daysPL[jsDay]}, ${date.getDate()} ${monthsPL[date.getMonth()]} ${date.getFullYear()}`;
+            state.selectedMovie = null;
+            document.getElementById("btn-to-step-3").disabled = false;
+            document.getElementById("btn-to-step-4").disabled = true;
+            renderCalendar();
+          };
+        }
+        grid.appendChild(cell);
+      }
+    }
+
+    // =========================================================================
+    // KROK 3: Mapa Gdańska i Repertuar z crawlera
+    // =========================================================================
+    let mapInstance = null;
+
+    function initMap() {
+      if (mapInstance) {
+        setTimeout(() => mapInstance.invalidateSize(), 200);
+        if (state.selectedCinema) selectCinema(state.selectedCinema);
+        return;
+      }
+
+      mapInstance = L.map("map").setView([54.375, 18.62], 12);
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+        attribution: '&copy; OpenStreetMap',
+        maxZoom: 18
+      }).addTo(mapInstance);
+
+      const heartIcon = L.divIcon({
+        className: "custom-pin",
+        html: `<div style="background:#f43f5e;color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 4px 10px rgba(244,63,94,0.45);border:2px solid white;">🎬</div>`,
+        iconSize: [32, 32],
+        iconAnchor: [16, 16]
+      });
+
+      gdanskCinemas.forEach(cinema => {
+        const marker = L.marker([cinema.lat, cinema.lng], { icon: heartIcon }).addTo(mapInstance);
+        marker.bindTooltip(cinema.name, { direction: "top", offset: [0, -12] });
+        marker.on("click", () => selectCinema(cinema));
+      });
+    }
+
+    function selectCinema(cinema) {
+      state.selectedCinema = cinema;
+      state.selectedMovie = null;
+      document.getElementById("btn-to-step-4").disabled = true;
+
+      document.getElementById("map-placeholder").classList.add("hidden");
+      document.getElementById("cinema-panel").classList.remove("hidden");
+      document.getElementById("selected-cinema-name").textContent = cinema.name;
+      document.getElementById("selected-cinema-address").textContent = cinema.address;
+
+      const list = document.getElementById("movies-list");
+      list.innerHTML = "";
+
+      // Pobierz seanse dla wybranego kina i wybranej daty z repertuar.json
+      const cinemaSchedule = state.repertuarData?.cinemas?.[cinema.id] || {};
+      const dayMovies = cinemaSchedule[state.selectedDateISO] || [];
+
+      const badge = document.getElementById("crawler-badge");
+      if (dayMovies.length > 0) {
+        badge.textContent = `Aktualny repertuar (${dayMovies.length})`;
+        badge.className = "text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-semibold";
+      } else {
+        badge.textContent = "Repertuar w przygotowaniu";
+        badge.className = "text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-semibold";
+      }
+
+      if (dayMovies.length === 0) {
+        const infoBox = document.createElement("div");
+        infoBox.className = "p-3 rounded-xl bg-white border border-rose-100 text-xs text-slate-600 leading-relaxed";
+        infoBox.innerHTML = `Kino nie opublikowało jeszcze godzin seansów na <strong>${state.selectedDateLabel}</strong> (repertuar pojawia się zwykle na 5–7 dni przed seansem). Możesz wybrać opcję poniżej!`;
+        list.appendChild(infoBox);
+      } else {
+        dayMovies.forEach(movie => {
+          const card = document.createElement("div");
+          card.className = "p-3 rounded-xl bg-white border border-rose-100 shadow-xs";
+
+          const timesButtonsHtml = movie.times.map(time => `
+            <button type="button" data-movie="${movie.title.replace(/"/g, '&quot;')}" data-time="${time}"
+              class="time-chip px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-500 hover:text-white border border-rose-200 transition-all cursor-pointer">
+              ${time}
+            </button>
+          `).join("");
+
+          card.innerHTML = `
+            <div class="flex gap-2.5 items-start mb-2">
+              ${movie.poster ? `<img src="${movie.poster}" alt="" class="w-10 h-14 object-cover rounded-lg bg-slate-100 shrink-0" />` : `<div class="w-10 h-14 rounded-lg bg-rose-100 flex items-center justify-center text-lg shrink-0">🎞️</div>`}
+              <div>
+                <div class="font-bold text-xs text-slate-800 leading-snug">${movie.title}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${movie.genre}</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1 border-t border-slate-100">
+              ${timesButtonsHtml}
+            </div>
+          `;
+          list.appendChild(card);
+        });
+
+        // Obsługa kliknięcia konkretnej godziny seansu
+        list.querySelectorAll(".time-chip").forEach(chip => {
+          chip.addEventListener("click", () => {
+            list.querySelectorAll(".time-chip, .custom-option-btn").forEach(el => {
+              el.classList.remove("bg-rose-500", "text-white", "ring-2", "ring-rose-300");
+              if (el.classList.contains("time-chip")) el.classList.add("bg-rose-50", "text-rose-600");
+            });
+            chip.classList.remove("bg-rose-50", "text-rose-600");
+            chip.classList.add("bg-rose-500", "text-white", "ring-2", "ring-rose-300");
+
+            state.selectedMovie = `${chip.dataset.movie} (godz. ${chip.dataset.time})`;
+            document.getElementById("btn-to-step-4").disabled = false;
+          });
+        });
+      }
+
+      // Opcja uniwersalna: Wybierzemy film na miejscu / Inny film
+      const customBtn = document.createElement("button");
+      customBtn.type = "button";
+      customBtn.className = "custom-option-btn w-full text-left p-3 rounded-xl border border-dashed border-rose-300 bg-white hover:bg-rose-50 transition-all cursor-pointer flex items-center gap-2.5";
+      customBtn.innerHTML = `
+        <span class="text-lg">🎲</span>
+        <div>
+          <div class="font-bold text-xs text-rose-600">Wybierzemy film na miejscu / Inny film</div>
+          <div class="text-[11px] text-slate-500">Zdecydujemy wspólnie przy popcornie</div>
+        </div>
+      `;
+      customBtn.onclick = () => {
+        list.querySelectorAll(".time-chip").forEach(el => {
+          el.classList.remove("bg-rose-500", "text-white", "ring-2", "ring-rose-300");
+          el.classList.add("bg-rose-50", "text-rose-600");
+        });
+        customBtn.classList.add("ring-2", "ring-rose-400", "bg-rose-50");
+        state.selectedMovie = "Wybierzemy film na miejscu / Inny film";
+        document.getElementById("btn-to-step-4").disabled = false;
+      };
+      list.appendChild(customBtn);
+    }
+
+    // =========================================================================
+    // KROK 4: Podsumowanie i wysyłka przez Formspree
+    // =========================================================================
+    function renderSummary() {
+      document.getElementById("summary-date").textContent = state.selectedDateLabel;
+      document.getElementById("summary-cinema").textContent = `${state.selectedCinema.name} (${state.selectedCinema.address})`;
+      document.getElementById("summary-movie").textContent = state.selectedMovie;
+    }
+
+    async function submitDate() {
+      const btn = document.getElementById("btn-confirm");
+      btn.disabled = true;
+      btn.innerHTML = `<span>Wysyłanie zaproszenia... 💌</span>`;
+
+      const payload = {
+        _subject: "🎟️ Potwierdzenie randki w kinie!",
+        Data: state.selectedDateLabel,
+        Kino: `${state.selectedCinema.name} (${state.selectedCinema.address})`,
+        Film_i_godzina: state.selectedMovie
+      };
+
+      try {
+        if (FORMSPREE_ENDPOINT && !FORMSPREE_ENDPOINT.includes("TWOJ_ENDPOINT")) {
+          await fetch(FORMSPREE_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        }
+      } catch (err) {
+        console.error("Błąd Formspree:", err);
+      }
+
+      document.getElementById("summary-view").classList.add("hidden");
+      document.getElementById("final-view").classList.remove("hidden");
+      document.getElementById("progress-wrapper").classList.add("hidden");
+      document.getElementById("final-recap").innerHTML = `
+        📅 <strong>${state.selectedDateLabel}</strong><br/>
+        📍 <strong>${state.selectedCinema.name}</strong><br/>
+        🎬 <strong>${state.selectedMovie}</strong>
+      `;
+
+      confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 }, colors: ['#f43f5e', '#ec4899', '#fb7185', '#ffd1dc'] });
+    }
+  </script>
+</body>
+</html>
