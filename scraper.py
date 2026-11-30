@@ -1,6 +1,5 @@
 import json
 import re
-import time
 from datetime import datetime, timedelta
 from playwright.sync_api import sync_playwright
 
@@ -14,19 +13,6 @@ HELIOS_CINEMAS = {
 
 MULTIKINO_URL = "https://www.multikino.pl/repertuar/gdansk"
 KAMERALNE_URL = "https://kinokameralnecafe.pl/repertuar/"
-
-TIME_PATTERN = re.compile(r"\b([01]?\d|2[0-3]):[0-5]\d\b")
-
-# Słowa kluczowe oznaczające sekcje zapowiedzi / przedpremier bez seansów w danym dniu
-FORBIDDEN_SECTION_WORDS = (
-    "zapowiedzi",
-    "wkrótce",
-    "wkrotce",
-    "niebawem",
-    "coming soon",
-    "przedsprzedaż",
-    "przedsprzedaz",
-)
 
 
 def accept_cookies(page):
@@ -55,103 +41,116 @@ def get_target_dates():
     dates = []
     for i in range(DAYS_AHEAD):
         d = today + timedelta(days=i)
-        # Pomijamy wtorki (1), czwartki (3), piątki (4) zgodnie z kalendarzem na stronie
         if d.weekday() in (1, 3, 4):
             continue
         dates.append(d.strftime("%Y-%m-%d"))
     return dates
 
 
-def select_date_on_page(page, date_iso):
-    """Próbuje przełączyć widok repertuaru na konkretną datę YYYY-MM-DD."""
+def click_and_verify_date(page, date_iso):
+    """
+    Klika przycisk daty w kalendarzu kina i zwraca True TYLKO wtedy,
+    gdy dany dzień faktycznie istnieje w kalendarzu kina i został aktywowany.
+    Jeśli kino nie ma jeszcze opublikowanego repertuaru na ten dzień -> zwraca False.
+    """
     dt = datetime.strptime(date_iso, "%Y-%m-%d")
     day_str = str(dt.day)
     day_padded = dt.strftime("%d.%m")
+    day_slash = dt.strftime("%d/%m")
 
-    # 1. Bezpośrednie atrybuty data-date / href zawierające datę
-    date_selectors = [
-        f"[data-date='{date_iso}']",
-        f"[data-day='{date_iso}']",
-        f"a[href*='{date_iso}']",
-        f"button[data-date*='{date_iso}']",
-        f"button:has-text('{day_padded}')",
-        f"a:has-text('{day_padded}')",
-    ]
-    for sel in date_selectors:
-        try:
-            loc = page.locator(sel).first
-            if loc.is_visible(timeout=800):
-                loc.click(timeout=1500)
-                page.wait_for_timeout(1200)
-                return True
-        except Exception:
-            pass
+    result = page.evaluate(
+        """({ dateIso, dayStr, dayPadded, daySlash }) => {
+            // Szukamy wyłącznie elementów w pasku wyboru daty / kalendarzu
+            const dateContainers = Array.from(document.querySelectorAll(
+                '[class*="calendar"], [class*="date"], [class*="day"], [role="tablist"], nav, ul'
+            ));
 
-    # 2. Szukanie przycisku dnia w pasku dat (np. "14")
-    try:
-        clicked = page.evaluate(
-            """({ dateIso, dayStr, dayPadded }) => {
-                const candidates = Array.from(document.querySelectorAll('a, button, li, [role="tab"]'));
-                for (const el of candidates) {
-                    const txt = (el.innerText || '').trim();
-                    const attr = (el.getAttribute('data-date') || el.getAttribute('href') || '');
-                    if (attr.includes(dateIso) || txt.includes(dayPadded) || txt === dayStr) {
-                        if (el.offsetParent !== null) {
-                            el.click();
-                            return true;
-                        }
+            let matchedBtn = null;
+
+            // 1. Najpierw szukamy dokładnego dopasowania po atrybucie data-date / href
+            const exactAttr = document.querySelector(
+                `[data-date="${dateIso}"], [data-day="${dateIso}"], a[href*="${dateIso}"], button[data-date*="${dateIso}"]`
+            );
+            if (exactAttr && exactAttr.offsetParent !== null) {
+                matchedBtn = exactAttr;
+            }
+
+            // 2. Jeśli brak atrybutu ISO, szukamy przycisku z datą "14.12" (nie samej cyfry "14", żeby nie mylić miesięcy!)
+            if (!matchedBtn) {
+                const allBtns = Array.from(document.querySelectorAll('a, button, li, [role="tab"]'));
+                for (const el of allBtns) {
+                    if (el.offsetParent === null) continue;
+                    const txt = (el.innerText || '').replace(/\\s+/g, ' ').trim();
+                    if (txt.length > 35) continue;
+                    if (txt.includes(dayPadded) || txt.includes(daySlash)) {
+                        matchedBtn = el;
+                        break;
                     }
                 }
-                return false;
-            }""",
-            {"dateIso": date_iso, "dayStr": day_str, "dayPadded": day_padded},
-        )
-        if clicked:
-            page.wait_for_timeout(1200)
-            return True
-    except Exception:
-        pass
+            }
 
-    return False
+            if (!matchedBtn) {
+                return { found: false };
+            }
+
+            // Sprawdzamy, czy przycisk nie jest zablokowany (disabled)
+            const cls = (matchedBtn.className || '').toString().toLowerCase();
+            if (matchedBtn.disabled || cls.includes('disabled') || matchedBtn.getAttribute('aria-disabled') === 'true') {
+                return { found: false };
+            }
+
+            matchedBtn.click();
+            return { found: true, text: (matchedBtn.innerText || '').trim() };
+        }""",
+        {
+            "dateIso": date_iso,
+            "dayStr": day_str,
+            "dayPadded": day_padded,
+            "daySlash": day_slash,
+        },
+    )
+
+    if not result or not result.get("found"):
+        return False
+
+    page.wait_for_timeout(1600)
+    return True
 
 
-def extract_movies_strict(page):
+def extract_movies_from_active_day(page):
     """
-    Wyciąga wyłącznie filmy, które:
-    - NIE znajdują się w sekcji Zapowiedzi / Wkrótce / Przedsprzedaż,
-    - posiadają faktyczne godziny seansów (HH:MM) przypisane do danego dnia.
+    Pobiera wyłącznie filmy z aktywnej listy seansów bieżącego dnia.
+    Ignoruje sekcje 'Wkrótce', 'Zapowiedzi' oraz pozycje bez klikalnych godzin.
     """
-    raw_movies = page.evaluate(
-        """(forbiddenWords) => {
+    movies = page.evaluate(
+        """() => {
             const timeRegex = /^([01]?\\d|2[0-3]):[0-5]\\d$/;
+            const forbiddenWords = ['zapowiedzi', 'wkrótce', 'wkrotce', 'niebawem', 'coming soon', 'przedsprzedaż', 'w kinach od'];
             const results = [];
             const seenTitles = new Set();
 
-            const isInsideForbiddenSection = (el) => {
+            const isForbidden = (el) => {
                 let curr = el;
                 while (curr && curr !== document.body) {
                     const cls = (curr.className || '').toString().toLowerCase();
                     const id = (curr.id || '').toLowerCase();
-                    if (forbiddenWords.some(w => cls.includes(w) || id.includes(w))) {
-                        return true;
-                    }
-                    const heading = curr.querySelector(':scope > h1, :scope > h2, :scope > h3, :scope > .section-title');
-                    if (heading) {
-                        const hText = (heading.innerText || '').toLowerCase();
-                        if (forbiddenWords.some(w => hText.includes(w))) {
-                            return true;
-                        }
+                    if (forbiddenWords.some(w => cls.includes(w) || id.includes(w))) return true;
+                    const prev = curr.previousElementSibling;
+                    if (prev && /^H[1-4]$/.test(prev.tagName)) {
+                        const prevTxt = (prev.innerText || '').toLowerCase();
+                        if (forbiddenWords.some(w => prevTxt.includes(w))) return true;
                     }
                     curr = curr.parentElement;
                 }
                 return false;
             };
 
-            // Szukamy kontenerów pojedynczych filmów
-            const cardSelectors = [
+            // Szukamy wyłącznie konkretnych kart filmów w repertuarze
+            const selectors = [
                 '.repertoire-item',
                 '.movie-item',
                 '.film-item',
+                '[class*="repertoire-list"] > div',
                 '[class*="repertoire"] article',
                 '[class*="movie-card"]',
                 '[class*="film-card"]',
@@ -159,68 +158,49 @@ def extract_movies_strict(page):
             ];
 
             let cards = [];
-            for (const sel of cardSelectors) {
-                const found = Array.from(document.querySelectorAll(sel));
+            for (const sel of selectors) {
+                const found = Array.from(document.querySelectorAll(sel)).filter(el => el.offsetParent !== null);
                 if (found.length > 0) {
                     cards = found;
                     break;
                 }
             }
 
-            // Jeśli brak dedykowanych kart, szukamy po nagłówkach tytułów z pobliskimi godzinami
-            if (cards.length === 0) {
-                cards = Array.from(document.querySelectorAll('div, li, section')).filter(el => {
-                    const h = el.querySelector('h2, h3, h4, .title, [class*="title"]');
-                    if (!h) return false;
-                    const text = el.innerText || '';
-                    return /\\b([01]?\\d|2[0-3]):[0-5]\\d\\b/.test(text) && text.length < 1500;
-                });
-            }
-
             for (const card of cards) {
-                if (card.offsetParent === null) continue;
-                if (isInsideForbiddenSection(card)) continue;
+                if (isForbidden(card)) continue;
 
-                const cardTextLower = (card.innerText || '').toLowerCase();
-                // Odrzucamy karty opisane jako "premiera od..." bez aktualnych seansów
-                if (cardTextLower.includes('w kinach od') || cardTextLower.includes('premiera:')) {
-                    continue;
-                }
+                const fullText = (card.innerText || '').toLowerCase();
+                if (forbiddenWords.some(w => fullText.includes(w))) continue;
 
-                // Zbieramy wyłącznie klikalne godziny seansów (a, button, span z czystą godziną HH:MM)
-                const timeElements = Array.from(card.querySelectorAll('a, button, span, div'));
+                // Zbieramy wyłącznie godziny seansów (elementy klikalne lub badge z godziną HH:MM)
+                const timeNodes = Array.from(card.querySelectorAll('a, button, span'));
                 const timesSet = new Set();
 
-                for (const tEl of timeElements) {
-                    if (tEl.children.length > 1) continue;
-                    const rawT = (tEl.innerText || '').trim();
-                    const match = rawT.match(/^([01]?\\d|2[0-3]):[0-5]\\d$/);
-                    if (match) {
-                        // Ignorujemy nieaktywne / wyszarzone przyciski seansów
-                        const cls = (tEl.className || '').toString().toLowerCase();
-                        if (tEl.disabled || cls.includes('disabled') || cls.includes('inactive')) {
-                            continue;
+                for (const node of timeNodes) {
+                    if (node.children.length > 1) continue;
+                    const t = (node.innerText || '').trim();
+                    if (timeRegex.test(t)) {
+                        const cls = (node.className || '').toString().toLowerCase();
+                        if (!node.disabled && !cls.includes('disabled') && !cls.includes('inactive')) {
+                            timesSet.add(t);
                         }
-                        timesSet.add(match[0]);
                     }
                 }
 
                 const times = Array.from(timesSet).sort();
-                // KLUCZOWE: Jeśli film nie ma żadnej godziny seansu w tym dniu -> pomijamy go!
                 if (times.length === 0) continue;
 
                 const titleEl = card.querySelector('h2, h3, h4, .title, [class*="title"], a[href*="/film/"], a[href*="/filmy/"]');
                 if (!titleEl) continue;
 
-                let title = (titleEl.innerText || '').trim().split('\\n')[0].trim();
+                const title = (titleEl.innerText || '').trim().split('\\n')[0].trim();
                 if (!title || title.length < 2 || timeRegex.test(title)) continue;
-                if (forbiddenWords.some(w => title.toLowerCase().includes(w))) continue;
 
-                const normTitle = title.toLowerCase();
-                if (seenTitles.has(normTitle)) continue;
-                seenTitles.add(normTitle);
+                const key = title.toLowerCase();
+                if (seenTitles.has(key)) continue;
+                seenTitles.add(key);
 
-                const genreEl = card.querySelector('.genre, [class*="genre"], [class*="category"], [class*="meta"]');
+                const genreEl = card.querySelector('.genre, [class*="genre"], [class*="category"]');
                 const genre = genreEl ? (genreEl.innerText || '').trim().split('\\n')[0].slice(0, 60) : '';
 
                 const imgEl = card.querySelector('img');
@@ -232,37 +212,35 @@ def extract_movies_strict(page):
                     }
                 }
 
-                results.push({
-                    title,
-                    genre,
-                    poster,
-                    times
-                });
+                results.push({ title, genre, poster, times });
             }
 
             return results;
-        }""",
-        list(FORBIDDEN_SECTION_WORDS),
+        }"""
     )
-
-    return raw_movies or []
+    return movies or []
 
 
 def scrape_helios(page, base_url, target_dates):
     schedule = {}
+    try:
+        page.goto(base_url, wait_until="domcontentloaded", timeout=25000)
+        accept_cookies(page)
+        page.wait_for_timeout(1800)
+    except Exception as e:
+        print(f"[Helios {base_url}] Błąd otwarcia: {e}")
+        return schedule
+
     for date_iso in target_dates:
         try:
-            url = f"{base_url}?date={date_iso}"
-            page.goto(url, wait_until="domcontentloaded", timeout=25000)
-            accept_cookies(page)
-            page.wait_for_timeout(1500)
-            select_date_on_page(page, date_iso)
+            # Jeśli tej daty nie ma jeszcze w kalendarzu Heliosa -> pomijamy (nie kopiujemy dzisiejszych filmów!)
+            if not click_and_verify_date(page, date_iso):
+                continue
 
-            # Przewinięcie strony, aby załadować lazy-loadowane pozycje repertuaru
             page.evaluate("window.scrollTo(0, document.body.scrollHeight / 2)")
-            page.wait_for_timeout(700)
+            page.wait_for_timeout(600)
 
-            movies = extract_movies_strict(page)
+            movies = extract_movies_from_active_day(page)
             if movies:
                 schedule[date_iso] = movies
         except Exception as e:
@@ -282,15 +260,14 @@ def scrape_multikino(page, target_dates):
 
     for date_iso in target_dates:
         try:
-            switched = select_date_on_page(page, date_iso)
-            if not switched:
-                page.goto(f"{MULTIKINO_URL}?date={date_iso}", wait_until="domcontentloaded", timeout=20000)
-                page.wait_for_timeout(1500)
+            # Jeśli Multikino nie ma jeszcze tej daty w kalendarzu -> pomijamy!
+            if not click_and_verify_date(page, date_iso):
+                continue
 
             page.evaluate("window.scrollTo(0, document.body.scrollHeight / 2)")
-            page.wait_for_timeout(700)
+            page.wait_for_timeout(600)
 
-            movies = extract_movies_strict(page)
+            movies = extract_movies_from_active_day(page)
             if movies:
                 schedule[date_iso] = movies
         except Exception as e:
@@ -305,7 +282,6 @@ def scrape_kameralne(page, target_dates):
         accept_cookies(page)
         page.wait_for_timeout(1800)
 
-        # Kino Kameralne Cafe często wyświetla cały tydzień/miesiąc z nagłówkami dat
         parsed_by_date = page.evaluate(
             """(targetDates) => {
                 const monthsMap = {
@@ -314,9 +290,8 @@ def scrape_kameralne(page, target_dates):
                     'września': '09', 'października': '10', 'listopada': '11', 'grudnia': '12'
                 };
                 const result = {};
-                const year = new Date().getFullYear();
-
                 const blocks = Array.from(document.querySelectorAll('article, .repertoire-day, .event-item, .film-row, tr, li'));
+
                 for (const b of blocks) {
                     const txt = (b.innerText || '').trim();
                     if (!txt) continue;
