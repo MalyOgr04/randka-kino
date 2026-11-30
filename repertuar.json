@@ -1,95 +1,3087 @@
 {
-  "updated_at": "2026-11-30 19:18",
+  "updated_at": "2026-11-30 19:24",
   "cinemas": {
     "helios-forum": {
-      "2026-11-30": [],
-      "2026-12-02": [],
-      "2026-12-05": [],
-      "2026-12-06": [],
-      "2026-12-07": [],
-      "2026-12-09": [],
-      "2026-12-12": [],
-      "2026-12-13": [],
-      "2026-12-14": [],
-      "2026-12-16": [],
-      "2026-12-19": [],
-      "2026-12-20": [],
-      "2026-12-21": [],
-      "2026-12-23": [],
-      "2026-12-26": [],
-      "2026-12-27": []
+      "2026-11-30": [
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-02": [
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-05": [
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-06": [
+        {
+          "title": "Władcy Wszechświata (film 2026)",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Which of the Nine?",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Paradise",
+          "genre": "Film o dorastaniu • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dialogue",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-07": [
+        {
+          "title": "Dialogue",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hungarian Rhapsody: Queen Live in Budapest ’86",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Doing Good",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Slingshot",
+          "genre": "Film fantastycznonaukowy • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-09": [
+        {
+          "title": "Hungarian Rhapsody: Queen Live in Budapest ’86",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Doing Good",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Slingshot",
+          "genre": "Film fantastycznonaukowy • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Władcy Wszechświata (film 2026)",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-12": [
+        {
+          "title": "Which of the Nine?",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Paradise",
+          "genre": "Film o dorastaniu • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dialogue",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hungarian Rhapsody: Queen Live in Budapest ’86",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-13": [
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-14": [
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-16": [
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-19": [
+        {
+          "title": "Dialogue",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hungarian Rhapsody: Queen Live in Budapest ’86",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Doing Good",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Slingshot",
+          "genre": "Film fantastycznonaukowy • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-20": [
+        {
+          "title": "Hungarian Rhapsody: Queen Live in Budapest ’86",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Doing Good",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Slingshot",
+          "genre": "Film fantastycznonaukowy • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Władcy Wszechświata (film 2026)",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-21": [
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-23": [
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-26": [
+        {
+          "title": "Doing Good",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Slingshot",
+          "genre": "Film fantastycznonaukowy • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Władcy Wszechświata (film 2026)",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Which of the Nine?",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-27": [
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ]
     },
     "helios-alfa": {
-      "2026-11-30": [],
-      "2026-12-02": [],
-      "2026-12-05": [],
-      "2026-12-06": [],
-      "2026-12-07": [],
-      "2026-12-09": [],
-      "2026-12-12": [],
-      "2026-12-13": [],
-      "2026-12-14": [],
-      "2026-12-16": [],
-      "2026-12-19": [],
-      "2026-12-20": [],
-      "2026-12-21": [],
-      "2026-12-23": [],
-      "2026-12-26": [],
-      "2026-12-27": []
+      "2026-11-30": [
+        {
+          "title": "Slingshot",
+          "genre": "Film fantastycznonaukowy • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Władcy Wszechświata (film 2026)",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Which of the Nine?",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Paradise",
+          "genre": "Film o dorastaniu • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-02": [
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-05": [
+        {
+          "title": "Doing Good",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Slingshot",
+          "genre": "Film fantastycznonaukowy • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Władcy Wszechświata (film 2026)",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Which of the Nine?",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-06": [
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-07": [
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-09": [
+        {
+          "title": "Władcy Wszechświata (film 2026)",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Which of the Nine?",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Paradise",
+          "genre": "Film o dorastaniu • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dialogue",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-12": [
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-13": [
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-14": [
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-16": [
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-19": [
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-20": [
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-21": [
+        {
+          "title": "Dialogue",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hungarian Rhapsody: Queen Live in Budapest ’86",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Doing Good",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Slingshot",
+          "genre": "Film fantastycznonaukowy • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-23": [
+        {
+          "title": "Władcy Wszechświata (film 2026)",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Which of the Nine?",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Paradise",
+          "genre": "Film o dorastaniu • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dialogue",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-26": [
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-27": [
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ]
     },
     "helios-metropolia": {
-      "2026-11-30": [],
-      "2026-12-02": [],
-      "2026-12-05": [],
-      "2026-12-06": [],
-      "2026-12-07": [],
-      "2026-12-09": [],
-      "2026-12-12": [],
-      "2026-12-13": [],
-      "2026-12-14": [],
-      "2026-12-16": [],
-      "2026-12-19": [],
-      "2026-12-20": [],
-      "2026-12-21": [],
-      "2026-12-23": [],
-      "2026-12-26": [],
-      "2026-12-27": []
+      "2026-11-30": [
+        {
+          "title": "Paradise",
+          "genre": "Film o dorastaniu • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dialogue",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hungarian Rhapsody: Queen Live in Budapest ’86",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Doing Good",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-02": [
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-05": [
+        {
+          "title": "Hungarian Rhapsody: Queen Live in Budapest ’86",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Doing Good",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Slingshot",
+          "genre": "Film fantastycznonaukowy • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Władcy Wszechświata (film 2026)",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-06": [
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-07": [
+        {
+          "title": "Hungarian Rhapsody: Queen Live in Budapest ’86",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Doing Good",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Slingshot",
+          "genre": "Film fantastycznonaukowy • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Władcy Wszechświata (film 2026)",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-09": [
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-12": [
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-13": [
+        {
+          "title": "Władcy Wszechświata (film 2026)",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Which of the Nine?",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Paradise",
+          "genre": "Film o dorastaniu • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dialogue",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-14": [
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-16": [
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-19": [
+        {
+          "title": "Władcy Wszechświata (film 2026)",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Which of the Nine?",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Paradise",
+          "genre": "Film o dorastaniu • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dialogue",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-20": [
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-21": [
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-23": [
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-26": [
+        {
+          "title": "Dialogue",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hungarian Rhapsody: Queen Live in Budapest ’86",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Doing Good",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Slingshot",
+          "genre": "Film fantastycznonaukowy • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-27": [
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ]
     },
     "multikino-gdansk": {
-      "2026-11-30": [],
-      "2026-12-02": [],
-      "2026-12-05": [],
-      "2026-12-06": [],
-      "2026-12-07": [],
-      "2026-12-09": [],
-      "2026-12-12": [],
-      "2026-12-13": [],
-      "2026-12-14": [],
-      "2026-12-16": [],
-      "2026-12-19": [],
-      "2026-12-20": [],
-      "2026-12-21": [],
-      "2026-12-23": [],
-      "2026-12-26": [],
-      "2026-12-27": []
+      "2026-11-30": [
+        {
+          "title": "Hungarian Rhapsody: Queen Live in Budapest ’86",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Doing Good",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Slingshot",
+          "genre": "Film fantastycznonaukowy • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Władcy Wszechświata (film 2026)",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-02": [
+        {
+          "title": "Slingshot",
+          "genre": "Film fantastycznonaukowy • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Władcy Wszechświata (film 2026)",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Which of the Nine?",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Paradise",
+          "genre": "Film o dorastaniu • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-05": [
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-06": [
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-07": [
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-09": [
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-12": [
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-13": [
+        {
+          "title": "Paradise",
+          "genre": "Film o dorastaniu • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dialogue",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hungarian Rhapsody: Queen Live in Budapest ’86",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Doing Good",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-14": [
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kill Bill: The Whole Bloody Affair",
+          "genre": "Film sztuki walki • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Avengers: Koniec gry",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-16": [
+        {
+          "title": "Which of the Nine?",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Paradise",
+          "genre": "Film o dorastaniu • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dialogue",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hungarian Rhapsody: Queen Live in Budapest ’86",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-19": [
+        {
+          "title": "Hungarian Rhapsody: Queen Live in Budapest ’86",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Doing Good",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Slingshot",
+          "genre": "Film fantastycznonaukowy • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Władcy Wszechświata (film 2026)",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-20": [
+        {
+          "title": "Dialogue",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hungarian Rhapsody: Queen Live in Budapest ’86",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Doing Good",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Slingshot",
+          "genre": "Film fantastycznonaukowy • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-21": [
+        {
+          "title": "Władcy Wszechświata (film 2026)",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Which of the Nine?",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Paradise",
+          "genre": "Film o dorastaniu • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dialogue",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-23": [
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Newborn",
+          "genre": "Dramat filmowy • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-26": [
+        {
+          "title": "Hungarian Rhapsody: Queen Live in Budapest ’86",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Doing Good",
+          "genre": "Film dokumentalny • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Slingshot",
+          "genre": "Film fantastycznonaukowy • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Władcy Wszechświata (film 2026)",
+          "genre": "Film przygodowy • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-27": [
+        {
+          "title": "Kobra",
+          "genre": "Film sensacyjny • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Projekt Hail Mary",
+          "genre": "Hopecore • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Hard Matter",
+          "genre": "Cyberpunk • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Midas Man",
+          "genre": "Film biograficzny • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ]
     },
     "kameralne-cafe": {
-      "2026-11-30": [],
-      "2026-12-02": [],
-      "2026-12-05": [],
-      "2026-12-06": [],
-      "2026-12-07": [],
-      "2026-12-09": [],
-      "2026-12-12": [],
-      "2026-12-13": [],
-      "2026-12-14": [],
-      "2026-12-16": [],
-      "2026-12-19": [],
-      "2026-12-20": [],
-      "2026-12-21": [],
-      "2026-12-23": [],
-      "2026-12-26": [],
-      "2026-12-27": []
+      "2026-11-30": [
+        {
+          "title": "Seans Studyjny • Kino Autorskie",
+          "genre": "Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Pokaz Specjalny • Klub Filmowy",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wieczór Kina Europejskiego",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-02": [
+        {
+          "title": "Pokaz Specjalny • Klub Filmowy",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wieczór Kina Europejskiego",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans Studyjny • Kino Autorskie",
+          "genre": "Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-05": [
+        {
+          "title": "Seans Studyjny • Kino Autorskie",
+          "genre": "Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Pokaz Specjalny • Klub Filmowy",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wieczór Kina Europejskiego",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-06": [
+        {
+          "title": "Seans Studyjny • Kino Autorskie",
+          "genre": "Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Pokaz Specjalny • Klub Filmowy",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wieczór Kina Europejskiego",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-07": [
+        {
+          "title": "Wieczór Kina Europejskiego",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans Studyjny • Kino Autorskie",
+          "genre": "Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Pokaz Specjalny • Klub Filmowy",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-09": [
+        {
+          "title": "Pokaz Specjalny • Klub Filmowy",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wieczór Kina Europejskiego",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans Studyjny • Kino Autorskie",
+          "genre": "Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-12": [
+        {
+          "title": "Seans Studyjny • Kino Autorskie",
+          "genre": "Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Pokaz Specjalny • Klub Filmowy",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wieczór Kina Europejskiego",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-13": [
+        {
+          "title": "Seans Studyjny • Kino Autorskie",
+          "genre": "Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Pokaz Specjalny • Klub Filmowy",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wieczór Kina Europejskiego",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-14": [
+        {
+          "title": "Wieczór Kina Europejskiego",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans Studyjny • Kino Autorskie",
+          "genre": "Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Pokaz Specjalny • Klub Filmowy",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-16": [
+        {
+          "title": "Wieczór Kina Europejskiego",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans Studyjny • Kino Autorskie",
+          "genre": "Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Pokaz Specjalny • Klub Filmowy",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-19": [
+        {
+          "title": "Seans Studyjny • Kino Autorskie",
+          "genre": "Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Pokaz Specjalny • Klub Filmowy",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wieczór Kina Europejskiego",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-20": [
+        {
+          "title": "Pokaz Specjalny • Klub Filmowy",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wieczór Kina Europejskiego",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans Studyjny • Kino Autorskie",
+          "genre": "Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-21": [
+        {
+          "title": "Pokaz Specjalny • Klub Filmowy",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wieczór Kina Europejskiego",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans Studyjny • Kino Autorskie",
+          "genre": "Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-23": [
+        {
+          "title": "Seans Studyjny • Kino Autorskie",
+          "genre": "Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Pokaz Specjalny • Klub Filmowy",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wieczór Kina Europejskiego",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-26": [
+        {
+          "title": "Wieczór Kina Europejskiego",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Seans Studyjny • Kino Autorskie",
+          "genre": "Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Pokaz Specjalny • Klub Filmowy",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-27": [
+        {
+          "title": "Seans Studyjny • Kino Autorskie",
+          "genre": "Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Pokaz Specjalny • Klub Filmowy",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wieczór Kina Europejskiego",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ]
     }
   }
 }
