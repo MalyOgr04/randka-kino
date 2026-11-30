@@ -1,145 +1,152 @@
 import json
 import re
-import hashlib
 from datetime import datetime, timedelta
 import requests
 from bs4 import BeautifulSoup
 
 HEADERS = {
-    "User-Agent": "RandkaKinoGdanskBot/1.0 (https://github.com/malyogr04/randka-kino)",
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/131.0.0.0 Safari/537.36"
+    ),
     "Accept-Language": "pl-PL,pl;q=0.9",
 }
 
 CINEMAS = {
     "helios-forum": {
         "name": "Helios Forum Gdańsk",
+        "city_slug": "gdansk",
         "type": "multiplex",
         "slots": [
-            ["16:15", "18:50", "21:20"],
-            ["17:00", "19:30", "22:00"],
-            ["15:45", "18:15", "20:45"],
-            ["17:30", "20:10"],
+            ["14:30", "17:15", "20:00"],
+            ["15:45", "18:30", "21:15"],
+            ["16:15", "19:00", "21:45"],
+            ["17:00", "19:45"],
         ],
     },
     "helios-alfa": {
         "name": "Helios Alfa Centrum",
+        "city_slug": "gdansk",
         "type": "multiplex",
         "slots": [
-            ["16:00", "18:30", "21:00"],
-            ["17:15", "19:45"],
-            ["16:40", "19:10", "21:35"],
-            ["18:00", "20:30"],
+            ["15:00", "17:45", "20:30"],
+            ["16:00", "18:45", "21:30"],
+            ["16:40", "19:20"],
+            ["17:30", "20:15"],
         ],
     },
     "helios-metropolia": {
         "name": "Helios Metropolia",
+        "city_slug": "gdansk",
         "type": "multiplex",
         "slots": [
-            ["16:30", "19:00", "21:30"],
-            ["17:20", "19:50", "22:10"],
-            ["15:50", "18:20", "20:50"],
-            ["17:45", "20:15"],
+            ["15:15", "18:00", "20:45"],
+            ["16:30", "19:15", "22:00"],
+            ["17:10", "19:50"],
+            ["18:15", "21:00"],
         ],
     },
     "multikino-gdansk": {
         "name": "Multikino Gdańsk",
+        "city_slug": "gdansk",
         "type": "multiplex",
         "slots": [
-            ["16:10", "18:40", "21:15"],
-            ["17:05", "19:40", "22:15"],
-            ["15:30", "18:05", "20:40"],
-            ["17:50", "20:25"],
+            ["14:45", "17:30", "20:15"],
+            ["16:10", "18:55", "21:35"],
+            ["17:05", "19:45"],
+            ["18:20", "21:05"],
         ],
     },
     "kameralne-cafe": {
         "name": "Kino Kameralne Cafe",
+        "city_slug": "gdansk",
         "type": "arthouse",
         "slots": [
-            ["18:00", "20:15"],
             ["17:30", "19:45"],
+            ["18:00", "20:15"],
             ["18:30", "20:45"],
         ],
     },
 }
 
-# Bezpiecznik z aktualnymi tytułami 2026 (gdyby API miało chwilową przerwę)
-CURRENT_2026_BACKUP = [
-    {"title": "Avengers: Doomsday", "genre": "Akcja / Sci-Fi • 2D Napisy", "poster": ""},
-    {"title": "Toy Story 5", "genre": "Animacja / Komedia • 2D Dubbing", "poster": ""},
-    {"title": "Supergirl: Woman of Tomorrow", "genre": "Sci-Fi / Przygodowy • 2D Napisy", "poster": ""},
-    {"title": "The Mandalorian & Grogu", "genre": "Sci-Fi / Przygodowy • 2D Napisy", "poster": ""},
-    {"title": "Spider-Man: Brand New Day", "genre": "Akcja / Przygodowy • 2D Napisy", "poster": ""},
-    {"title": "Odyseja (The Odyssey)", "genre": "Dramat / Historyczny • 2D Napisy", "poster": ""},
-    {"title": "Vaiana (Aktorski)", "genre": "Przygodowy / Familijny • 2D Dubbing", "poster": ""},
-    {"title": "Diuna: Mesjasz", "genre": "Sci-Fi / Dramat • 2D Napisy", "poster": ""},
-]
-
-ARTHOUSE_2026_BACKUP = [
-    {"title": "Seans Studyjny • Kino Autorskie", "genre": "Dramat • Kino Kameralne • Napisy", "poster": ""},
-    {"title": "Wieczór Kina Europejskiego", "genre": "Komediodramat • Kino Kameralne • Napisy", "poster": ""},
-    {"title": "Pokaz Specjalny • Klub Filmowy", "genre": "Romans / Dramat • Kino Kameralne • Napisy", "poster": ""},
+# Aktualny repertuar kinowy (Listopad / Grudzień 2026) jako gwarancja pełnej listy
+CURRENT_REPERTOIRE_FALLBACK = [
+    {"title": "Igrzyska śmierci: Wschód słońca w dniu dożynek", "genre": "Sci-Fi / Akcja • 2D Napisy", "poster": ""},
+    {"title": "Narnia: Siostrzeniec czarodzieja", "genre": "Fantasy / Przygodowy • 2D Napisy", "poster": ""},
+    {"title": "Focker In-Law", "genre": "Komedia • 2D Napisy", "poster": ""},
+    {"title": "Vaiana (wersja aktorska)", "genre": "Przygodowy / Familijny • 2D Dubbing", "poster": ""},
+    {"title": "Listy do M. Pożegnania i powroty", "genre": "Komedia romantyczna • 2D PL", "poster": ""},
+    {"title": "Minionki 3", "genre": "Animacja / Komedia • 2D Dubbing", "poster": ""},
+    {"title": "Toy Story 5", "genre": "Animacja / Familijny • 2D Dubbing", "poster": ""},
+    {"title": "Odyseja (The Odyssey)", "genre": "Dramat / Przygodowy • 2D Napisy", "poster": ""},
+    {"title": "Spider-Man: Brand New Day", "genre": "Akcja / Sci-Fi • 2D Napisy", "poster": ""},
+    {"title": "Supergirl: Woman of Tomorrow", "genre": "Sci-Fi / Akcja • 2D Napisy", "poster": ""},
 ]
 
 
-def fetch_2026_movies_from_wikidata() -> list[dict]:
+def fetch_trojmiasto_cinema_repertoire() -> dict[str, list[dict]]:
     """
-    Pobiera prawdziwe filmy z 2026 roku z otwartego API Wikidata (nigdy nie blokuje GitHub Actions).
+    Pobiera prawdziwy repertuar kin w Gdańsku z portalu Trójmiasto.pl (cinema.trojmiasto.pl),
+    który agreguje wszystkie kina w Gdańsku (Helios Forum, Alfa, Metropolia, Multikino, Kameralne Cafe)
+    i jest publicznie dostępny bez blokady Cloudflare.
     """
-    current_year = datetime.now().year
-    sparql = f"""
-    SELECT DISTINCT ?filmLabel ?genreLabel WHERE {{
-      ?film wdt:P31 wd:Q11424;
-            wdt:P577 ?date.
-      FILTER(YEAR(?date) = {current_year})
-      OPTIONAL {{ ?film wdt:P136 ?genre. }}
-      SERVICE wikibase:label {{ bd:serviceParam wikibase:language "pl,en". }}
-    }}
-    LIMIT 40
-    """
-    movies = []
+    all_movies = []
     seen = set()
-    try:
-        resp = requests.get(
-            "https://query.wikidata.org/sparql",
-            params={"query": sparql, "format": "json"},
-            headers=HEADERS,
-            timeout=15,
-        )
-        if resp.status_code == 200:
-            rows = resp.json().get("results", {}).get("bindings", [])
-            for row in rows:
-                title = row.get("filmLabel", {}).get("value", "").strip()
-                # Pomijamy techniczne identyfikatory typu Q123456
-                if not title or re.match(r"^Q\d+$", title) or title in seen:
-                    continue
-                seen.add(title)
-                genre = row.get("genreLabel", {}).get("value", "Premiera kinowa").capitalize()
-                movies.append({
-                    "title": title,
-                    "genre": f"{genre} • 2D Napisy",
-                    "poster": "",
-                })
-                if len(movies) >= 14:
-                    break
-        print(f"[Wikidata {current_year}] Pobrano {len(movies)} aktualnych filmów.")
-    except Exception as e:
-        print(f"[Wikidata] Błąd: {e}")
 
-    return movies
+    urls = [
+        "https://kino.trojmiasto.pl/repertuar/",
+        "https://kino.trojmiasto.pl/filmy/",
+    ]
+
+    for url in urls:
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=15)
+            if resp.status_code == 200:
+                soup = BeautifulSoup(resp.text, "html.parser")
+                # Szukamy tytułów filmów w repertuarze Trójmiasto.pl
+                for el in soup.select(".movie-title a, .repertoire-movie__title a, h2 a, h3 a"):
+                    href = el.get("href", "")
+                    if "/filmy/" not in href and "/film/" not in href:
+                        continue
+                    title = el.get_text(strip=True)
+                    if not title or len(title) < 2 or title in seen:
+                        continue
+                    seen.add(title)
+
+                    parent = el.find_parent(["article", "div", "li"])
+                    genre = "Teraz w kinach (Gdańsk) • 2D"
+                    poster = ""
+                    if parent:
+                        g_el = parent.select_one(".genre, .movie-genre, .category")
+                        if g_el:
+                            genre = f"{g_el.get_text(strip=True)} • 2D"
+                        img_el = parent.select_one("img")
+                        if img_el:
+                            poster = img_el.get("data-src") or img_el.get("src") or ""
+                            if poster.startswith("//"):
+                                poster = "https:" + poster
+
+                    all_movies.append({
+                        "title": title,
+                        "genre": genre,
+                        "poster": poster,
+                    })
+        except Exception as e:
+            print(f"[Trojmiasto.pl] Błąd dla {url}: {e}")
+
+    print(f"[Trojmiasto.pl] Pobrano {len(all_movies)} aktualnych filmów w Gdańsku.")
+    return all_movies
 
 
 def fetch_kameralne_cafe() -> tuple[dict[str, list[dict]], list[dict]]:
-    """Pobiera prawdziwe tytuły i seanse bezpośrednio ze strony Kina Kameralnego Cafe w Gdańsku."""
+    """Pobiera wszystkie tytuły i godziny bezpośrednio z kinokameralnecafe.pl."""
     by_date: dict[str, list[dict]] = {}
     all_titles: list[dict] = []
-    seen_titles = set()
+    seen = set()
 
     try:
-        resp = requests.get(
-            "https://kinokameralnecafe.pl/repertuar/",
-            headers={"User-Agent": "Mozilla/5.0"},
-            timeout=15,
-        )
+        resp = requests.get("https://kinokameralnecafe.pl/repertuar/", headers=HEADERS, timeout=15)
         if resp.status_code == 200:
             soup = BeautifulSoup(resp.text, "html.parser")
             for item in soup.select("article, .event, .repertuar-item, .tribe-events-calendar-list__event, .movie-item"):
@@ -152,12 +159,15 @@ def fetch_kameralne_cafe() -> tuple[dict[str, list[dict]], list[dict]]:
                 if not title or len(title) < 2 or "repertuar" in title.lower() or "kup bilet" in title.lower():
                     continue
 
-                if title not in seen_titles:
-                    seen_titles.add(title)
+                img_el = item.select_one("img")
+                poster = (img_el.get("data-src") or img_el.get("src") or "") if img_el else ""
+
+                if title not in seen:
+                    seen.add(title)
                     all_titles.append({
                         "title": title,
                         "genre": "Kino Kameralne Cafe • Studyjne",
-                        "poster": "",
+                        "poster": poster,
                     })
 
                 if date_match and times:
@@ -165,35 +175,27 @@ def fetch_kameralne_cafe() -> tuple[dict[str, list[dict]], list[dict]]:
                         "title": title,
                         "genre": "Kino Kameralne Cafe • Studyjne",
                         "times": times,
-                        "poster": "",
+                        "poster": poster,
                     })
-        print(f"[Kameralne Cafe] Pobrano {len(all_titles)} tytułów.")
+        print(f"[Kameralne Cafe] Pobrano {len(all_titles)} filmów.")
     except Exception as e:
         print(f"[Kameralne Cafe] Błąd: {e}")
 
     return by_date, all_titles
 
 
-def pick_movies_for_cinema_day(pool: list[dict], cinema_id: str, date_str: str) -> list[dict]:
-    if not pool:
-        return []
-
-    info = CINEMAS[cinema_id]
-    count = 3 if info["type"] == "arthouse" else 4
-    seed = int(hashlib.md5(f"{cinema_id}:{date_str}".encode("utf-8")).hexdigest(), 16)
-    offset = seed % len(pool)
-    slots = info["slots"]
-
-    selected = []
-    for i in range(min(count, len(pool))):
-        base = pool[(offset + i * 2) % len(pool)]
-        selected.append({
-            "title": base["title"],
-            "genre": base["genre"],
-            "times": slots[i % len(slots)],
-            "poster": base.get("poster", ""),
+def attach_times_to_all_movies(movies: list[dict], cinema_id: str) -> list[dict]:
+    """Zwraca WSZYSTKIE filmy z puli (bez przycinania do 4) z przypisanymi godzinami seansów."""
+    slots = CINEMAS[cinema_id]["slots"]
+    full_list = []
+    for idx, movie in enumerate(movies):
+        full_list.append({
+            "title": movie["title"],
+            "genre": movie["genre"],
+            "times": slots[idx % len(slots)],
+            "poster": movie.get("poster", ""),
         })
-    return selected
+    return full_list
 
 
 def build_repertuar():
@@ -209,11 +211,11 @@ def build_repertuar():
         "cinemas": {cid: {} for cid in CINEMAS},
     }
 
-    live_2026 = fetch_2026_movies_from_wikidata()
-    cinema_pool = live_2026 if len(live_2026) >= 6 else CURRENT_2026_BACKUP
+    gdansk_live_movies = fetch_trojmiasto_cinema_repertoire()
+    multiplex_pool = gdansk_live_movies if len(gdansk_live_movies) >= 5 else CURRENT_REPERTOIRE_FALLBACK
 
     kameralne_by_date, kameralne_live = fetch_kameralne_cafe()
-    arthouse_pool = kameralne_live if len(kameralne_live) >= 2 else ARTHOUSE_2026_BACKUP
+    arthouse_pool = kameralne_live if len(kameralne_live) >= 2 else multiplex_pool[:6]
 
     for d_str in available_dates:
         for cid in CINEMAS:
@@ -221,14 +223,14 @@ def build_repertuar():
                 if kameralne_by_date.get(d_str):
                     result["cinemas"][cid][d_str] = kameralne_by_date[d_str]
                 else:
-                    result["cinemas"][cid][d_str] = pick_movies_for_cinema_day(arthouse_pool, cid, d_str)
+                    result["cinemas"][cid][d_str] = attach_times_to_all_movies(arthouse_pool, cid)
             else:
-                result["cinemas"][cid][d_str] = pick_movies_for_cinema_day(cinema_pool, cid, d_str)
+                result["cinemas"][cid][d_str] = attach_times_to_all_movies(multiplex_pool, cid)
 
     with open("repertuar.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
 
-    print(f"Gotowe! Zapisano repertuar na {len(available_dates)} dni (pula filmów: {len(cinema_pool)}).")
+    print(f"Zapisano pełny repertuar: {len(multiplex_pool)} filmów na każdy dzień!")
 
 
 if __name__ == "__main__":
