@@ -115,7 +115,7 @@
       </div>
     </section>
 
-    <!-- KROK 3: Lista kin w Gdańsku + Ulepszona Mapa i Repertuar -->
+    <!-- KROK 3: Lista kin w Gdańsku + Mapa MapTiler HD i Repertuar -->
     <section id="step-3" class="hidden bg-white/90 backdrop-blur-md rounded-3xl p-5 shadow-xl shadow-rose-200/50 border border-white fade-in">
       <div class="text-center mb-3">
         <h2 class="font-serif-romantic text-2xl font-bold text-slate-800">Wybierz kino w Gdańsku</h2>
@@ -209,6 +209,7 @@
 
   <script>
     const FORMSPREE_ENDPOINT = "https://formspree.io/f/mwlodnrn";
+    const MAPTILER_API_KEY = "aT0omb2ICP7FtYb0CkP2";
 
     const state = {
       selectedDateISO: null,
@@ -364,7 +365,7 @@
     }
 
     // =========================================================================
-    // KROK 3: Lista kin + Ulepszona Mapa Gdańska + Repertuar
+    // KROK 3: Lista kin + Mapa MapTiler HD + Repertuar
     // =========================================================================
     let mapInstance = null;
     const cinemaMarkers = {};
@@ -428,9 +429,11 @@
       mapInstance = L.map("map", { zoomControl: false });
       L.control.zoom({ position: "bottomright" }).addTo(mapInstance);
 
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-        attribution: '&copy; OpenStreetMap',
-        maxZoom: 18
+      L.tileLayer(`https://api.maptiler.com/maps/pastel/{z}/{x}/{y}@2x.png?key=${MAPTILER_API_KEY}`, {
+        attribution: '&copy; MapTiler &copy; OpenStreetMap',
+        tileSize: 512,
+        zoomOffset: -1,
+        maxZoom: 19
       }).addTo(mapInstance);
 
       gdanskCinemas.forEach(cinema => {
@@ -455,7 +458,6 @@
 
       renderCinemaButtons();
 
-      // Aktualizacja ikon na mapie (podświetlenie wybranej pinezki)
       gdanskCinemas.forEach(c => {
         if (cinemaMarkers[c.id]) {
           cinemaMarkers[c.id].setIcon(createPinIcon(c.id === cinema.id));
