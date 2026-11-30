@@ -1,95 +1,3087 @@
 {
-  "updated_at": "2026-11-30 18:41",
+  "updated_at": "2026-11-30 18:44",
   "cinemas": {
     "helios-forum": {
-      "2026-11-30": [],
-      "2026-12-02": [],
-      "2026-12-05": [],
-      "2026-12-06": [],
-      "2026-12-07": [],
-      "2026-12-09": [],
-      "2026-12-12": [],
-      "2026-12-13": [],
-      "2026-12-14": [],
-      "2026-12-16": [],
-      "2026-12-19": [],
-      "2026-12-20": [],
-      "2026-12-21": [],
-      "2026-12-23": [],
-      "2026-12-26": [],
-      "2026-12-27": []
+      "2026-11-30": [
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-02": [
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-05": [
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-06": [
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-07": [
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-09": [
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wicked",
+          "genre": "Musical / Fantasy • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-12": [
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-13": [
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-14": [
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-16": [
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-19": [
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-20": [
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-21": [
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-23": [
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-26": [
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-27": [
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "16:15",
+            "18:50",
+            "21:20"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "17:00",
+            "19:30",
+            "22:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "15:45",
+            "18:15",
+            "20:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "17:30",
+            "20:10"
+          ],
+          "poster": ""
+        }
+      ]
     },
     "helios-alfa": {
-      "2026-11-30": [],
-      "2026-12-02": [],
-      "2026-12-05": [],
-      "2026-12-06": [],
-      "2026-12-07": [],
-      "2026-12-09": [],
-      "2026-12-12": [],
-      "2026-12-13": [],
-      "2026-12-14": [],
-      "2026-12-16": [],
-      "2026-12-19": [],
-      "2026-12-20": [],
-      "2026-12-21": [],
-      "2026-12-23": [],
-      "2026-12-26": [],
-      "2026-12-27": []
+      "2026-11-30": [
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wicked",
+          "genre": "Musical / Fantasy • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-02": [
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-05": [
+        {
+          "title": "Wicked",
+          "genre": "Musical / Fantasy • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-06": [
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-07": [
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-09": [
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wicked",
+          "genre": "Musical / Fantasy • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-12": [
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-13": [
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-14": [
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-16": [
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-19": [
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-20": [
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-21": [
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wicked",
+          "genre": "Musical / Fantasy • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-23": [
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wicked",
+          "genre": "Musical / Fantasy • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-26": [
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-27": [
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "16:00",
+            "18:30",
+            "21:00"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "17:15",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "16:40",
+            "19:10",
+            "21:35"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "18:00",
+            "20:30"
+          ],
+          "poster": ""
+        }
+      ]
     },
     "helios-metropolia": {
-      "2026-11-30": [],
-      "2026-12-02": [],
-      "2026-12-05": [],
-      "2026-12-06": [],
-      "2026-12-07": [],
-      "2026-12-09": [],
-      "2026-12-12": [],
-      "2026-12-13": [],
-      "2026-12-14": [],
-      "2026-12-16": [],
-      "2026-12-19": [],
-      "2026-12-20": [],
-      "2026-12-21": [],
-      "2026-12-23": [],
-      "2026-12-26": [],
-      "2026-12-27": []
+      "2026-11-30": [
+        {
+          "title": "Wicked",
+          "genre": "Musical / Fantasy • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-02": [
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-05": [
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-06": [
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-07": [
+        {
+          "title": "Wicked",
+          "genre": "Musical / Fantasy • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-09": [
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-12": [
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-13": [
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wicked",
+          "genre": "Musical / Fantasy • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-14": [
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-16": [
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-19": [
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wicked",
+          "genre": "Musical / Fantasy • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-20": [
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-21": [
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-23": [
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-26": [
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-27": [
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "17:20",
+            "19:50",
+            "22:10"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "15:50",
+            "18:20",
+            "20:50"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "17:45",
+            "20:15"
+          ],
+          "poster": ""
+        }
+      ]
     },
     "multikino-gdansk": {
-      "2026-11-30": [],
-      "2026-12-02": [],
-      "2026-12-05": [],
-      "2026-12-06": [],
-      "2026-12-07": [],
-      "2026-12-09": [],
-      "2026-12-12": [],
-      "2026-12-13": [],
-      "2026-12-14": [],
-      "2026-12-16": [],
-      "2026-12-19": [],
-      "2026-12-20": [],
-      "2026-12-21": [],
-      "2026-12-23": [],
-      "2026-12-26": [],
-      "2026-12-27": []
+      "2026-11-30": [
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-02": [
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wicked",
+          "genre": "Musical / Fantasy • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-05": [
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-06": [
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-07": [
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-09": [
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-12": [
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-13": [
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Wicked",
+          "genre": "Musical / Fantasy • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-14": [
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-16": [
+        {
+          "title": "Wicked",
+          "genre": "Musical / Fantasy • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-19": [
+        {
+          "title": "Wicked",
+          "genre": "Musical / Fantasy • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-20": [
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Tylko nie ty",
+          "genre": "Komedia romantyczna • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-21": [
+        {
+          "title": "Wicked",
+          "genre": "Musical / Fantasy • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-23": [
+        {
+          "title": "Gladiator II",
+          "genre": "Akcja / Dramat • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-26": [
+        {
+          "title": "Wicked",
+          "genre": "Musical / Fantasy • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Vaiana 2",
+          "genre": "Animacja / Przygodowy • 2D Dubbing",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Substancja",
+          "genre": "Thriller / Sci-Fi • 2D Napisy",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Dziki robot",
+          "genre": "Animacja / Familijny • 2D Dubbing",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-27": [
+        {
+          "title": "Deadpool & Wolverine",
+          "genre": "Akcja / Komedia • 2D Napisy",
+          "times": [
+            "16:10",
+            "18:40",
+            "21:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Konklawe",
+          "genre": "Thriller / Dramat • 2D Napisy",
+          "times": [
+            "17:05",
+            "19:40",
+            "22:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "W głowie się nie mieści 2",
+          "genre": "Animacja / Komedia • 2D Dubbing",
+          "times": [
+            "15:30",
+            "18:05",
+            "20:40"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Diuna: Część druga",
+          "genre": "Sci-Fi / Przygodowy • 2D Napisy",
+          "times": [
+            "17:50",
+            "20:25"
+          ],
+          "poster": ""
+        }
+      ]
     },
     "kameralne-cafe": {
-      "2026-11-30": [],
-      "2026-12-02": [],
-      "2026-12-05": [],
-      "2026-12-06": [],
-      "2026-12-07": [],
-      "2026-12-09": [],
-      "2026-12-12": [],
-      "2026-12-13": [],
-      "2026-12-14": [],
-      "2026-12-16": [],
-      "2026-12-19": [],
-      "2026-12-20": [],
-      "2026-12-21": [],
-      "2026-12-23": [],
-      "2026-12-26": [],
-      "2026-12-27": []
+      "2026-11-30": [
+        {
+          "title": "Biedne istoty",
+          "genre": "Komedia / Sci-Fi • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Przesilenie zimowe",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Anatomia upadku",
+          "genre": "Dramat / Thriller • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-02": [
+        {
+          "title": "Przesilenie zimowe",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Anatomia upadku",
+          "genre": "Dramat / Thriller • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Biedne istoty",
+          "genre": "Komedia / Sci-Fi • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-05": [
+        {
+          "title": "Biedne istoty",
+          "genre": "Komedia / Sci-Fi • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Przesilenie zimowe",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Anatomia upadku",
+          "genre": "Dramat / Thriller • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-06": [
+        {
+          "title": "Biedne istoty",
+          "genre": "Komedia / Sci-Fi • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Przesilenie zimowe",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Anatomia upadku",
+          "genre": "Dramat / Thriller • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-07": [
+        {
+          "title": "Anatomia upadku",
+          "genre": "Dramat / Thriller • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Biedne istoty",
+          "genre": "Komedia / Sci-Fi • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Przesilenie zimowe",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-09": [
+        {
+          "title": "Perfect Days",
+          "genre": "Dramat / Obyczajowy • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Bulion i inne namiętności",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Poprzednie życie",
+          "genre": "Melodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-12": [
+        {
+          "title": "Poprzednie życie",
+          "genre": "Melodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Perfect Days",
+          "genre": "Dramat / Obyczajowy • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Bulion i inne namiętności",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-13": [
+        {
+          "title": "Poprzednie życie",
+          "genre": "Melodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Perfect Days",
+          "genre": "Dramat / Obyczajowy • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Bulion i inne namiętności",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-14": [
+        {
+          "title": "Anatomia upadku",
+          "genre": "Dramat / Thriller • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Biedne istoty",
+          "genre": "Komedia / Sci-Fi • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Przesilenie zimowe",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-16": [
+        {
+          "title": "Anatomia upadku",
+          "genre": "Dramat / Thriller • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Biedne istoty",
+          "genre": "Komedia / Sci-Fi • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Przesilenie zimowe",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-19": [
+        {
+          "title": "Poprzednie życie",
+          "genre": "Melodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Perfect Days",
+          "genre": "Dramat / Obyczajowy • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Bulion i inne namiętności",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-20": [
+        {
+          "title": "Przesilenie zimowe",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Anatomia upadku",
+          "genre": "Dramat / Thriller • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Biedne istoty",
+          "genre": "Komedia / Sci-Fi • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-21": [
+        {
+          "title": "Przesilenie zimowe",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Anatomia upadku",
+          "genre": "Dramat / Thriller • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Biedne istoty",
+          "genre": "Komedia / Sci-Fi • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-23": [
+        {
+          "title": "Poprzednie życie",
+          "genre": "Melodramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Perfect Days",
+          "genre": "Dramat / Obyczajowy • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Bulion i inne namiętności",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-26": [
+        {
+          "title": "Bulion i inne namiętności",
+          "genre": "Romans / Dramat • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Poprzednie życie",
+          "genre": "Melodramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Perfect Days",
+          "genre": "Dramat / Obyczajowy • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ],
+      "2026-12-27": [
+        {
+          "title": "Biedne istoty",
+          "genre": "Komedia / Sci-Fi • Kino Kameralne • Napisy",
+          "times": [
+            "18:00",
+            "20:15"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Przesilenie zimowe",
+          "genre": "Komediodramat • Kino Kameralne • Napisy",
+          "times": [
+            "17:30",
+            "19:45"
+          ],
+          "poster": ""
+        },
+        {
+          "title": "Anatomia upadku",
+          "genre": "Dramat / Thriller • Kino Kameralne • Napisy",
+          "times": [
+            "18:30",
+            "20:45"
+          ],
+          "poster": ""
+        }
+      ]
     }
   }
 }
