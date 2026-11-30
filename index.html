@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Zaproszenie do kina ❤️🎀</title>
+  <title>Zaproszenie dla Karoliny ❤️🎀</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -30,30 +30,45 @@
       0%, 100% { transform: rotate(-5deg); }
       50% { transform: rotate(5deg); }
     }
+    @keyframes tapHeartFloat {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6) rotate(0deg); }
+      100% { opacity: 0; transform: translate(-50%, -95px) scale(1.35) rotate(16deg); }
+    }
+    .tap-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 20px;
+      animation: tapHeartFloat 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
     .animate-float { animation: floatSlow 3.5s ease-in-out infinite; }
     .animate-wiggle { animation: wiggle 2.6s ease-in-out infinite; }
     #map { height: 250px; width: 100%; border-radius: 1rem; z-index: 10; }
     .leaflet-popup-content-wrapper { border-radius: 14px !important; font-family: 'Quicksand', sans-serif !important; }
-    .ticket-cutout { position: relative; }
-    .ticket-cutout::before, .ticket-cutout::after {
-      content: ''; position: absolute; top: 50%; width: 22px; height: 22px;
-      background: #ffe9f2; border-radius: 9999px; transform: translateY(-50%);
+
+    /* Złota wejściówka VIP */
+    .golden-ticket {
+      position: relative;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 45%, #fde68a 100%);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 12px 28px -6px rgba(217, 119, 6, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
-    .ticket-cutout::before { left: -11px; }
-    .ticket-cutout::after { right: -11px; }
+    .golden-ticket::before, .golden-ticket::after {
+      content: ''; position: absolute; top: 64%; width: 22px; height: 22px;
+      background: #fff8fb; border-radius: 9999px; transform: translateY(-50%);
+      border: 2px solid #f59e0b;
+    }
+    .golden-ticket::before { left: -13px; border-left-color: transparent; border-bottom-color: transparent; transform: translateY(-50%) rotate(45deg); }
+    .golden-ticket::after { right: -13px; border-right-color: transparent; border-top-color: transparent; transform: translateY(-50%) rotate(45deg); }
   </style>
 </head>
 <body class="text-slate-800 flex flex-col items-center justify-center p-4 selection:bg-rose-200">
 
   <!-- Dekoracyjne wbudowane naklejki Pusheen & Hello Kitty w tle -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-    <!-- Pusheen w lewym górnym rogu -->
     <div class="absolute top-6 left-4 w-20 h-16 opacity-60 animate-float" data-art="pusheen"></div>
-    <!-- Hello Kitty w prawym górnym rogu -->
     <div class="absolute top-8 right-4 w-20 h-20 opacity-65 animate-float" style="animation-delay: 1s;" data-art="hellokitty"></div>
-    <!-- Hello Kitty w lewym dolnym rogu -->
     <div class="absolute bottom-8 left-4 w-20 h-20 opacity-60 animate-float" style="animation-delay: 1.5s;" data-art="hellokitty"></div>
-    <!-- Pusheen w prawym dolnym rogu -->
     <div class="absolute bottom-8 right-4 w-20 h-16 opacity-65 animate-float" style="animation-delay: 0.7s;" data-art="pusheen-love"></div>
     <div class="absolute top-1/2 left-4 text-2xl opacity-30 animate-float">🎀</div>
     <div class="absolute top-1/3 right-5 text-2xl opacity-30 animate-float">🐾</div>
@@ -71,22 +86,20 @@
       </div>
     </div>
 
-    <!-- KROK 1: Powitanie z Pusheenem (z popcornem) i Hello Kitty -->
+    <!-- KROK 1: Powitanie dla Karoliny z Pusheenem i Hello Kitty -->
     <section id="step-1" class="relative bg-white/95 backdrop-blur-md rounded-3xl p-7 shadow-xl shadow-rose-200/60 border-2 border-pink-100 text-center fade-in">
-      <!-- Hello Kitty w prawym górnym narożniku karty -->
       <div class="absolute -top-7 -right-3 w-20 h-20 drop-shadow-md animate-wiggle" data-art="hellokitty"></div>
 
-      <!-- Pusheen z popcornem jako główna ilustracja -->
       <div class="w-32 h-28 mx-auto mb-3 bg-gradient-to-b from-pink-50 to-rose-100/80 rounded-full flex items-center justify-center shadow-inner border-2 border-white animate-float">
         <div class="w-28 h-24" data-art="pusheen-popcorn"></div>
       </div>
 
-      <p class="text-xs uppercase tracking-widest text-rose-400 font-bold mb-2">Specjalne zaproszenie dla Ciebie 🎀</p>
+      <p class="text-xs uppercase tracking-widest text-rose-400 font-bold mb-2">Specjalne zaproszenie dla Karoliny 🎀</p>
       <h1 class="font-serif-romantic text-2xl sm:text-3xl font-bold text-slate-800 leading-snug mb-3">
-        Czy dasz się zaprosić na wspólne wyjście do kina?
+        Karolina, czy dasz się zaprosić na wspólne wyjście do kina?
       </h1>
       <p class="text-sm text-slate-500 mb-7">
-        Obiecuję dobry film, ulubiony popcorn i najlepsze towarzystwo w całym Gdańsku ✨🐾
+        Obiecuję dobry film, najlepszy humor i cudownie spędzony czas w Gdańsku ✨🐾
       </p>
 
       <div class="flex flex-col sm:flex-row gap-3 justify-center items-center relative min-h-[110px]">
@@ -105,12 +118,11 @@
 
     <!-- KROK 2: Kalendarz -->
     <section id="step-2" class="relative hidden bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-xl shadow-rose-200/60 border-2 border-pink-100 fade-in">
-      <!-- Pusheen nad kalendarzem -->
       <div class="w-24 h-16 mx-auto -mt-11 mb-1 drop-shadow-sm animate-float" data-art="pusheen"></div>
 
       <div class="text-center mb-4">
         <span class="inline-block px-3 py-1 bg-rose-100 text-rose-600 rounded-full text-xs font-bold mb-2">Wiedziałem! 🥰🎀</span>
-        <h2 class="font-serif-romantic text-2xl font-bold text-slate-800">Kiedy idziemy?</h2>
+        <h2 class="font-serif-romantic text-2xl font-bold text-slate-800">Kiedy idziemy, Karolina?</h2>
         <p class="text-xs text-slate-500 mt-1">Wybierz pasujący Ci dzień z najbliższych 4 tygodni</p>
       </div>
 
@@ -169,36 +181,70 @@
         <button onclick="goToStep(2)" class="text-xs font-semibold text-slate-400 hover:text-slate-600 py-2 px-3">← Zmień datę</button>
         <button id="btn-to-step-4" disabled onclick="goToStep(4)"
           class="px-6 py-2.5 bg-rose-500 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold rounded-xl text-sm shadow-md transition-all cursor-pointer disabled:cursor-not-allowed">
-          Podsumowanie →
+          Złoty Bilet →
         </button>
       </div>
     </section>
 
-    <!-- KROK 4: Bilet i potwierdzenie -->
+    <!-- KROK 4: Złoty Bilet VIP dla Karoliny i potwierdzenie -->
     <section id="step-4" class="hidden bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-xl shadow-rose-200/60 border-2 border-pink-100 fade-in">
       <div id="summary-view">
-        <div class="text-center mb-5">
-          <div class="flex justify-center items-center gap-3 mb-2">
-            <div class="w-12 h-12" data-art="hellokitty"></div>
-            <span class="text-3xl">🎟️</span>
-            <div class="w-14 h-12" data-art="pusheen-popcorn"></div>
+        <div class="text-center mb-4">
+          <div class="flex justify-center items-center gap-3 mb-1.5">
+            <div class="w-11 h-11" data-art="hellokitty"></div>
+            <span class="text-3xl">✨🎟️✨</span>
+            <div class="w-14 h-11" data-art="pusheen-popcorn"></div>
           </div>
-          <h2 class="font-serif-romantic text-2xl font-bold text-slate-800">Twój Bilet na Randkę</h2>
-          <p class="text-xs text-slate-500">Sprawdź szczegóły i potwierdź rezerwację 🎀</p>
+          <h2 class="font-serif-romantic text-2xl font-bold text-slate-800">Złoty Bilet VIP</h2>
+          <p class="text-xs text-slate-500">Sprawdź swoją wejściówkę i potwierdź 🎀</p>
         </div>
 
-        <div class="bg-gradient-to-br from-rose-50 to-pink-50 border-2 border-dashed border-rose-200 rounded-2xl p-5 mb-6 ticket-cutout space-y-3.5">
-          <div>
-            <span class="text-[10px] uppercase tracking-wider font-bold text-rose-400 block">Kiedy</span>
-            <p id="summary-date" class="font-bold text-slate-800 text-sm"></p>
+        <!-- ZŁOTA WEJŚCIÓWKA VIP -->
+        <div class="golden-ticket rounded-2xl p-5 mb-6 overflow-hidden">
+          <div class="flex items-center justify-between border-b border-amber-400/50 pb-2.5 mb-3">
+            <div>
+              <span class="text-[10px] uppercase tracking-widest font-extrabold text-amber-700 block">VIP PASS • GDAŃSK</span>
+              <span class="font-serif-romantic text-lg font-bold text-amber-950">Dla: Karolina ❤️</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-[10px] font-extrabold text-amber-900 uppercase">
+              Wstęp Gratis ✨
+            </span>
           </div>
-          <div class="border-t border-rose-200/60 pt-2.5">
-            <span class="text-[10px] uppercase tracking-wider font-bold text-rose-400 block">Gdzie</span>
-            <p id="summary-cinema" class="font-bold text-slate-800 text-sm"></p>
+
+          <div class="space-y-2.5 text-left">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider font-bold text-amber-700/90 block">Data seansu</span>
+              <p id="summary-date" class="font-bold text-amber-950 text-sm"></p>
+            </div>
+            <div>
+              <span class="text-[10px] uppercase tracking-wider font-bold text-amber-700/90 block">Kino</span>
+              <p id="summary-cinema" class="font-bold text-amber-950 text-sm"></p>
+            </div>
+            <div>
+              <span class="text-[10px] uppercase tracking-wider font-bold text-amber-700/90 block">Film i godzina</span>
+              <p id="summary-movie" class="font-bold text-amber-950 text-sm"></p>
+            </div>
           </div>
-          <div class="border-t border-rose-200/60 pt-2.5">
-            <span class="text-[10px] uppercase tracking-wider font-bold text-rose-400 block">Seans</span>
-            <p id="summary-movie" class="font-bold text-slate-800 text-sm"></p>
+
+          <!-- Odcięta część biletu z kodem kreskowym -->
+          <div class="mt-4 pt-3 border-t-2 border-dashed border-amber-500/50 flex items-center justify-between">
+            <div class="text-[10px] font-bold text-amber-800">
+              RZĄD <span class="text-rose-600">❤️</span> • MIEJSCA <span class="text-amber-950">1 & 2</span>
+            </div>
+            <!-- Stylizowany kod kreskowy -->
+            <div class="flex items-center gap-[2px] h-6 opacity-75" aria-hidden="true">
+              <span class="w-[2px] h-full bg-amber-950"></span>
+              <span class="w-[1px] h-full bg-amber-950"></span>
+              <span class="w-[3px] h-full bg-amber-950"></span>
+              <span class="w-[1px] h-full bg-amber-950"></span>
+              <span class="w-[2px] h-full bg-amber-950"></span>
+              <span class="w-[3px] h-full bg-amber-950"></span>
+              <span class="w-[1px] h-full bg-amber-950"></span>
+              <span class="w-[2px] h-full bg-amber-950"></span>
+              <span class="w-[1px] h-full bg-amber-950"></span>
+              <span class="w-[3px] h-full bg-amber-950"></span>
+              <span class="w-[2px] h-full bg-amber-950"></span>
+            </div>
           </div>
         </div>
 
@@ -212,19 +258,26 @@
         </button>
       </div>
 
-      <!-- Ekran finałowy z Pusheenem z serduszkami i Hello Kitty -->
-      <div id="final-view" class="hidden text-center py-4 fade-in">
-        <div class="flex justify-center items-center gap-4 mb-4">
+      <!-- Ekran finałowy z przyciskiem "Dodaj do kalendarza" -->
+      <div id="final-view" class="hidden text-center py-3 fade-in">
+        <div class="flex justify-center items-center gap-4 mb-3">
           <div class="w-28 h-24 animate-bounce" data-art="pusheen-love"></div>
           <div class="w-24 h-24 animate-bounce" style="animation-delay: 0.2s;" data-art="hellokitty"></div>
         </div>
         <h2 class="font-serif-romantic text-3xl font-bold text-rose-600 mb-2">
-          Widzimy się w kinie! ❤️🎀
+          Widzimy się w kinie, Karolina! ❤️🎀
         </h2>
-        <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
           Twoje wybory zostały wysłane! Szykuj się na cudowny wieczór. Już nie mogę się doczekać! 🐾✨
         </p>
-        <div class="bg-rose-50 rounded-2xl p-4 text-xs text-rose-700 font-medium border border-rose-100" id="final-recap"></div>
+
+        <div class="bg-amber-50/90 rounded-2xl p-4 text-xs text-amber-950 font-medium border border-amber-300 mb-4" id="final-recap"></div>
+
+        <!-- Przycisk dodania wydarzenia bezpośrednio do kalendarza w telefonie -->
+        <button type="button" onclick="downloadCalendarEvent()"
+          class="w-full py-3.5 px-4 bg-white hover:bg-rose-50 text-rose-600 font-bold rounded-2xl border-2 border-rose-200 shadow-sm active:scale-98 transition-all text-sm cursor-pointer flex items-center justify-center gap-2">
+          <span>📅 Dodaj randkę do kalendarza</span>
+        </button>
       </div>
     </section>
   </main>
@@ -234,29 +287,37 @@
     const MAPTILER_API_KEY = "aT0omb2ICP7FtYb0CkP2";
 
     // =========================================================================
-    // Wbudowane ilustracje wektorowe: Hello Kitty & Pusheen (zawsze działają!)
+    // Animowane serduszka i kokardki przy dotknięciu ekranu
+    // =========================================================================
+    const tapEmojis = ["❤️", "💖", "🎀", "💕", "✨"];
+    document.addEventListener("pointerdown", (e) => {
+      const heart = document.createElement("span");
+      heart.className = "tap-heart";
+      heart.textContent = tapEmojis[Math.floor(Math.random() * tapEmojis.length)];
+      heart.style.left = `${e.clientX}px`;
+      heart.style.top = `${e.clientY}px`;
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 950);
+    });
+
+    // =========================================================================
+    // Wbudowane ilustracje wektorowe: Hello Kitty & Pusheen
     // =========================================================================
     const CUTE_SVGS = {
       hellokitty: `
         <svg viewBox="0 0 120 110" class="w-full h-full overflow-visible">
-          <!-- Lewe i prawe uszko -->
           <path d="M26 42 L20 14 L46 28 Z" fill="#ffffff" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
           <path d="M94 42 L100 14 L74 28 Z" fill="#ffffff" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
-          <!-- Głowa Hello Kitty -->
           <ellipse cx="60" cy="60" rx="42" ry="33" fill="#ffffff" stroke="#334155" stroke-width="3.5"/>
-          <!-- Oczka -->
           <ellipse cx="42" cy="60" rx="3.4" ry="4.6" fill="#1e293b"/>
           <ellipse cx="78" cy="60" rx="3.4" ry="4.6" fill="#1e293b"/>
-          <!-- Żółty nosek -->
           <ellipse cx="60" cy="68" rx="4.8" ry="3.4" fill="#facc15" stroke="#334155" stroke-width="2.2"/>
-          <!-- Wąsiki po lewej i prawej -->
           <line x1="12" y1="54" x2="27" y2="57" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
           <line x1="10" y1="64" x2="26" y2="64" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
           <line x1="14" y1="74" x2="28" y2="71" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
           <line x1="108" y1="54" x2="93" y2="57" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
           <line x1="110" y1="64" x2="94" y2="64" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
           <line x1="106" y1="74" x2="92" y2="71" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
-          <!-- Charakterystyczna kokardka Hello Kitty na prawym uchu (z perspektywy widza) -->
           <g transform="translate(83, 25) rotate(22)">
             <ellipse cx="-11" cy="0" rx="10" ry="8" fill="#fb7185" stroke="#334155" stroke-width="2.8"/>
             <ellipse cx="11" cy="0" rx="10" ry="8" fill="#fb7185" stroke="#334155" stroke-width="2.8"/>
@@ -267,83 +328,61 @@
         </svg>`,
       pusheen: `
         <svg viewBox="0 0 140 105" class="w-full h-full overflow-visible">
-          <!-- Pasiasty ogonek -->
           <path d="M106 72 C126 68, 132 52, 118 48 C108 45, 102 58, 102 64" fill="#b4ada7" stroke="#4a403a" stroke-width="3.5" stroke-linecap="round"/>
           <path d="M114 53 L121 57 M111 61 L119 64" stroke="#5c5049" stroke-width="3" stroke-linecap="round"/>
-          <!-- Pulchne ciałko Pusheena -->
           <path d="M26 78 C22 50, 34 32, 46 28 L50 14 L60 25 C66 24, 74 24, 80 25 L90 14 L94 28 C108 34, 116 54, 112 78 C110 88, 96 92, 70 92 C44 92, 28 88, 26 78 Z" fill="#b4ada7" stroke="#4a403a" stroke-width="3.5" stroke-linejoin="round"/>
-          <!-- Pręgi na czole -->
           <path d="M64 25 L64 34 M70 24 L70 35 M76 25 L76 34" stroke="#5c5049" stroke-width="3.2" stroke-linecap="round"/>
-          <!-- Pręgi na grzbiecie -->
           <path d="M101 46 L110 44 M103 55 L113 54" stroke="#5c5049" stroke-width="3.2" stroke-linecap="round"/>
-          <!-- Oczka, różowe policzki i pyszczek :3 -->
           <circle cx="53" cy="48" r="3.3" fill="#3b312b"/>
           <circle cx="87" cy="48" r="3.3" fill="#3b312b"/>
           <ellipse cx="45" cy="54" rx="5" ry="3" fill="#fda4af" opacity="0.85"/>
           <ellipse cx="95" cy="54" rx="5" ry="3" fill="#fda4af" opacity="0.85"/>
           <path d="M64 51 Q67 55 70 51 Q73 55 76 51" fill="none" stroke="#3b312b" stroke-width="2.8" stroke-linecap="round"/>
-          <!-- Wąsiki -->
           <line x1="20" y1="46" x2="32" y2="48" stroke="#4a403a" stroke-width="2.8" stroke-linecap="round"/>
           <line x1="20" y1="54" x2="32" y2="54" stroke="#4a403a" stroke-width="2.8" stroke-linecap="round"/>
           <line x1="120" y1="46" x2="108" y2="48" stroke="#4a403a" stroke-width="2.8" stroke-linecap="round"/>
           <line x1="120" y1="54" x2="108" y2="54" stroke="#4a403a" stroke-width="2.8" stroke-linecap="round"/>
-          <!-- Łapki -->
           <path d="M46 88 C46 82, 54 82, 54 88 M86 88 C86 82, 94 82, 94 88" fill="none" stroke="#4a403a" stroke-width="3" stroke-linecap="round"/>
         </svg>`,
       "pusheen-popcorn": `
         <svg viewBox="0 0 140 115" class="w-full h-full overflow-visible">
-          <!-- Ogonek -->
           <path d="M106 76 C126 72, 132 56, 118 52 C108 49, 102 62, 102 68" fill="#b4ada7" stroke="#4a403a" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Ciałko Pusheena -->
           <path d="M26 82 C22 52, 34 32, 46 28 L50 14 L60 25 C66 24, 74 24, 80 25 L90 14 L94 28 C108 34, 116 54, 112 82 C110 92, 96 96, 70 96 C44 96, 28 92, 26 82 Z" fill="#b4ada7" stroke="#4a403a" stroke-width="3.5" stroke-linejoin="round"/>
-          <!-- Pręgi na czole -->
           <path d="M64 25 L64 34 M70 24 L70 35 M76 25 L76 34" stroke="#5c5049" stroke-width="3.2" stroke-linecap="round"/>
-          <!-- Oczka i pyszczek -->
           <circle cx="53" cy="46" r="3.3" fill="#3b312b"/>
           <circle cx="87" cy="46" r="3.3" fill="#3b312b"/>
           <ellipse cx="44" cy="52" rx="5" ry="3" fill="#fda4af" opacity="0.9"/>
           <ellipse cx="96" cy="52" rx="5" ry="3" fill="#fda4af" opacity="0.9"/>
           <path d="M64 49 Q67 53 70 49 Q73 53 76 49" fill="none" stroke="#3b312b" stroke-width="2.8" stroke-linecap="round"/>
-          <!-- Wąsiki -->
           <line x1="20" y1="45" x2="32" y2="47" stroke="#4a403a" stroke-width="2.8" stroke-linecap="round"/>
           <line x1="20" y1="53" x2="32" y2="53" stroke="#4a403a" stroke-width="2.8" stroke-linecap="round"/>
           <line x1="120" y1="45" x2="108" y2="47" stroke="#4a403a" stroke-width="2.8" stroke-linecap="round"/>
           <line x1="120" y1="53" x2="108" y2="53" stroke="#4a403a" stroke-width="2.8" stroke-linecap="round"/>
-          <!-- Pudełko z popcornem trzymane przez Pusheena -->
           <g transform="translate(52, 58)">
-            <!-- Ziarenka popcornu -->
             <circle cx="8" cy="6" r="6" fill="#fef08a" stroke="#4a403a" stroke-width="2"/>
             <circle cx="18" cy="4" r="7" fill="#fef9c3" stroke="#4a403a" stroke-width="2"/>
             <circle cx="28" cy="6" r="6" fill="#fef08a" stroke="#4a403a" stroke-width="2"/>
             <circle cx="14" cy="9" r="5.5" fill="#fde047"/>
-            <!-- Kubeczek w paski -->
             <polygon points="3,10 33,10 29,36 7,36" fill="#ffffff" stroke="#4a403a" stroke-width="2.5" stroke-linejoin="round"/>
             <line x1="11" y1="10" x2="12" y2="36" stroke="#f43f5e" stroke-width="3.5"/>
             <line x1="18" y1="10" x2="18" y2="36" stroke="#f43f5e" stroke-width="3.5"/>
             <line x1="25" y1="10" x2="24" y2="36" stroke="#f43f5e" stroke-width="3.5"/>
-            <!-- Łapki obejmujące pudełko -->
             <ellipse cx="3" cy="22" rx="5.5" ry="4" fill="#b4ada7" stroke="#4a403a" stroke-width="2.5"/>
             <ellipse cx="33" cy="22" rx="5.5" ry="4" fill="#b4ada7" stroke="#4a403a" stroke-width="2.5"/>
           </g>
         </svg>`,
       "pusheen-love": `
         <svg viewBox="0 0 140 115" class="w-full h-full overflow-visible">
-          <!-- Serduszka unoszące się nad Pusheenem -->
           <path d="M36 18 C36 13, 29 13, 29 18 C29 23, 36 27, 36 27 C36 27, 43 23, 43 18 C43 13, 36 13, 36 18 Z" fill="#f43f5e"/>
           <path d="M106 14 C106 9, 99 9, 99 14 C99 19, 106 23, 106 23 C106 23, 113 19, 113 14 C113 9, 106 9, 106 14 Z" fill="#ec4899"/>
-          <!-- Ogonek -->
           <path d="M106 78 C126 74, 132 58, 118 54 C108 51, 102 64, 102 70" fill="#b4ada7" stroke="#4a403a" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Ciałko -->
           <path d="M26 84 C22 54, 34 34, 46 30 L50 16 L60 27 C66 26, 74 26, 80 27 L90 16 L94 30 C108 36, 116 56, 112 84 C110 94, 96 98, 70 98 C44 98, 28 94, 26 84 Z" fill="#b4ada7" stroke="#4a403a" stroke-width="3.5" stroke-linejoin="round"/>
-          <!-- Pręgi -->
           <path d="M64 27 L64 36 M70 26 L70 37 M76 27 L76 36" stroke="#5c5049" stroke-width="3.2" stroke-linecap="round"/>
-          <!-- Szczęśliwe zamknięte oczka ^ ^ -->
           <path d="M48 50 Q53 43 58 50" fill="none" stroke="#3b312b" stroke-width="3" stroke-linecap="round"/>
           <path d="M82 50 Q87 43 92 50" fill="none" stroke="#3b312b" stroke-width="3" stroke-linecap="round"/>
           <ellipse cx="44" cy="55" rx="5.5" ry="3.2" fill="#fda4af"/>
           <ellipse cx="96" cy="55" rx="5.5" ry="3.2" fill="#fda4af"/>
           <path d="M64 52 Q67 56 70 52 Q73 56 76 52" fill="none" stroke="#3b312b" stroke-width="2.8" stroke-linecap="round"/>
-          <!-- Duże serduszko w łapkach -->
           <path d="M70 67 C70 60, 56 60, 56 69 C56 78, 70 86, 70 86 C70 86, 84 78, 84 69 C84 60, 70 60, 70 67 Z" fill="#f43f5e" stroke="#4a403a" stroke-width="2.5"/>
         </svg>`
     };
@@ -358,6 +397,7 @@
       selectedDateLabel: null,
       selectedCinema: null,
       selectedMovie: null,
+      selectedTime: null,
       repertuarData: null
     };
 
@@ -388,9 +428,9 @@
     const btnYes = document.getElementById("btn-yes");
     const noHint = document.getElementById("no-hint");
     const noMessages = [
-      "Jesteś pewna? 🤔", "Pusheen mówi: kliknij TAK! 🐱", "Hello Kitty też tak myśli! 🎀",
-      "Ten przycisk nie działa 😜", "Popcorn już się robi! 🍿",
-      "Nie ma takiej opcji ❤️", "Kliknij różowy przycisk! ✨"
+      "Jesteś pewna, Karolina? 🤔", "Pusheen mówi: kliknij TAK! 🐱", "Hello Kitty też tak myśli! 🎀",
+      "Ten przycisk nie działa 😜", "Złoty bilet czeka! ✨",
+      "Nie ma takiej opcji ❤️", "Kliknij różowy przycisk! 💕"
     ];
     let noAttempts = 0;
 
@@ -421,7 +461,7 @@
       1: { label: "Krok 1 z 4", title: "Zaproszenie 🎀", width: "25%" },
       2: { label: "Krok 2 z 4", title: "Wybór daty 📅", width: "50%" },
       3: { label: "Krok 3 z 4", title: "Kino i seans 🎬", width: "75%" },
-      4: { label: "Krok 4 z 4", title: "Potwierdzenie 🎟️", width: "100%" }
+      4: { label: "Krok 4 z 4", title: "Złoty Bilet 🎟️", width: "100%" }
     };
 
     function goToStep(step) {
@@ -499,6 +539,7 @@
             state.selectedDateISO = iso;
             state.selectedDateLabel = `${daysPL[jsDay]}, ${date.getDate()} ${monthsPL[date.getMonth()]} ${date.getFullYear()}`;
             state.selectedMovie = null;
+            state.selectedTime = null;
             document.getElementById("btn-to-step-3").disabled = false;
             document.getElementById("btn-to-step-4").disabled = true;
             renderCalendar();
@@ -598,6 +639,7 @@
     function selectCinema(cinema, flyToMap = true) {
       state.selectedCinema = cinema;
       state.selectedMovie = null;
+      state.selectedTime = null;
       document.getElementById("btn-to-step-4").disabled = true;
 
       renderCinemaButtons();
@@ -677,6 +719,7 @@
             chip.classList.add("bg-rose-500", "text-white", "ring-2", "ring-rose-300");
 
             state.selectedMovie = `${chip.dataset.movie} (godz. ${chip.dataset.time})`;
+            state.selectedTime = chip.dataset.time;
             document.getElementById("btn-to-step-4").disabled = false;
           });
         });
@@ -689,7 +732,7 @@
         <span class="text-lg">🎲</span>
         <div>
           <div class="font-bold text-xs text-rose-600">Wybierzemy film na miejscu / Inny film</div>
-          <div class="text-[11px] text-slate-500">Zdecydujemy wspólnie przy popcornie</div>
+          <div class="text-[11px] text-slate-500">Zdecydujemy wspólnie przed seansem</div>
         </div>
       `;
       customBtn.onclick = () => {
@@ -699,6 +742,7 @@
         });
         customBtn.classList.add("ring-2", "ring-rose-400", "bg-rose-50");
         state.selectedMovie = "Wybierzemy film na miejscu / Inny film";
+        state.selectedTime = "18:00";
         document.getElementById("btn-to-step-4").disabled = false;
       };
       list.appendChild(customBtn);
@@ -707,12 +751,57 @@
     }
 
     // =========================================================================
-    // KROK 4: Podsumowanie i wysyłka przez Formspree
+    // KROK 4: Podsumowanie, wysyłka przez Formspree i zapis do kalendarza (.ics)
     // =========================================================================
     function renderSummary() {
       document.getElementById("summary-date").textContent = state.selectedDateLabel;
       document.getElementById("summary-cinema").textContent = `${state.selectedCinema.name} (${state.selectedCinema.address})`;
       document.getElementById("summary-movie").textContent = state.selectedMovie;
+    }
+
+    function downloadCalendarEvent() {
+      if (!state.selectedDateISO || !state.selectedCinema) return;
+
+      const dateClean = state.selectedDateISO.replace(/-/g, "");
+      const [hh, mm] = (state.selectedTime || "18:00").split(":").map(Number);
+      const startH = String(hh).padStart(2, "0");
+      const startM = String(mm).padStart(2, "0");
+      const endH = String((hh + 2) % 24).padStart(2, "0");
+
+      const dtStart = `${dateClean}T${startH}${startM}00`;
+      const dtEnd = `${dateClean}T${endH}${startM}00`;
+      const nowStamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Zaproszenie do Kina dla Karoliny//PL",
+        "BEGIN:VEVENT",
+        `UID:randka-${dateClean}-${Date.now()}@gdansk`,
+        `DTSTAMP:${nowStamp}`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        `SUMMARY:Randka w kinie ❤️ (${state.selectedMovie})`,
+        `LOCATION:${state.selectedCinema.name}, ${state.selectedCinema.address}`,
+        `DESCRIPTION:Złoty Bilet VIP dla Karoliny! Seans: ${state.selectedMovie} w ${state.selectedCinema.name}.`,
+        "BEGIN:VALARM",
+        "TRIGGER:-PT2H",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:Za 2 godziny wyjście do kina! ❤️",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `Randka_w_kinie_${state.selectedDateISO}.ics`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
     }
 
     async function submitDate() {
@@ -721,7 +810,8 @@
       btn.innerHTML = `<span>Wysyłanie zaproszenia... 💌</span>`;
 
       const payload = {
-        _subject: "🎟️ Potwierdzenie randki w kinie!",
+        _subject: "🎟️ Karolina potwierdziła randkę w kinie!",
+        Osoba: "Karolina",
         Data: state.selectedDateLabel,
         Kino: `${state.selectedCinema.name} (${state.selectedCinema.address})`,
         Film_i_godzina: state.selectedMovie
@@ -743,12 +833,13 @@
       document.getElementById("final-view").classList.remove("hidden");
       document.getElementById("progress-wrapper").classList.add("hidden");
       document.getElementById("final-recap").innerHTML = `
+        <span class="text-[10px] uppercase tracking-wider font-extrabold text-amber-700 block mb-1">Złoty Bilet VIP • Karolina</span>
         📅 <strong>${state.selectedDateLabel}</strong><br/>
         📍 <strong>${state.selectedCinema.name}</strong><br/>
         🎬 <strong>${state.selectedMovie}</strong>
       `;
 
-      confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 }, colors: ['#f43f5e', '#ec4899', '#fb7185', '#ffd1dc'] });
+      confetti({ particleCount: 100, spread: 75, origin: { y: 0.6 }, colors: ['#f43f5e', '#ec4899', '#fbbf24', '#ffd1dc'] });
     }
   </script>
 </body>
