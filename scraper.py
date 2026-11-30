@@ -1,5 +1,4 @@
 import json
-import re
 from datetime import datetime, timedelta
 from playwright.sync_api import sync_playwright
 
@@ -33,15 +32,12 @@ def scrape_helios(page, url: str) -> list[dict]:
     try:
         page.goto(url, wait_until="networkidle", timeout=35000)
         page.wait_for_timeout(3000)
-
-        # Przewijamy stronę, aby doładowały się wszystkie plakaty i godziny
         page.evaluate("window.scrollTo(0, document.body.scrollHeight / 2)")
         page.wait_for_timeout(1500)
 
         items = page.evaluate("""
             () => {
                 const results = [];
-                // Helios grupuje każdy film w kontener z nagłówkiem filmu i listą godzin
                 const headings = document.querySelectorAll('h2, h3, [class*="movie-title"], [class*="film-title"]');
                 headings.forEach(h => {
                     const title = h.innerText.trim();
@@ -87,7 +83,6 @@ def scrape_multikino(page, url: str) -> list[dict]:
     try:
         page.goto(url, wait_until="networkidle", timeout=35000)
         page.wait_for_timeout(3000)
-
         page.evaluate("window.scrollTo(0, document.body.scrollHeight / 2)")
         page.wait_for_timeout(1500)
 
@@ -134,25 +129,31 @@ def scrape_kameralne(page, url: str) -> list[dict]:
     movies = []
     try:
         page.goto(url, wait_until="networkidle", timeout=35000)
-        page.wait_for_timeout(2500)
+        page.wait_for_timeout(3000)
+        page.evaluate("window.scrollTo(0, document.body.scrollHeight / 2)")
+        page.wait_for_timeout(1500)
 
         items = page.evaluate("""
             () => {
                 const results = [];
-                const blocks = document.querySelectorAll('article, .event, [class*="repertuar"], [class*="movie"], .tribe-events-calendar-list__event');
-                blocks.forEach(b => {
-                    const titleEl = b.querySelector('h2, h3, h4, [class*="title"], a');
-                    if (!titleEl) return;
-                    const title = titleEl.innerText.trim();
-                    if (!title || title.length < 2 || title.length > 80) return;
-                    if (/repertuar|kup bilet|kontakt|o nas/i.test(title)) return;
+                const candidates = document.querySelectorAll('tr, li, article, div[class*="repertuar"], div[class*="seans"], div[class*="film"], div[class*="event"]');
+                candidates.forEach(el => {
+                    const text = (el.innerText || '').trim();
+                    if (text.length < 5 || text.length > 400) return;
 
-                    const times = [...new Set((b.innerText || "").match(/\\b([01]?\\d|2[0-3]):[0-5]\\d\\b/g) || [])];
-                    if (times.length > 0) {
-                        const img = b.querySelector('img');
-                        const poster = img ? (img.currentSrc || img.src || '') : '';
-                        results.push({ title, times: times.sort(), poster });
-                    }
+                    const times = [...new Set(text.match(/\\b([01]?\\d|2[0-3]):[0-5]\\d\\b/g) || [])];
+                    if (times.length === 0 || times.length > 8) return;
+
+                    const titleEl = el.querySelector('h1, h2, h3, h4, strong, b, a[href*="film"], a[href*="wydarzenie"], a');
+                    if (!titleEl) return;
+
+                    let title = titleEl.innerText.trim().split('\\n')[0].trim();
+                    if (!title || title.length < 2 || title.length > 85) return;
+                    if (/^(kup bilet|rezerwuj|więcej|szczegóły|repertuar|kontakt|o nas|zwiastun|\\d{2}:\\d{2})$/i.test(title)) return;
+
+                    const img = el.querySelector('img');
+                    const poster = img ? (img.currentSrc || img.src || '') : '';
+                    results.push({ title, times: times.sort(), poster });
                 });
                 return results;
             }
@@ -214,7 +215,6 @@ def build_repertuar():
 
         browser.close()
 
-    # Przypisujemy pobrany aktualny repertuar danego kina do dostępnych dat
     for d_str in available_dates:
         for cid in CINEMAS:
             result["cinemas"][cid][d_str] = scraped_by_cinema.get(cid, [])
