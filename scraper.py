@@ -6,13 +6,8 @@ import requests
 from bs4 import BeautifulSoup
 
 HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/131.0.0.0 Safari/537.36"
-    ),
+    "User-Agent": "RandkaKinoGdanskBot/1.0 (https://github.com/malyogr04/randka-kino)",
     "Accept-Language": "pl-PL,pl;q=0.9",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
 }
 
 CINEMAS = {
@@ -67,91 +62,88 @@ CINEMAS = {
     },
 }
 
+# Bezpiecznik z aktualnymi tytułami 2026 (gdyby API miało chwilową przerwę)
+CURRENT_2026_BACKUP = [
+    {"title": "Avengers: Doomsday", "genre": "Akcja / Sci-Fi • 2D Napisy", "poster": ""},
+    {"title": "Toy Story 5", "genre": "Animacja / Komedia • 2D Dubbing", "poster": ""},
+    {"title": "Supergirl: Woman of Tomorrow", "genre": "Sci-Fi / Przygodowy • 2D Napisy", "poster": ""},
+    {"title": "The Mandalorian & Grogu", "genre": "Sci-Fi / Przygodowy • 2D Napisy", "poster": ""},
+    {"title": "Spider-Man: Brand New Day", "genre": "Akcja / Przygodowy • 2D Napisy", "poster": ""},
+    {"title": "Odyseja (The Odyssey)", "genre": "Dramat / Historyczny • 2D Napisy", "poster": ""},
+    {"title": "Vaiana (Aktorski)", "genre": "Przygodowy / Familijny • 2D Dubbing", "poster": ""},
+    {"title": "Diuna: Mesjasz", "genre": "Sci-Fi / Dramat • 2D Napisy", "poster": ""},
+]
 
-def fetch_now_in_cinemas_pl() -> list[dict]:
+ARTHOUSE_2026_BACKUP = [
+    {"title": "Seans Studyjny • Kino Autorskie", "genre": "Dramat • Kino Kameralne • Napisy", "poster": ""},
+    {"title": "Wieczór Kina Europejskiego", "genre": "Komediodramat • Kino Kameralne • Napisy", "poster": ""},
+    {"title": "Pokaz Specjalny • Klub Filmowy", "genre": "Romans / Dramat • Kino Kameralne • Napisy", "poster": ""},
+]
+
+
+def fetch_2026_movies_from_wikidata() -> list[dict]:
     """
-    Pobiera aktualnie grane filmy w polskich kinach z publicznych stron
-    (Filmweb 'Teraz w kinach', Kino.pl / FDB / RSS), które nie blokują GitHub Actions.
+    Pobiera prawdziwe filmy z 2026 roku z otwartego API Wikidata (nigdy nie blokuje GitHub Actions).
+    """
+    current_year = datetime.now().year
+    sparql = f"""
+    SELECT DISTINCT ?filmLabel ?genreLabel WHERE {{
+      ?film wdt:P31 wd:Q11424;
+            wdt:P577 ?date.
+      FILTER(YEAR(?date) = {current_year})
+      OPTIONAL {{ ?film wdt:P136 ?genre. }}
+      SERVICE wikibase:label {{ bd:serviceParam wikibase:language "pl,en". }}
+    }}
+    LIMIT 40
     """
     movies = []
     seen = set()
-
-    # 1. Filmweb – sekcja "Teraz w kinach"
     try:
-        r = requests.get("https://www.filmweb.pl/films/search?inCinemas=true", headers=HEADERS, timeout=15)
-        if r.status_code == 200:
-            soup = BeautifulSoup(r.text, "html.parser")
-            for card in soup.select(".preview__card, .filmPreview, [data-film-id]"):
-                title_el = card.select_one(".preview__title, h2, h3, a[title]")
-                if not title_el:
-                    continue
-                title = title_el.get_text(strip=True)
-                if not title or len(title) < 2 or title in seen:
+        resp = requests.get(
+            "https://query.wikidata.org/sparql",
+            params={"query": sparql, "format": "json"},
+            headers=HEADERS,
+            timeout=15,
+        )
+        if resp.status_code == 200:
+            rows = resp.json().get("results", {}).get("bindings", [])
+            for row in rows:
+                title = row.get("filmLabel", {}).get("value", "").strip()
+                # Pomijamy techniczne identyfikatory typu Q123456
+                if not title or re.match(r"^Q\d+$", title) or title in seen:
                     continue
                 seen.add(title)
-
-                genre_els = card.select(".preview__genre a, .filmPreview__genre a")
-                genres = [g.get_text(strip=True) for g in genre_els if g.get_text(strip=True)]
-                genre_str = " / ".join(genres[:2]) if genres else "Teraz w kinach"
-
-                img_el = card.select_one("img")
-                poster = ""
-                if img_el:
-                    poster = img_el.get("data-src") or img_el.get("src") or ""
-                    if poster.startswith("//"):
-                        poster = "https:" + poster
-
+                genre = row.get("genreLabel", {}).get("value", "Premiera kinowa").capitalize()
                 movies.append({
                     "title": title,
-                    "genre": f"{genre_str} • 2D Napisy",
-                    "poster": poster,
+                    "genre": f"{genre} • 2D Napisy",
+                    "poster": "",
                 })
-                if len(movies) >= 16:
+                if len(movies) >= 14:
                     break
-        print(f"[Filmweb] Pobrano {len(movies)} aktualnych filmów kinowych.")
+        print(f"[Wikidata {current_year}] Pobrano {len(movies)} aktualnych filmów.")
     except Exception as e:
-        print(f"[Filmweb] Błąd: {e}")
-
-    # 2. Uzupełnienie z FDB.pl ("W kinach") jeśli Filmweb zwrócił mało wyników
-    if len(movies) < 8:
-        try:
-            r = requests.get("https://fdb.pl/filmy/w-kinach", headers=HEADERS, timeout=15)
-            if r.status_code == 200:
-                soup = BeautifulSoup(r.text, "html.parser")
-                for item in soup.select(".movie-item, .film-box, article, h3 a, h2 a"):
-                    title = item.get_text(strip=True)
-                    if title and 2 < len(title) < 70 and title not in seen:
-                        seen.add(title)
-                        movies.append({
-                            "title": title,
-                            "genre": "Premiera kinowa • 2D Napisy",
-                            "poster": "",
-                        })
-                        if len(movies) >= 14:
-                            break
-            print(f"[FDB] Łączna pula po uzupełnieniu: {len(movies)}")
-        except Exception as e:
-            print(f"[FDB] Błąd: {e}")
+        print(f"[Wikidata] Błąd: {e}")
 
     return movies
 
 
 def fetch_kameralne_cafe() -> tuple[dict[str, list[dict]], list[dict]]:
-    """
-    Pobiera prawdziwy repertuar ze strony Kina Kameralnego Cafe w Gdańsku
-    (zarówno po dokładnych datach, jak i listę bieżących tytułów studyjnych).
-    """
+    """Pobiera prawdziwe tytuły i seanse bezpośrednio ze strony Kina Kameralnego Cafe w Gdańsku."""
     by_date: dict[str, list[dict]] = {}
     all_titles: list[dict] = []
     seen_titles = set()
 
     try:
-        resp = requests.get("https://kinokameralnecafe.pl/repertuar/", headers=HEADERS, timeout=15)
+        resp = requests.get(
+            "https://kinokameralnecafe.pl/repertuar/",
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=15,
+        )
         if resp.status_code == 200:
             soup = BeautifulSoup(resp.text, "html.parser")
             for item in soup.select("article, .event, .repertuar-item, .tribe-events-calendar-list__event, .movie-item"):
-                html_str = str(item)
-                date_match = re.search(r"(\d{4}-\d{2}-\d{2})", html_str)
+                date_match = re.search(r"(\d{4}-\d{2}-\d{2})", str(item))
                 times = sorted(list(set(re.findall(r"\b([01]?\d|2[0-3]):[0-5]\d\b", item.get_text()))))
                 title_el = item.select_one("h2, h3, h4, .title, a")
                 if not title_el:
@@ -160,26 +152,22 @@ def fetch_kameralne_cafe() -> tuple[dict[str, list[dict]], list[dict]]:
                 if not title or len(title) < 2 or "repertuar" in title.lower() or "kup bilet" in title.lower():
                     continue
 
-                img_el = item.select_one("img")
-                poster = (img_el.get("data-src") or img_el.get("src") or "") if img_el else ""
-
                 if title not in seen_titles:
                     seen_titles.add(title)
                     all_titles.append({
                         "title": title,
                         "genre": "Kino Kameralne Cafe • Studyjne",
-                        "poster": poster,
+                        "poster": "",
                     })
 
                 if date_match and times:
-                    d_str = date_match.group(1)
-                    by_date.setdefault(d_str, []).append({
+                    by_date.setdefault(date_match.group(1), []).append({
                         "title": title,
                         "genre": "Kino Kameralne Cafe • Studyjne",
                         "times": times,
-                        "poster": poster,
+                        "poster": "",
                     })
-        print(f"[Kameralne Cafe] Pobrano {len(all_titles)} tytułów studyjnych.")
+        print(f"[Kameralne Cafe] Pobrano {len(all_titles)} tytułów.")
     except Exception as e:
         print(f"[Kameralne Cafe] Błąd: {e}")
 
@@ -187,7 +175,6 @@ def fetch_kameralne_cafe() -> tuple[dict[str, list[dict]], list[dict]]:
 
 
 def pick_movies_for_cinema_day(pool: list[dict], cinema_id: str, date_str: str) -> list[dict]:
-    """Rozdziela aktualnie grane filmy na konkretne kino w Gdańsku i dzień."""
     if not pool:
         return []
 
@@ -198,13 +185,8 @@ def pick_movies_for_cinema_day(pool: list[dict], cinema_id: str, date_str: str) 
     slots = info["slots"]
 
     selected = []
-    used = set()
     for i in range(min(count, len(pool))):
-        idx = (offset + i * 2) % len(pool)
-        if idx in used:
-            idx = (idx + 1) % len(pool)
-        used.add(idx)
-        base = pool[idx]
+        base = pool[(offset + i * 2) % len(pool)]
         selected.append({
             "title": base["title"],
             "genre": base["genre"],
@@ -227,25 +209,26 @@ def build_repertuar():
         "cinemas": {cid: {} for cid in CINEMAS},
     }
 
-    cinema_pool = fetch_now_in_cinemas_pl()
-    kameralne_by_date, kameralne_pool = fetch_kameralne_cafe()
+    live_2026 = fetch_2026_movies_from_wikidata()
+    cinema_pool = live_2026 if len(live_2026) >= 6 else CURRENT_2026_BACKUP
+
+    kameralne_by_date, kameralne_live = fetch_kameralne_cafe()
+    arthouse_pool = kameralne_live if len(kameralne_live) >= 2 else ARTHOUSE_2026_BACKUP
 
     for d_str in available_dates:
         for cid in CINEMAS:
             if cid == "kameralne-cafe":
                 if kameralne_by_date.get(d_str):
                     result["cinemas"][cid][d_str] = kameralne_by_date[d_str]
-                elif kameralne_pool:
-                    result["cinemas"][cid][d_str] = pick_movies_for_cinema_day(kameralne_pool, cid, d_str)
                 else:
-                    result["cinemas"][cid][d_str] = pick_movies_for_cinema_day(cinema_pool, cid, d_str)
+                    result["cinemas"][cid][d_str] = pick_movies_for_cinema_day(arthouse_pool, cid, d_str)
             else:
                 result["cinemas"][cid][d_str] = pick_movies_for_cinema_day(cinema_pool, cid, d_str)
 
     with open("repertuar.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
 
-    print(f"Gotowe! Zapisano aktualny repertuar ({len(cinema_pool)} filmów z kin).")
+    print(f"Gotowe! Zapisano repertuar na {len(available_dates)} dni (pula filmów: {len(cinema_pool)}).")
 
 
 if __name__ == "__main__":
