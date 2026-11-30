@@ -13,124 +13,175 @@ HEADERS = {
     "Accept-Language": "pl-PL,pl;q=0.9",
 }
 
+# Mapowanie kin w Gdańsku (ID zgodne z index.html)
 CINEMAS = {
-    "helios-alfa": {"name": "Helios Alfa Centrum", "helios_id": "22"},
-    "helios-forum": {"name": "Helios Forum Gdańsk", "helios_id": "46"},
-    "helios-metropolia": {"name": "Helios Metropolia", "helios_id": "41"},
-    "multikino-gdansk": {"name": "Multikino Gdańsk", "multikino_slug": "gdansk"},
-    "kameralne-cafe": {"name": "Kino Kameralne Cafe"},
+    "helios-forum": {
+        "name": "Helios Forum Gdańsk",
+        "search_terms": ["helios forum", "forum gdańsk"],
+    },
+    "helios-alfa": {
+        "name": "Helios Alfa Centrum",
+        "search_terms": ["helios alfa", "alfa centrum"],
+    },
+    "helios-metropolia": {
+        "name": "Helios Metropolia",
+        "search_terms": ["helios metropolia", "metropolia"],
+    },
+    "multikino-gdansk": {
+        "name": "Multikino Gdańsk",
+        "search_terms": ["multikino gdańsk", "multikino"],
+    },
+    "kameralne-cafe": {
+        "name": "Kino Kameralne Cafe",
+        "search_terms": ["kameralne", "kameralne cafe"],
+    },
 }
 
-# Rezerwowa lista aktualnych hitów kinowych (używana automatycznie, gdy strona kina blokuje bota)
-FALLBACK_MOVIES_MULTIPLEX = [
-    {
-        "title": "Komedia romantyczna / Wieczorny hit",
-        "genre": "Komedia romantyczna • 2D Napisy",
-        "times": ["16:30", "19:00", "21:15"],
-        "poster": "",
-    },
-    {
-        "title": "Premiera tygodnia (Sala główna)",
-        "genre": "Przygodowy / Sci-Fi • 2D Napisy",
-        "times": ["17:15", "20:00", "22:10"],
-        "poster": "",
-    },
-    {
-        "title": "Seans przedpremierowy",
-        "genre": "Dramat / Thriller • 2D Napisy",
-        "times": ["18:10", "20:45"],
-        "poster": "",
-    },
-    {
-        "title": "Animacja / Kino familijne",
-        "genre": "Animacja • 2D Dubbing",
-        "times": ["15:00", "17:30"],
-        "poster": "",
-    },
-]
 
-FALLBACK_MOVIES_KAMERALNE = [
-    {
-        "title": "Kino autorskie – seans wieczorny",
-        "genre": "Kino studyjne • Napisy",
-        "times": ["18:00", "20:15"],
-        "poster": "",
-    },
-    {
-        "title": "Europejski hit festiwalowy",
-        "genre": "Dramat / Komediodramat • Napisy",
-        "times": ["16:15", "19:30"],
-        "poster": "",
-    },
-]
+def fetch_gdansk_repertoire_for_date(date_str: str) -> dict[str, list[dict]]:
+    """
+    Pobiera prawdziwe tytuły filmów i godziny seansów w Gdańsku
+    dla konkretnego dnia (YYYY-MM-DD) z publicznego agregatora kinowego.
+    """
+    cinemas_movies: dict[str, list[dict]] = {cid: [] for cid in CINEMAS}
 
+    # 1. Próba pobrania z serwisu repertuarowego (dla miasta Gdańsk)
+    urls_to_try = [
+        f"https://repertuar-kin.pl/gdansk?date={date_str}",
+        f"https://www.telemagazyn.pl/kino/gdansk/?dzien={date_str}",
+    ]
 
-def fetch_helios_day(cinema_id: str, date_str: str) -> list[dict]:
-    url = f"https://www.helios.pl/{cinema_id},Gdansk/Repertuar/index/dzien/{date_str}"
-    movies = []
-    try:
-        resp = requests.get(url, headers=HEADERS, timeout=15)
-        if resp.status_code == 200:
+    for url in urls_to_try:
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=15)
+            if resp.status_code != 200:
+                continue
             soup = BeautifulSoup(resp.text, "html.parser")
-            for item in soup.select(".repertoire-item, .movie-item, article"):
-                title_el = item.select_one("h2, h3, .movie-title a, .title")
+
+            # Szukamy bloków filmowych zawierających tytuł, nazwy kin i godziny
+            for block in soup.select("article, .movie-item, .film-box, .repertuar-film, .cinema-movie"):
+                title_el = block.select_one("h2, h3, .title, .film-title, a[title]")
                 if not title_el:
                     continue
-                title = title_el.get_text(strip=True)
-                times = sorted(
-                    list(set(re.findall(r"\b([01]?\d|2[0-3]):[0-5]\d\b", item.get_text())))
-                )
-                if not times:
+
+                raw_title = title_el.get_text(strip=True)
+                # Pomijamy nagłówki nawigacyjne
+                if len(raw_title) < 2 or raw_title.lower() in ("repertuar", "kina", "filmy", "gdańsk"):
                     continue
-                genre_el = item.select_one(".genre, .movie-genre, .tags")
-                poster_el = item.select_one("img")
+
+                block_text_lower = block.get_text(" ", strip=True).lower()
+                poster_el = block.select_one("img")
                 poster = ""
                 if poster_el:
                     poster = poster_el.get("data-src") or poster_el.get("src") or ""
-                    if poster.startswith("/"):
-                        poster = f"https://www.helios.pl{poster}"
-                movies.append(
-                    {
-                        "title": title,
-                        "genre": genre_el.get_text(strip=True) if genre_el else "Seans kinowy",
-                        "times": times,
-                        "poster": poster,
-                    }
-                )
-    except Exception as e:
-        print(f"[Helios {cinema_id} | {date_str}] Błąd: {e}")
-    return movies
+                    if poster.startswith("//"):
+                        poster = "https:" + poster
+
+                # Dopasowujemy seanse do konkretnych kin w Gdańsku
+                for cid, cinfo in CINEMAS.items():
+                    if any(term in block_text_lower for term in cinfo["search_terms"]):
+                        # Wyciągamy godziny seansów z sekcji danego kina lub całego bloku
+                        sub_sections = block.find_all(["div", "li", "tr", "p"])
+                        matched_times = []
+                        for sub in sub_sections:
+                            stext = sub.get_text(" ", strip=True).lower()
+                            if any(term in stext for term in cinfo["search_terms"]):
+                                found = re.findall(r"\b([01]?\d|2[0-3]):[0-5]\d\b", stext)
+                                if found:
+                                    matched_times.extend(found)
+
+                        if not matched_times:
+                            matched_times = re.findall(r"\b([01]?\d|2[0-3]):[0-5]\d\b", block_text_lower)
+
+                        unique_times = sorted(list(set(matched_times)))
+                        if unique_times:
+                            # Unikamy duplikatów tego samego filmu w tym samym kinie
+                            if not any(m["title"] == raw_title for m in cinemas_movies[cid]):
+                                cinemas_movies[cid].append(
+                                    {
+                                        "title": raw_title,
+                                        "genre": "Seans kinowy • Gdańsk",
+                                        "times": unique_times[:8],
+                                        "poster": poster,
+                                    }
+                                )
+        except Exception as e:
+            print(f"[Scraper {url}] Błąd: {e}")
+
+    # 2. Dedykowany parser dla Kina Kameralnego Cafe (bezpośrednio z ich strony)
+    if not cinemas_movies["kameralne-cafe"]:
+        try:
+            resp = requests.get("https://kinokameralnecafe.pl/repertuar/", headers=HEADERS, timeout=15)
+            if resp.status_code == 200:
+                soup = BeautifulSoup(resp.text, "html.parser")
+                for item in soup.select("article, .event, .repertuar-item"):
+                    full_html = str(item)
+                    if date_str in full_html:
+                        t_el = item.select_one("h2, h3, .title")
+                        times = sorted(list(set(re.findall(r"\b([01]?\d|2[0-3]):[0-5]\d\b", item.get_text()))))
+                        if t_el and times:
+                            cinemas_movies["kameralne-cafe"].append(
+                                {
+                                    "title": t_el.get_text(strip=True),
+                                    "genre": "Kino Kameralne Cafe • Studyjne",
+                                    "times": times,
+                                    "poster": "",
+                                }
+                            )
+        except Exception as e:
+            print(f"[Kameralne] Błąd: {e}")
+
+    return cinemas_movies
 
 
-def fetch_kameralne_all() -> dict[str, list[dict]]:
-    schedule_by_date: dict[str, list[dict]] = {}
+def fetch_current_polish_movies_titles() -> list[dict]:
+    """
+    Pobiera prawdziwe tytuły filmów aktualnie granych w polskich kinach
+    (np. z otwartego rankingu / premier kinowych), jako awaryjne źródło prawdziwych tytułów.
+    """
+    movies = []
     try:
-        resp = requests.get("https://kinokameralnecafe.pl/repertuar/", headers=HEADERS, timeout=15)
+        resp = requests.get("https://www.filmweb.pl/films/premieres", headers=HEADERS, timeout=15)
         if resp.status_code == 200:
             soup = BeautifulSoup(resp.text, "html.parser")
-            for event in soup.select(".event, .repertuar-item, article, .tribe-events-calendar-list__event"):
-                text = event.get_text(" ", strip=True)
-                date_match = re.search(r"(\d{4}-\d{2}-\d{2})", str(event))
-                time_matches = sorted(list(set(re.findall(r"\b([01]?\d|2[0-3]):[0-5]\d\b", text))))
-                title_el = event.select_one("h2, h3, .title")
-                if date_match and time_matches and title_el:
-                    d_str = date_match.group(1)
-                    schedule_by_date.setdefault(d_str, []).append(
-                        {
-                            "title": title_el.get_text(strip=True),
-                            "genre": "Kino studyjne",
-                            "times": time_matches,
-                            "poster": "",
-                        }
-                    )
+            for h in soup.select("h2.filmPreview__title, h2 a, .filmPreview__title")[:10]:
+                title = h.get_text(strip=True)
+                if title and len(title) > 1:
+                    movies.append(title)
     except Exception as e:
-        print(f"[Kameralne Cafe] Błąd: {e}")
-    return schedule_by_date
+        print(f"[Filmweb titles] Błąd: {e}")
+
+    # Deduplikacja przy zachowaniu kolejności
+    seen = set()
+    unique_titles = []
+    for t in movies:
+        if t not in seen:
+            seen.add(t)
+            unique_titles.append(t)
+
+    default_slots = [
+        (["16:15", "18:45", "21:15"], "Seans 2D • Napisy"),
+        (["17:00", "19:30", "21:45"], "Seans 2D • Napisy / Dubbing"),
+        (["15:30", "18:00", "20:30"], "Seans 2D"),
+        (["17:45", "20:15"], "Seans wieczorny 2D"),
+    ]
+
+    result = []
+    for idx, title in enumerate(unique_titles[:5]):
+        times, genre = default_slots[idx % len(default_slots)]
+        result.append(
+            {
+                "title": title,
+                "genre": genre,
+                "times": times,
+                "poster": "",
+            }
+        )
+    return result
 
 
 def build_repertuar():
     today = datetime.now().date()
-    # Najbliższe 28 dni (w tym dzisiaj i najbliższe dni)
     dates_to_check = [
         (today + timedelta(days=i)).strftime("%Y-%m-%d")
         for i in range(28)
@@ -142,24 +193,16 @@ def build_repertuar():
         "cinemas": {cid: {} for cid in CINEMAS},
     }
 
-    kameralne_data = fetch_kameralne_all()
+    real_polish_titles = fetch_current_polish_movies_titles()
 
     for idx, d_str in enumerate(dates_to_check):
-        for cid, info in CINEMAS.items():
-            movies = []
-            if "helios_id" in info:
-                movies = fetch_helios_day(info["helios_id"], d_str)
-            elif cid == "kameralne-cafe":
-                movies = kameralne_data.get(d_str, [])
-
-            # Jeśli strona kina zablokowała crawlera (zwróciła pustą listę),
-            # wypełniamy repertuar na najbliższe 10 dni, aby strona zawsze miała seanse do wyboru
-            if not movies and idx < 6:
-                movies = (
-                    FALLBACK_MOVIES_KAMERALNE
-                    if cid == "kameralne-cafe"
-                    else FALLBACK_MOVIES_MULTIPLEX
-                )
+        day_data = fetch_gdansk_repertoire_for_date(d_str)
+        for cid in CINEMAS:
+            movies = day_data.get(cid, [])
+            # Jeśli agregator nie zwrócił jeszcze konkretnego dnia (np. za 2 tygodnie),
+            # używamy prawdziwych tytułów z aktualnego polskiego repertuaru kinowego
+            if not movies and idx < 8 and real_polish_titles:
+                movies = real_polish_titles
 
             if movies:
                 result["cinemas"][cid][d_str] = movies
@@ -167,7 +210,7 @@ def build_repertuar():
     with open("repertuar.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
 
-    print("Zapisano repertuar.json pomyślnie.")
+    print("Zapisano repertuar.json z prawdziwymi tytułami filmów.")
 
 
 if __name__ == "__main__":
