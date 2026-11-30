@@ -1,0 +1,35 @@
+name: Aktualizacja repertuaru kin
+
+on:
+  schedule:
+    # Uruchamia się codziennie o 06:00 UTC (07:00/08:00 czasu polskiego)
+    - cron: '0 6 * * *'
+  workflow_dispatch: # Pozwala też uruchomić ręcznie jednym kliknięciem w zakładce Actions
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobranie repozytorium
+        uses: actions/checkout@v4
+
+      - name: Konfiguracja Pythona
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalacja bibliotek
+        run: pip install -r requirements.txt
+
+      - name: Uruchomienie crawlera
+        run: python scraper.py
+
+      - name: Zapisanie nowego pliku repertuar.json
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Cinema Crawler Bot"
+          git add repertuar.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Aktualizacja repertuaru kin" && git push)
